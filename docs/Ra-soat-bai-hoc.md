@@ -37,6 +37,8 @@ Phản ánh của học sinh là lý do rà soát. Các nhận định dưới �
 
 #### Đợt cải tiến riêng cho Tiếng Anh
 
+Các hồ sơ đang học lớp 4–7 có thêm [Gia sư Tiếng Anh 1 kèm 1](Gia-su-Tieng-Anh.md). Gia sư dùng lại 96 bài, có 5 lượt làm quen, hai lượt giao tiếp mỗi bài, luyện nói theo cụm, sổ tay ôn cách quãng và báo cáo theo tuần. Hoạt động gia sư được theo dõi riêng với bài chính.
+
 | Khi học sinh gặp khó | Cách thử trên trang học |
 | --- | --- |
 | Chọn nhầm hai chi tiết dễ lẫn | Mỗi lựa chọn sai có một gợi ý riêng, tổng cộng 480 gợi ý. Ở mẫu giáo đến lớp 2, bấm **Nghe gợi ý** để nghe tiếng Việt, rồi nghe lại đoạn tiếng Anh. |

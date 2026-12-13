@@ -10,6 +10,7 @@
     <title>English Studio · Nghe và nói</title>
     <link rel="stylesheet" href="../assets/photo-input.css">
     <link rel="stylesheet" href="../assets/extra-practice.css">
+    <link rel="stylesheet" href="tutor.css">
     <style>
       :root {
         color-scheme: light;
@@ -958,6 +959,10 @@
     <script src="../assets/family.js"></script>
     <script src="../assets/assessment.js"></script>
     <script src="../assets/photo-input.js"></script>
+    <script src="tutor-plan.js"></script>
+    <script src="tutor-topics.js"></script>
+    <script src="tutor-mic.js"></script>
+    <script src="tutor.js"></script>
     <script>
       const artwork = {
         "☀": "iVBORw0KGgoAAAANSUhEUgAAAEgAAABICAMAAABiM0N1AAAAMFBMVEVHcEz/rDP/rDP/rDP/rDP/rDP/rDP/rDP/rDP/rDP/rDP/rDP/rDP/rDP/rDP/rDNIzNElAAAAD3RSTlMAYCCA7xBAz3DfjzCfr7/eJ7hYAAABgklEQVR42u2Y627DIAyFDZiQ5ub3f9tJaTcr9cIxIoqmqd+/lHCgwYZjCDKyCI/UTZCdQL08ZOdBvciL/OeE6CN05fLHlFL0B2RM0/66YeZnB5wiOgDPZIhsh8aZw3ZOSV4En86LZJoWaVAKci6U5IcIl0WMEGiMYSmyU5YQwaB2uhM9GVY5sA5GKDg+4LCJYRvMwqAlzZP8ypQ9oaJBloucULIGL86SmeUUnjU/EJmlAmdykotUKV6lSQATuRgEMpCHTSBbw4T6p7SKg5UgUVxE31aDCYRYxMVChvB94DwHKeKimL6jNo56IGKI3vqyPnCj0LHvW2NsETo8VxqbhC77a5d97KuWvzsg+1PkhqTt30b6N7b+rbZ/87/3OMIHJCm3HNnYRHhBtgagfh4bLa0RgNWqWz+1WdjP18yoNX7Yz1t7bK0o9vM4XkOTn8c1An6hdUDg53GNgAstLfxQkYVLv1D5kWMtwwIsjjVwQX6AKw2tET53I//gbuSWyzr/9eEXUsdxIFCaGjcAAAAASUVORK5CYII=",
@@ -1219,6 +1224,10 @@
           return enter(...profile.cursor);
         }
         showHome();
+        if (profile && location.hash === "#gia-su" && TutorPlan.enabled(profile.cursor[0])) {
+          history.replaceState(null, "", location.pathname + location.search);
+          EnglishTutor.open(profile.cursor[0]);
+        }
       }
       async function selectProfile(id) {
         const next = await transaction(id, (p, tx) => {
@@ -1328,6 +1337,7 @@
         $("player")?.pause();
       }
       function clearMedia() {
+        EnglishTutor.leave();
         cancelCheck();
         takeReview = null;
         stopLiveInputs();
@@ -1526,6 +1536,7 @@
         }
       }
       function openDialog(title, html) {
+        EnglishTutor.pause();
         cancelCheck();
         if (waitingMic) stopLiveInputs();
         if (recorder?.state === "recording") recorder.stop();
@@ -1652,6 +1663,7 @@
           "<br><small>Lịch sử luyện tập và bản thu đã lưu</small></button></div>" +
           localInfo();
         mountSituations(g);
+        if (TutorPlan.enabled(g)) EnglishTutor.invite(g);
         window.scrollTo(0, 0);
       }
       // Optional role-play stays on this screen, outside the saved lesson and recording flow.
@@ -2135,6 +2147,24 @@
           next();
         });
       }
+      async function recognizeEnglish(recorded, signal, status) {
+        if (!recorded) throw Error("Chưa có bản thu để kiểm tra.");
+        const samples = await readSamples(recorded);
+        if (signal.aborted) throw signal.reason;
+        if (!samples.some((v) => Math.abs(v) > 0.00025))
+          throw Error("Bản thu quá nhỏ hoặc chỉ có khoảng lặng. Em thử đặt micro gần hơn rồi thu lại nhé.");
+        status.textContent = localModel?.ready
+          ? "Đang mở bộ nhận dạng…"
+          : "Đang mở mô hình tiếng Anh. Lần đầu có thể mất vài phút…";
+        const model = await openLocalModel(signal);
+        if (signal.aborted) throw signal.reason;
+        const text = await transcribe(model, samples, signal, (pct) => {
+          status.textContent = "Đang nghe bản thu · " + pct + "%";
+        });
+        if (signal.aborted) throw signal.reason;
+        if (!text) throw Error("Máy chưa nghe rõ từ nào. Em có thể nghe lại cùng người lớn hoặc thu lại.");
+        return text;
+      }
       async function checkSpeech(panel) {
         cancelCheck();
         clearTimeout(releaseTimer);
@@ -2155,26 +2185,7 @@
           const recorded = clip
             ? await readStore("audio", profile.id + "/" + clip)
             : blob;
-          if (!recorded) throw Error("Chưa có bản thu để kiểm tra.");
-          const samples = await readSamples(recorded);
-          if (signal.aborted) throw signal.reason;
-          if (!samples.some((v) => Math.abs(v) > 0.00025))
-            throw Error(
-              "Bản thu quá nhỏ hoặc chỉ có khoảng lặng. Em thử đặt micro gần hơn rồi thu lại nhé.",
-            );
-          status.textContent = localModel?.ready
-            ? "Đang mở bộ nhận dạng…"
-            : "Đang mở mô hình tiếng Anh. Lần đầu có thể mất vài phút…";
-          const model = await openLocalModel(signal);
-          if (signal.aborted) throw signal.reason;
-          const text = await transcribe(model, samples, signal, (pct) => {
-            status.textContent = "Đang nghe bản thu · " + pct + "%";
-          });
-          if (signal.aborted) throw signal.reason;
-          if (!text)
-            throw Error(
-              "Máy chưa nghe rõ từ nào. Em có thể nghe lại cùng người lớn hoặc thu lại.",
-            );
+          const text = await recognizeEnglish(recorded, signal, status);
           panel.querySelector(".check-result").innerHTML = reviewMarkup(
             text,
             Number(grade),
@@ -2779,7 +2790,7 @@
           "Đặt lại hồ sơ của " + profile.name + "?",
           "<p>Bài đang học, lịch sử kết quả và mọi bản thu đã lưu của <strong>" +
             esc(profile.name) +
-            "</strong> sẽ bị xóa khỏi thiết bị. Hồ sơ sẽ bắt đầu lại ở bài 1 của " +
+            "</strong> cùng sổ tay và tiến trình gia sư sẽ bị xóa khỏi thiết bị. Hồ sơ sẽ bắt đầu lại ở bài 1 của " +
             esc(gradeName(profile.grade)) +
             '.</p><div class="actions"><button id="cancelReset" class="primary">Giữ kết quả</button><button id="confirmReset" class="danger">Xóa tiến trình của hồ sơ này</button></div>',
         );
@@ -2789,6 +2800,7 @@
         await change((p, tx) => {
           p.drafts = {};
           p.history = {};
+          delete p.tutor;
           p.cursor = [p.grade, 0];
           tx.clearAudio(p.id);
         });

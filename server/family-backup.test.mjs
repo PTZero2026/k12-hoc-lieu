@@ -120,6 +120,24 @@ test("final exams can restore practice on a missed project lesson and an earlier
   assert.throws(()=>backup.parse(JSON.stringify(input)),/định dạng/);
 });
 
+test("tutor records round trip by grade without conversation or recordings and reject invalid checkpoints", () => {
+  const input = saved();
+  const state = {base:[2,1,0,2,1],cards:{"3":{stage:1,due:20501}},
+    log:[{i:3,kind:"talk",day:20500,mark:1,issue:"grammar",ai:true}],
+    work:{i:3,step:"use",help:false,miss:0}};
+  input.english.tutor={"4":state};
+  assert.deepEqual(JSON.parse(JSON.stringify(backup.parse(JSON.stringify(input)).data.english.tutor)),input.english.tutor);
+  for(const edit of [
+    s=>s.work.i=24, s=>s.base.push(0), s=>s.log[0].answer="private", s=>s.log[0].kind="other",
+    s=>s.cards["03"]=s.cards["3"], s=>s.cards["3"].stage=9,s=>s.work.step="complete",
+    s=>s.log[0].ai=1,s=>s.log[0].issue="unknown"
+  ]) {
+    const copy=structuredClone(input);
+    edit(copy.english.tutor["4"]);
+    assert.throws(()=>backup.parse(JSON.stringify(copy)),/định dạng/);
+  }
+});
+
 test("invalid data cannot target another profile, omit a claimed recording or corrupt a lesson",() => {
   for (const change of [
     p=>{p.version=2;},

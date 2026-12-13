@@ -66,7 +66,9 @@
     const lessonName = key => { const [g,i] = key.split("-"); return lessons[g][i][0]; };
     const ai = Object.values(K12Family.aiRecords(child.id));
     const aiSeen = ai.filter(r => inWeek(r.opened) || inWeek(r.done));
-    if (!unique.size && !lessonsSeen.length && !exams.length && !recalls.length && !drilled.length && !aiSeen.length) {
+    const tutorWeeks = Object.entries(en.tutor || {}).map(([grade,state]) =>
+      ({grade, week:TutorPlan.report(state), due:TutorPlan.due(state).length})).filter(row => row.week.days);
+    if (!tutorWeeks.length && !unique.size && !lessonsSeen.length && !exams.length && !recalls.length && !drilled.length && !aiSeen.length) {
       text(report,"p","Trong 7 ngày này bé chưa có hoạt động được ghi nhận.");
     } else {
       text(report,"h4","Bé đã học gì?");
@@ -78,6 +80,13 @@
       text(report,"p","Sử dụng AI · " + aiSeen.length + " bài đã học, " + ai.filter(r => inWeek(r.done)).length + " bài hoàn thành trong tuần.");
       text(report,"h4","Bé đã làm được gì?");
       const evidence = [];
+      for (const {grade,week,due} of tutorWeeks) {
+        const use = week.stats.find(s => s.kind === "use");
+        evidence.push("Gia sư Tiếng Anh lớp " + grade + " · " + week.days + " ngày luyện riêng. " +
+          (use.total ? "Tự vận dụng " + use.solo + "/" + use.total + " lượt, gồm cả tự đánh giá. " : "") +
+          (due ? "Có " + due + " cụm từ đến lịch ôn. " : "") +
+          "Mở mục Tiến bộ trong góc gia sư để xem từng kỹ năng.");
+      }
       if (runs.length) {
         const aloud = runs.filter(({run}) => run.mode === "aloud").length;
         const recorded = runs.filter(({run}) => run.mode === "record").length;
@@ -149,6 +158,7 @@
     options(select,[["","Chọn hồ sơ"],...directory.map(p => [p.id,p.avatar + " " + p.name])]);
     select.value = child?.id || "";
     el("family-bar").hidden = false;
+    el("family-tutor").hidden = true;
     el("family-export").hidden = el("audio-option").hidden = !child;
     enLink.href = defaultEn; csLink.href = defaultCs; aiLink.href = defaultAi;
     el("ai-enter").textContent = "Vào học →";
@@ -176,6 +186,11 @@
     const recent = records.prefs?.recent?.[g];
     const draft = Object.entries(records).find(([k,r]) => k.startsWith("exam." + g + ".") && r.draft);
     const [level,i] = en.cursor;
+    if (TutorPlan.enabled(level)) {
+      const tutor = el("family-tutor");
+      tutor.href = defaultEn + "?ho-so=" + encodeURIComponent(child.id) + "#gia-su";
+      tutor.hidden = false;
+    }
     const started = Object.keys(en.history).length || Object.keys(en.drafts).length;
     enLink.search = csLink.search = "?ho-so=" + encodeURIComponent(child.id);
     enLink.hash = "#hoc-tiep";

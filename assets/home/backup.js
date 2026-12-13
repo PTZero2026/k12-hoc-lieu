@@ -71,10 +71,35 @@ const FamilyBackup = (() => {
       }
     }
   }
+  function checkTutor(tutor) {
+    const only = (obj, keys) => object(obj) && Object.keys(obj).every(k => keys.includes(k));
+    const lesson = i => integer(i,0,23);
+    const day = n => integer(n,0,1000000);
+    if (!object(tutor)) fail();
+    for (const [grade, state] of Object.entries(tutor)) {
+      if (!/^[4-7]$/.test(grade) || !only(state,["base","cards","log","work"]) ||
+          !Array.isArray(state.base) || state.base.length > 5 || !state.base.every(m => integer(m,0,2)) ||
+          !object(state.cards) || !Array.isArray(state.log) || state.log.length > 2000) fail();
+      for (const [key,c] of Object.entries(state.cards)) {
+        if (String(+key) !== key || !lesson(+key) || !only(c,["stage","due"]) ||
+            !day(c.due) || !integer(c.stage,0,3)) fail();
+      }
+      for (const e of state.log) {
+        if (!only(e,["day","i","kind","mark","issue","ai"]) || !day(e.day) || !lesson(e.i) ||
+            !["listen","talk","use","recall","voice"].includes(e.kind) || !integer(e.mark,0,2) ||
+            !["","meaning","words","grammar","fluency"].includes(e.issue) || typeof e.ai !== "boolean") fail();
+      }
+      const w = state.work;
+      if (w !== undefined && (!only(w,["i","step","help","miss"]) || !lesson(w.i) ||
+          !["listen","phrase","talk","use"].includes(w.step) || typeof w.help !== "boolean" ||
+          !integer(w.miss,0,2))) fail();
+    }
+  }
   function checkEnglish(p) {
     const validKey = key => /^(\d)-(0|[1-9]\d?)$/.test(key) && !!lessons[key.split("-")[0]]?.[key.split("-")[1]];
     if (!object(p) || !integer(p.grade,0,lessons.length-1) || !Array.isArray(p.cursor) || p.cursor.length !== 2 ||
         !p.cursor.every(Number.isInteger) || !validKey(p.cursor.join("-")) || !object(p.history) || !object(p.drafts)) fail();
+    if (p.tutor !== undefined) checkTutor(p.tutor);
     for (const [key,d] of Object.entries(p.drafts)) {
       if (!validKey(key) || !object(d) || !validId(d.id) || !["listen","pick","speak"].includes(d.phase) ||
           (d.aiAnswer !== undefined && (typeof d.aiAnswer !== "string" || d.aiAnswer.length > 4000)) ||
@@ -128,7 +153,7 @@ const FamilyBackup = (() => {
     const audio = [];
     for (const [key,blob] of blobs) audio.push({key, data: await dataUrl(blob)});
     return {format:"vnest-k12",version:1,created:Date.now(),name:child.name,avatar:child.avatar,
-      english:{grade,cursor,history,drafts},science,ai:K12Family.aiRecords(child.id),audio};
+      english:{grade,cursor,history,drafts,...(profile.tutor && {tutor:profile.tutor})},science,ai:K12Family.aiRecords(child.id),audio};
   }
   function parse(source) {
     let data;

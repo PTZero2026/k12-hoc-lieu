@@ -1,0 +1,128 @@
+/* English Studio shares its typography and colour tokens with the tutor. */
+#app .t-invite {
+  display:grid;
+  grid-template-columns: 76px 1fr auto;
+  align-items:center;
+  gap: 18px;
+  background:#104f47;
+  color:#fffef9;
+  padding:22px 26px;
+  border-radius:24px;
+  margin-bottom:18px;
+}
+.t-invite .t-friend, .tutor .t-friend { display:block; width:100%; max-width:92px; height:auto }
+.t-invite h2 { font-size:clamp(21px, 3vw, 27px); margin:0 0 5px }
+.t-invite p { margin:0; font-size:16px; color:#e1f6e7 }
+#app .t-invite button { background:#ffda97; border-color:#ffda97; color:#153f38; box-shadow:0 3px 0 #d7a956 }
+#app .t-invite button:hover { background:#ffe5b8 }
+#app .t-invite button:focus-visible { outline-color:white }
+.tutor { max-width:790px; margin:auto; overflow-wrap:anywhere }
+.tutor .t-tabs {
+  display:flex;
+  flex-wrap:wrap;
+  padding:5px;
+  gap:4px;
+  background:#e1ede3;
+  border-radius:17px;
+  margin:14px 0 18px;
+}
+.tutor .t-tabs button {
+  flex:1 0 auto;
+  border:1px solid transparent;
+  border-radius:12px;
+  padding:8px 10px;
+  background:transparent;
+  color:#315749;
+}
+.tutor .t-tabs [aria-current] { background:var(--paper); box-shadow:0 2px 4px #1035261c; color:var(--deep) }
+.tutor .t-tabs button:hover { border-color:#7aa090 }
+.tutor .t-panel { border-top:5px solid #62a992; padding:clamp(17px,4vw,34px) }
+.tutor .t-panel h1 { font-size:clamp(26px,4.2vw,36px); line-height:1.16; margin:0 0 20px }
+.tutor .t-panel h2 { font-size:clamp(21px,3vw,25px); margin:7px 0 12px }
+.tutor .t-panel h3 { margin:4px 0; font-size:20px }
+.tutor .t-panel p:last-child { margin-bottom:0 }
+.tutor .t-welcome, .tutor .t-bubble {
+  padding:18px;
+  background:#e4f3e6;
+  border-radius:19px;
+  margin:14px 0;
+}
+.tutor .t-welcome, .tutor .t-chat {
+  display:grid;
+  grid-template-columns:86px minmax(0,1fr);
+  align-items:center;
+  gap:18px;
+}
+.tutor .t-welcome strong { font-size:21px }
+.tutor .t-chat { grid-template-columns:62px minmax(0,1fr); align-items:start; gap:12px; margin:16px 0 }
+.tutor .t-chat .t-bubble { border-top-left-radius:3px; margin:0 }
+.tutor .t-quote { padding:13px 16px; background:#fff0cd; border-radius:12px; margin:14px 0 }
+.tutor .t-quote[lang="en"], .tutor .t-sample { font-size:clamp(20px,2.7vw,24px); font-weight:700; line-height:1.42 }
+.tutor mark { background:#ffdc8e; color:inherit; border-radius:3px }
+.tutor .t-kicker { color:#28644f; font-size:15px; font-weight:750; margin:5px 0 8px }
+.tutor .t-section { border-top:1px solid var(--line); padding:14px 0; margin-top:18px }
+.tutor .t-row { display:flex; align-items:center; flex-wrap:wrap; gap:9px; margin:12px 0 }
+.tutor .t-row:last-child { margin-bottom:0 }
+.tutor button, .tutor label, .tutor select { max-width:100%; min-width:0; overflow-wrap:anywhere }
+.tutor .t-add { align-items:flex-end }
+.tutor .t-add .formrow { flex:1 1 220px; margin-bottom:0 }
+.tutor .t-panel select { text-overflow:ellipsis }
+.tutor .t-panel textarea {
+  display:block;
+  width:100%;
+  margin-top:6px;
+  font:inherit;
+  font-weight:400;
+  padding:12px;
+  border-radius:12px;
+  border:1px solid #78978a;
+  resize:vertical;
+}
+.tutor .t-panel progress { width:100%; accent-color:#17755e; margin:0 0 14px }
+.tutor .t-choices { display:grid; gap:10px; margin:14px 0 }
+.tutor .t-choices button { text-align:left; padding:14px; background:#f6f8ef }
+.tutor .t-choices [aria-pressed="true"] { background:#fff2df; border:2px solid #b26224 }
+.tutor [data-heard] button { margin:0 6px 5px 0 }
+.tutor [role="status"]:empty { display:none }
+.tutor .t-path, .tutor .t-numbers { display:grid; gap:7px; grid-template-columns:repeat(4,minmax(0,1fr)); padding:0 }
+.tutor .t-path { list-style:decimal inside }
+.tutor .t-path li, .tutor .t-numbers div { padding:10px; border-radius:12px; text-align:center; background:#f0f3e7; font-size:15px }
+.tutor .t-path [aria-current] { background:#ffe1ab; font-weight:700 }
+.tutor .t-numbers { grid-template-columns:repeat(3,minmax(0,1fr)); margin-bottom:24px }
+.tutor .t-numbers strong { display:block; font-size:29px; color:var(--deep) }
+.tutor .t-shelf { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(274px,100%),1fr)); gap:14px }
+.tutor .t-shelf article { padding:16px; border:1px solid var(--line); border-radius:16px }
+.tutor table { width:100%; table-layout:fixed; border-collapse:collapse; margin:12px 0; font-size:16px }
+.tutor td,.tutor th { padding:10px; text-align:left; border-bottom:1px solid var(--line) }
+.tutor thead { background:#eff3e6 }
+@media(max-width:700px) {
+  #app .t-invite { grid-template-columns:58px 1fr; padding:17px; gap:13px }
+  #app .t-invite button { grid-column:1/-1 }
+  .tutor .t-welcome { grid-template-columns:1fr; gap:10px; padding:15px }
+  .tutor .t-welcome .t-friend { width:64px }
+  .tutor .t-chat { grid-template-columns:1fr; gap:0 }
+  .tutor .t-chat .t-friend { width:48px; margin:0 0 -14px 14px; position:relative }
+  .tutor .t-chat .t-bubble { padding-top:26px; border-radius:16px }
+  .tutor .t-tabs button { font-size:15px; min-height:44px; padding:6px 4px; flex:1 1 30% }
+  .tutor .t-row button { flex-grow:1; padding:9px 12px }
+  .tutor .t-path { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .tutor .t-numbers div { padding:7px 4px; font-size:14px }
+  .tutor td,.tutor th { padding:8px 4px; font-size:14px }
+}
+@media(min-width:490px) and (max-width:700px) {
+  .tutor .t-tabs button { flex-basis:17% }
+}
+@media print {
+  body:has(.tutor) header, body:has(.tutor) nav, .tutor button, .tutor .t-section .t-row, .tutor .row { display:none !important }
+  body:has(.tutor) { background:white; min-height:0; font-size:11pt; line-height:1.35 }
+  body:has(.tutor) main { padding:10mm; margin:0; max-width:none }
+  .tutor .t-panel { box-shadow:none; border:0; padding:0 }
+  .tutor .t-panel h1 { font-size:21pt; margin:0 0 6px }
+  .tutor .t-panel h2 { font-size:15pt; margin:6px 0 }
+  .tutor .t-panel p { margin:6px 0 }
+  .tutor .t-numbers { margin-bottom:10px }
+  .tutor .t-numbers div, .tutor td, .tutor th { font-size:11pt; padding:6px }
+  .tutor .t-bubble, .tutor .t-section { margin:10px 0; padding:8px; break-inside:avoid }
+  .tutor .t-panel .small { font-size:10pt }
+  .tutor .t-panel details:not([open]), .tutor #tConfirm, .tutor .t-bubble a { display:none }
+}
