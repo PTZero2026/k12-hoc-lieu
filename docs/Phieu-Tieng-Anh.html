@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Phiếu học thử Tiếng Anh · VNEST K12</title>
+  <style>
+    @page { size: A4; margin: 0 }
+    * { box-sizing: border-box }
+    :root { --ink:#163b36; --green:#12614e; --paper:#fff; --muted:#465d59; --tint:#e8f3ec; --line:#bdcfc6 }
+    body { margin:0; background:#edf2ef; color:var(--ink); font:10.5pt/1.4 "Segoe UI",Arial,sans-serif }
+    nav, main { max-width:210mm; margin:16px auto }
+    nav, header, footer { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap }
+    nav { font-size:16px; padding:0 12px }
+    a { color:var(--green) }
+    button { cursor:pointer; border:none; border-radius:9px; padding:12px 16px; background:var(--green); color:white; font:inherit; font-weight:600 }
+    main { padding:10mm 13mm; background:var(--paper); box-shadow:0 3px 20px #17392e12 }
+    header { border-top:4px solid var(--green); padding-top:2mm; color:var(--green); letter-spacing:.06em; font-size:9.5pt; font-weight:700 }
+    h1,h2,p { margin:0 }
+    h1 { margin:3mm 0 1.5mm; font-size:23pt; line-height:1.18; letter-spacing:-.025em }
+    h2 { font-size:13pt; margin:3mm 0 1mm }
+    .fields,.record { display:flex; flex-wrap:wrap; gap:5mm }
+    .fields span { flex:1; border-bottom:1px solid #889e95; padding:3mm 0 1mm; color:var(--muted) }
+    .steps { display:grid; grid-template-columns:repeat(3,1fr); gap:4mm; margin-top:3mm }
+    .steps p { padding-left:2.6mm; border-left:3px solid #71a28a; font-size:10pt }
+    .steps b { display:block; color:var(--green); font-size:11pt; margin-bottom:1mm }
+    .note { color:var(--muted); font-size:9.8pt }
+    table { width:100%; margin:2mm 0 0; border-collapse:collapse; text-align:left; table-layout:fixed; font-size:10pt; line-height:1.33 }
+    th,td { padding:1.6mm; border-bottom:1px solid var(--line); vertical-align:top }
+    thead { background:var(--tint) }
+    th { color:var(--green); font-weight:650 }
+    th:first-child { width:17% }
+    th:nth-child(2) { width:45% }
+    .record { padding:2.2mm 3mm; background:var(--tint); gap:2mm 5mm; margin-top:2mm }
+    .record span::before { content:""; display:inline-block; vertical-align:-.4mm; height:3.3mm; width:3.3mm; margin-right:1.3mm; border:1px solid #446254; background:white; border-radius:2px }
+    .line { min-height:8.5mm; padding:2mm 0 1mm; border-bottom:1px solid #889e95 }
+    footer { margin-top:3mm; font-size:9.4pt; color:var(--muted) }
+    @media print {
+      * { -webkit-print-color-adjust:exact; print-color-adjust:exact }
+      nav { display:none }
+      body { background:white }
+      main { margin:0; box-shadow:none }
+    }
+    @media screen and (max-width:810px) {
+      main { margin:0; padding:16px; font-size:16px }
+      h1 { font-size:26px }
+      header,footer { font-size:13px }
+      .steps,.fields { display:grid; grid-template-columns:1fr; gap:10px }
+      .steps p,.steps b,.note,table { font-size:16px }
+      thead { display:none }
+      table,tbody,tr,td,th:first-child { display:block; width:100%; padding:0; border:none }
+      tr { border-bottom:1px solid var(--line); padding:12px 0 }
+      td { margin-top:6px }
+      td:last-child::before { content:"Quan sát · "; font-weight:650 }
+    }
+  </style>
+</head>
+<body>
+  <nav><a href="../english/index.html">Mở English Studio</a><button type="button" onclick="window.print()">In hoặc lưu PDF</button></nav>
+  <main>
+    <header><span>VNEST K12 &nbsp; / &nbsp; TIẾNG ANH</span><span>PHIẾU QUAN SÁT &nbsp; · &nbsp; GIA ĐÌNH VÀ GIÁO VIÊN</span></header>
+    <h1>Khi đổi một chi tiết, em nói thế nào?</h1>
+    <p>Chọn một dòng đúng khối. Mỗi lượt chỉ cần một bài. Chấp nhận cách nói khác mẫu nếu đúng ý.</p>
+    <div class="fields"><span>Khối và bài</span><span>Ngày học</span><span>Ngày thử lại</span></div>
+    <div class="steps">
+      <p><b>1 &nbsp; Nghe rồi chọn</b>Cho em tự thử. Nếu chọn sai, đợi em nghe hoặc đọc gợi ý. Hỏi “Từ nào giúp con đổi ý?”</p>
+      <p><b>2 &nbsp; Nói rồi che mẫu</b>Mời em nói trước. Nếu bí, nghe một cụm, chọn <strong>Che lời mẫu</strong> rồi thử nói lại. Trẻ nhỏ có thể làm động tác trước.</p>
+      <p><b>3 &nbsp; Đổi tình huống</b>Sau khoảng hai ngày, đọc câu mới bên dưới. Giữ kín cột cuối. Đợi em tự trả lời trước khi giúp.</p>
+    </div>
+    <h2>Lời mời thử lại sau buổi học</h2>
+    <p class="note">Đọc phần tiếng Anh, sau đó giao nhiệm vụ bằng tiếng Việt. Có thể đọc lại nếu em muốn nghe thêm.</p>
+    <table>
+      <thead><tr><th>Khối · Bài</th><th>Đọc cho học sinh</th><th>Dấu hiệu hiểu bài</th></tr></thead>
+      <tbody>
+        <tr><th>Mẫu giáo · 2</th><td><span lang="en">Hello, I’m Grandma!</span> Con chào người vừa đến nhé.</td><td>Chào bà, chẳng hạn <span lang="en">“Hi, Grandma!”</span> Ghi riêng nếu trẻ mới chỉ được hình bà.</td></tr>
+        <tr><th>Lớp 1 · 2</th><td><span lang="en">My dad has a kite.</span> Con giới thiệu người cầm diều nhé.</td><td>Giới thiệu bố, chẳng hạn <span lang="en">“This is my dad.”</span></td></tr>
+        <tr><th>Lớp 2 · 20</th><td><span lang="en">Can you play on Monday?</span> Con bận hôm đó, chỉ rảnh thứ Tư. Hẹn lại nhé.</td><td>Từ chối thứ Hai và đề nghị thứ Tư, chẳng hạn <span lang="en">“Sorry. How about Wednesday?”</span></td></tr>
+        <tr><th>Lớp 3 · 12</th><td><span lang="en">The rabbit eats carrots. It sleeps in a box.</span> Kể hai điều con vừa nghe.</td><td>Nói được thức ăn của thỏ là cà rốt và chỗ ngủ là trong hộp.</td></tr>
+        <tr><th>Lớp 4 · 2</th><td><span lang="en">I can carry the cups, but I can’t reach the bowls.</span> Chia việc cho hai bạn.</td><td>Giao bạn mang cốc, nhận lấy bát. Hỏi em đã nghe ra từ nào chỉ việc khó.</td></tr>
+        <tr><th>Lớp 5 · 20</th><td><span lang="en">Blue led at first. Green won by three seconds.</span> Bình luận cuộc đua.</td><td>Phân biệt đội Xanh dương dẫn lúc đầu với đội Xanh lá thắng cách biệt ba giây.</td></tr>
+        <tr><th>Lớp 6 · 20</th><td><span lang="en">The game starts at four. Come ten minutes early.</span> Nhắc bạn giờ có mặt và giờ chơi.</td><td>Nêu 3 giờ 50 và 4 giờ. Nếu em nhầm, hỏi riêng nghĩa của <span lang="en">“early”</span> rồi mới thử phép trừ.</td></tr>
+        <tr><th>Lớp 7 · 2</th><td><span lang="en">I’m free on Monday. The pool is closed then. The library is open.</span> Hẹn bạn và giải thích.</td><td>Chọn thư viện vào thứ Hai. Nêu được cả lịch rảnh và điều kiện mở cửa.</td></tr>
+        <tr><th>Lớp 8 · 12</th><td><span lang="en">We counted more birds this time. We watched at dawn instead of noon.</span> Đề nghị cách so sánh.</td><td>Chỉ ra giờ quan sát đã thay đổi. Đề nghị đếm cùng giờ, cùng thời lượng.</td></tr>
+        <tr><th>Lớp 9 · 20</th><td><span lang="en">Sales rose after we changed the sign. Prices also fell.</span> Giải thích điều biết chắc và điều cần kiểm tra.</td><td>Doanh số tăng. Giá giảm cũng có thể góp phần. Đề nghị so khi giữ giá như nhau.</td></tr>
+      </tbody>
+    </table>
+    <h2>Khi thử câu mới, em cần giúp đến đâu?</h2>
+    <div class="record"><span>Tự nói được</span><span>Cần nghe lại</span><span>Cần gợi ý</span><span>Cần mẫu</span><span>Chưa nói được</span></div>
+    <div class="line">Từ hoặc bước em vướng trong buổi đầu</div>
+    <div class="line">Lời em nói khi thử lại</div>
+    <footer>Ghi riêng nếu loa, giọng đọc hoặc thao tác gây khó. Không cần ghi tên, lưu bản thu hay chấm điểm.</footer>
+  </main>
+</body>
+</html>

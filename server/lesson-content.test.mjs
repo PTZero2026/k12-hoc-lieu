@@ -3,6 +3,7 @@ import { readFileSync, statSync } from "node:fs";
 import test from "node:test";
 import vm from "node:vm";
 import english from "../english/curriculum.js";
+import speakingSituations from "../english/situations.js";
 
 const file = path => new URL("../" + path, import.meta.url);
 const source = path => readFileSync(file(path), "utf8");
@@ -51,6 +52,18 @@ test("English hints can be played from the exact recording text and have distinc
       for (const key of ["speak", "model", "audio"]) present(a[key], id + " " + key);
       assert.equal(a.options.length, 3, id);
       unique(a.options.map(o => o.label), id);
+      assert.equal(a.options[0].hint, "", id);
+      unique(a.options.slice(1).map(o => o.hint), id + " retry hints");
+      assert.ok(a.phrases.length > 0, id);
+      for (const pair of a.phrases) {
+        assert.equal(pair.length, 2, id);
+        const [en, vi] = pair;
+        present(en, id + " model phrase");
+        present(vi, id + " meaning");
+        assert.equal(en, en.trim(), id);
+        assert.notEqual(en, vi, id);
+      }
+      assert.equal(a.phrases.map(([en]) => en).join(" "), a.model, id);
       if (g < 3) for (const option of a.options) present(option.art,id);
       assert.ok(a.audio.includes(a.clue[0]), id + " clue must occur verbatim");
       for (const lines of [
@@ -81,6 +94,27 @@ test("paired listening and reply lessons ask different questions without reinter
       assert.deepEqual(activity(g,i,{answers:[]}), reply);
       for (const k of ["question","options","clue","contrast"]) assert.deepEqual(legacy[k],first[k]);
       for (const k of ["speak","model","translation"]) assert.equal(legacy[k],reply[k]);
+      assert.deepEqual(legacy.phrases,reply.phrases);
+    }
+  }
+});
+
+test("optional English speaking situations have a new prompt, a model and a self-check for each grade", () => {
+  assert.ok(source("english/index.html").includes('src="situations.js"'));
+  assert.equal(speakingSituations.length, lessons.length);
+  for (const [g, items] of speakingSituations.entries()) {
+    const id = "speaking situations " + g;
+    assert.ok(items.length >= 3, id);
+    unique(items.map(item => String(item.lesson)), id);
+    for (const field of ["title", "audio", "task", "example", "check"]) {
+      unique(items.map(item => item[field]), id + " " + field);
+    }
+    for (const item of items) {
+      assert.ok(Number.isInteger(item.lesson) && lessons[g][item.lesson - 1], id);
+      const original = activity(g, item.lesson - 1);
+      assert.notEqual(item.audio, original.audio, id);
+      assert.notEqual(item.example, original.model, id);
+      assert.ok(!item.audio.toLowerCase().includes(item.example.toLowerCase()), id + " example in cue");
     }
   }
 });

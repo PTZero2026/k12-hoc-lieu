@@ -19,6 +19,8 @@ Nên cho học sinh thử các bài đã sửa trước khi tăng khối lượn
 
 Mỗi câu luyện thêm có hai lựa chọn, gợi ý nếu sai và lời giải thích khi đúng. Học sinh được thử lại, bỏ qua hoặc chuyển bài. Phần này không ghi điểm, không lưu lựa chọn và không thay đổi điều kiện hoàn thành bài chính. Con số 398 chỉ đếm câu luyện thêm. Một câu có thể được mở từ nhiều nơi.
 
+Riêng Tiếng Anh có thêm **30 tình huống nói tự do** ngoài 398 câu chọn đáp án. Mỗi khối có 3 tình huống. Có thể mở từ trang học mà không cần hoàn thành bài trước.
+
 Đã kiểm kê dữ liệu toàn bộ các khối, so với phiên bản `bf432bb`, thử các luồng làm bài trên Chromium và xem các màn hình đại diện. Đã đối chiếu cấu trúc với hai giáo trình PDF, mỗi tài liệu 27 trang, và 26 tệp Word theo khối. Chưa thẩm định từng trang tài liệu in hay chỉnh sửa các bản in cũ.
 
 Phản ánh của học sinh là lý do rà soát. Các nhận định dưới đây dựa trên nội dung và hành vi của phần mềm. Những lượt thử bằng hồ sơ giả lập chưa cho biết tỷ lệ học sinh thấy khó, nguyên nhân ở từng lớp hay mức tiến bộ thực tế.
@@ -32,6 +34,21 @@ Phản ánh của học sinh là lý do rà soát. Các nhận định dưới �
 - **Chọn đúng rồi chưa biết nói thế nào.** Đã bổ sung 96 mẫu nói cho lớp 6–9 và diễn giải tiếng Việt cho 48 yêu cầu phản hồi. Khuyến khích học sinh nói theo ý mình. Mẫu là một cách trả lời tham khảo.
 
 **Thử ngay** tại [English Studio](../english/index.html), chọn lớp 7, bài 1 và 2 “Lịch gia đình”. Ở bài đầu, chọn nhầm bảo tàng rồi bấm **Tìm manh mối trong lời nghe**. Bài sau hỏi dì rảnh ngày nào. Khi học sinh đề nghị đi công viên vào Chủ nhật, hỏi thêm chi tiết nào cho thấy cả hai điều kiện đều thỏa mãn. Sau khi hoàn thành, mở **Thử thêm · Nghe và phân biệt**.
+
+#### Đợt cải tiến riêng cho Tiếng Anh
+
+| Khi học sinh gặp khó | Cách thử trên trang học |
+| --- | --- |
+| Chọn nhầm hai chi tiết dễ lẫn | Mỗi lựa chọn sai có một gợi ý riêng, tổng cộng 480 gợi ý. Ở mẫu giáo đến lớp 2, bấm **Nghe gợi ý** để nghe tiếng Việt, rồi nghe lại đoạn tiếng Anh. |
+| Hiểu câu hỏi nhưng chưa biết mở lời | Tại bước **Nói**, mở **Nghe mẫu và tập nói từng cụm**. Dùng hai mũi tên để chọn phần tô màu, nghe chậm và xem nghĩa. 184 bài có từ hai cụm trở lên. 56 bài ngắn giữ nguyên một lượt nghe, tổng cộng 668 phần song ngữ. |
+| Nhắc lại được nhưng phải nhìn câu mẫu | Chọn **Che lời mẫu**. Học sinh vẫn xem được ý tiếng Việt, có thể nghe lại rồi nói theo cách của mình. Không bắt buộc dùng micro. |
+| Chưa biết thay đổi lời đáp khi tình huống đổi | Từ trang học, mở **Tập nói trong tình huống mới**, hoặc chọn **Thử nói thêm** sau bài 2, 12 hoặc 20. Học sinh nghe, nói thử rồi mới mở mẫu và câu tự kiểm. Lượt này không ghi điểm, không lưu câu trả lời và không đổi bài đang học. |
+
+**Ví dụ lớp 6, bài 19–20**. Trận đấu bắt đầu lúc 9 giờ, cầu thủ đến sớm 15 phút. Ở bài 19, chọn 9 giờ để đọc gợi ý phân biệt giờ bắt đầu với giờ có mặt. Ở bài 20, câu hỏi nghe đổi sang giờ bắt đầu, còn câu hỏi nói yêu cầu giờ đến. Cho em tự nói trước khi xem mẫu. Sau đó mở **Trận đấu đổi giờ**. Với giờ bắt đầu mới là 10 giờ, em cần báo giờ đến 9 giờ 45 và giờ bắt đầu 10 giờ.
+
+**Đánh giá sau buổi học**. [Phiếu Tiếng Anh một trang A4](Phieu-Tieng-Anh.pdf) có [bản mở trên điện thoại](Phieu-Tieng-Anh.html), cũng có trong mục **Dành cho người lớn** của English Studio. Chọn một dòng cho khối đang học. Sau khoảng hai ngày, đọc tình huống mới và ghi mức hỗ trợ cần thiết. Nếu em hiểu “early” nhưng tính sai giờ, ghi riêng vướng mắc về tính thời gian.
+
+**Mở rộng theo kết quả học thử**. Nếu nhiều em chưa nhận ra từ khóa ngay cả khi nghe chậm, ưu tiên bổ sung cặp âm dễ lẫn và giọng đọc khác cho chính những bài đó. Nếu các em hiểu ý nhưng chưa tự nói, thử gợi ý bằng vài từ mở đầu rồi rút dần. Nếu các em đã vận dụng được, mở rộng từ 3 lên 6 tình huống mỗi khối bằng cách thêm 30 mục vào [ngân hàng tình huống](../english/situations.js). Mỗi mục dùng số bài hiển thị trong khối, lời nghe mới, nhiệm vụ, ví dụ và tiêu chí tự kiểm. Hệ thống tự hiển thị ở cả hai nơi.
 
 ### 2. Khoa học máy tính và AI
 
