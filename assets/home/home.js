@@ -31,6 +31,17 @@
         "Lệnh sang phải đưa robot tới đúng ô có gấu. Em đã dự đoán được kết quả của một lệnh."
       ],
       start: "Thử ra lệnh", enter: "Vào Pixel Lab", href: "computer-science/index.html"
+    },
+    ai: {
+      title: "AI đếm đúng chưa?",
+      labels: ["Nhìn hình", "Đếm lại", "Giải thích"],
+      headings: ["Đọc lời máy đoán", "Trên bàn có những gì?", "Em đã tìm ra chỗ nhầm"],
+      instructions: [
+        "AI đoán “Trên bàn có ba quyển sách”. Em nhìn từng món xem máy đếm đúng chưa nhé.",
+        "Chỉ vào từng hình và gọi tên. Chọn câu tả đúng những gì em thấy.",
+        "Có ba món đồ, nhưng chỉ hai quyển sách. Món ở giữa là bút chì. Khi AI đưa ra một con số, em hãy kiểm xem máy đang đếm gì."
+      ],
+      start: "Kiểm tra lời đoán", enter: "Vào học Sử dụng AI", href: "ai/index.html"
     }
   };
   const objects = [
@@ -70,10 +81,12 @@
   function drawObjects() {
     const list = document.createElement("div");
     list.className = "objects";
-    for (const item of objects) {
+    const checkAI = mode === "ai";
+    const items = checkAI ? [objects[1], objects[0], objects[1]] : objects;
+    for (const item of items) {
       const label = document.createElement("span");
       label.textContent = item.label;
-      const tile = step === 1
+      const tile = !checkAI && step === 1
         ? button("", "object", () => {
           if (item.image === "book-open") {
             goTo(2);
@@ -85,11 +98,35 @@
         })
         : document.createElement("div");
       tile.className = "object";
-      if (step === 2 && item.image === "book-open") tile.classList.add("selected");
+      if (step === 2 && item.image === (checkAI ? "pencil" : "book-open"))
+        tile.classList.add("selected");
       tile.append(picture(item.image), label);
       list.append(tile);
     }
     scene.replaceChildren(list);
+  }
+
+  function checkCount() {
+    const choices = document.createElement("div");
+    choices.className = "commands count-choices";
+    choices.setAttribute("role", "group");
+    choices.setAttribute("aria-labelledby", "step-title");
+    const answers = [
+      ["Ba quyển sách", "Em nhìn món ở giữa nhé. Món đó có dùng để viết được không?"],
+      ["Một quyển sách và hai bút chì", "Gọi tên hai món ở hai bên. Em thử đếm riêng số quyển sách nhé."],
+      ["Hai quyển sách và một bút chì", ""]
+    ];
+    for (const [label, hint] of answers) {
+      const choice = button(label, "direction", () => {
+        if (!hint) return goTo(2);
+        for (const item of choices.children)
+          item.setAttribute("aria-pressed", String(item === choice));
+        feedback.textContent = hint;
+      });
+      choice.setAttribute("aria-pressed", "false");
+      choices.append(choice);
+    }
+    extras.append(choices);
   }
 
   function drawBoard(position) {
@@ -180,6 +217,9 @@
     if (mode === "english") {
       drawObjects();
       soundTools();
+    } else if (mode === "ai") {
+      drawObjects();
+      if (step === 1) checkCount();
     } else {
       drawBoard(step === 2 ? 5 : 4);
       if (step === 1) commandTools();

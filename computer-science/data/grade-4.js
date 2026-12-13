@@ -197,10 +197,56 @@ window.courses[4] = {
   "Kiểm tra công bằng",
   "Đồ án và đánh giá cá nhân"
  ],
+ "topicPractice": [
+   {
+     "question": "Mỗi câu đúng được 2 điểm, sai giữ nguyên. Từ 1 điểm, em sai một câu rồi đúng một câu. Cuối cùng được mấy điểm?",
+     "correct": "3",
+     "other": "4",
+     "hint": "Lượt sai có làm điểm tăng không?",
+     "why": "Sau lượt sai vẫn là 1. Thêm 2 điểm cho lượt đúng nên được 3."
+   },
+   {
+     "question": "Cần ít nhất 5 điểm để mở màn mới. Người chơi từ 4 nhảy lên 6. Luật nào vẫn cho đi tiếp?",
+     "correct": "Điểm lớn hơn hoặc bằng 5",
+     "other": "Điểm bằng đúng 5",
+     "hint": "Người chơi có dừng ở 5 không?",
+     "why": "6 vượt 5 nên đạt yêu cầu. Kiểm bằng đúng 5 sẽ bỏ sót lượt nhảy này."
+   },
+   {
+     "question": "Bí danh của em cũng là tên thật kèm ngày sinh. Trước khi chiếu lên lớp nên làm gì?",
+     "correct": "Đổi sang tên tự nghĩ như Lá-03",
+     "other": "Chỉ đổi màu chữ",
+     "hint": "Người xem còn đọc được ngày sinh không?",
+     "why": "Một tên tự nghĩ đủ để nhận điểm và giữ kín ngày sinh."
+   },
+   {
+     "question": "Mọi ảnh mèo đều có ghế, mọi ảnh chó đều có thảm. Ảnh nào giúp xem máy có nhìn nhầm chỗ ngồi không?",
+     "correct": "Mèo trên thảm",
+     "other": "Thêm mèo trên ghế",
+     "hint": "Thử giữ con vật, đổi chỗ nó ngồi.",
+     "why": "Mèo trên thảm tách hai dấu hiệu thường đi cùng nhau. So lời đoán với tên con vật thật."
+   },
+   {
+     "question": "Lần trước đúng 3 trong 4 ảnh, lần sau đúng 4 trong 10 ảnh khác. Có thể dựa riêng vào số 4 để nói máy tốt hơn không?",
+     "correct": "Cần so trên cùng bộ ảnh",
+     "other": "Có, vì 4 lớn hơn 3",
+     "hint": "Hai lần có cùng số ảnh và cùng độ khó không?",
+     "why": "Số đúng nhiều hơn có thể do thử nhiều ảnh hơn. Giữ một bộ thử chung để so hai bản."
+   },
+   {
+     "question": "Bảng điểm chỉ hiện “Mây-01 được 2 điểm”. Em muốn xem đó là ván nào. Cần thêm gì?",
+     "correct": "Số thứ tự ván",
+     "other": "Họ tên thật của Mây",
+     "hint": "Một bạn có thể chơi nhiều lần.",
+     "why": "Số ván phân biệt từng lần chơi của cùng một bí danh mà vẫn giữ kín thông tin riêng."
+   }
+ ],
  "lessons": [
   {
    "title": "Đóng vai ô nhớ lưu điểm",
-   "question": "Bạn giữ bảng “điểm = 2”. Khi có một câu đúng, ai nhớ số mới?",
+   "question": "Ô nhớ có tên “điểm” đang cất số 2. Trả lời đúng được thêm 1 thì ai giữ số mới?",
+   "example": "Ô nhớ mang tên “điểm” giống tấm bảng có thể xóa và viết lại. Trò chơi đọc 2, cộng 1 rồi ghi 3 vào chính ô đó.",
+   "retryHint": "Đề chỉ yêu cầu đọc số đang cất. Chưa có lượt chơi để cộng hay trừ.",
    "demo": "GV trao bảng cho một em đóng vai ô nhớ, thay 2 bằng 3 trước khi nhận lượt tiếp.",
    "task": "Bạn khác gửi lần lượt đúng, sai, đúng. Người giữ bảng chỉ cập nhật khi đúng.",
    "criterion": "Từ 2 kết thúc ở 4; em đọc được giá trị sau từng lượt.",
@@ -210,6 +256,8 @@ window.courses[4] = {
   {
    "title": "Đặt điểm ban đầu",
    "question": "Ván mới mở ra còn 4 điểm từ ván trước, phải đặt lệnh nào ở đầu?",
+   "example": "Đặt điểm về 0 một lần khi mở ván. Nếu giữ 4 thì em sẽ được tính cả điểm cũ dù chưa chơi lượt nào.",
+   "retryHint": "Ván trước đã kết thúc. Đếm số câu trả lời đúng trong ván vừa mở.",
    "demo": "Đặt “đặt điểm thành 0” sau sự kiện cờ xanh, trước khi hỏi.",
    "task": "Tạo một ván đạt 2 điểm, bấm cờ mở ván mới rồi đọc biến.",
    "criterion": "Trước câu đầu ván hai, điểm bằng 0.",
@@ -219,6 +267,8 @@ window.courses[4] = {
   {
    "title": "Cộng điểm khi đúng",
    "question": "Quy ước mỗi đáp án đúng được một điểm. Lệnh cộng đặt ở nhánh nào?",
+   "example": "Đặt lệnh cộng 1 trong nhánh trả lời đúng. Khi chọn sai, trò chơi đi đường khác nên điểm được giữ nguyên.",
+   "retryHint": "Bắt đầu ở số 2. Đi thêm một bước trên dãy số theo chiều tăng.",
    "demo": "Đặt thay đổi điểm thêm 1 trong nhánh đúng, giữ biến khi sai.",
    "task": "Chạy chuỗi đúng–sai–đúng và lập bảng sau mỗi lượt.",
    "criterion": "Bảng điểm lần lượt 1, 1, 2.",
@@ -227,7 +277,9 @@ window.courses[4] = {
   },
   {
    "title": "Tìm lỗi cộng hai lần",
-   "question": "Một đáp án đúng mà điểm nhảy từ 0 lên 2. Tìm ở đâu?",
+   "question": "Mỗi câu đúng được 1 điểm. Một lần đúng mà điểm nhảy từ 0 lên 2, em xem lại chỗ nào?",
+   "example": "Đánh dấu mỗi khi lệnh cộng 1 chạy. Nếu chỉ bấm một lần mà có hai dấu, hãy xem có hai nơi cùng gọi lệnh ấy không.",
+   "choiceHints": ["Màu chữ chỉ làm bảng điểm trông khác đi. Lệnh nào làm số trên bảng thay đổi?","Đổi tên nhân vật vẫn giữ cách tính cũ. Đếm số lần lệnh tăng điểm chạy."],
    "demo": "GV đặt hai khối cộng kế tiếp trong phản hồi đúng; theo vết từng khối.",
    "task": "Học sinh gỡ một khối rồi thử một lần đúng và một lần sai.",
    "criterion": "Sau sửa, đúng cộng đúng một và sai giữ nguyên.",
@@ -236,7 +288,9 @@ window.courses[4] = {
   },
   {
    "title": "Giải thích vì sao cần đặt lại",
-   "question": "Nếu đặt lại điểm ngay trước từng câu hỏi, hai câu đúng cho kết quả gì?",
+   "question": "Nếu đặt điểm về 0 trước từng câu, hai câu đúng liên tiếp, mỗi câu được 1, sẽ còn mấy điểm?",
+   "example": "Câu đầu được 1. Sang câu sau, điểm lại về 0 rồi tăng lên 1. Em mất điểm câu đầu vì đã đặt lại quá sớm.",
+   "choiceHints": ["Đặt điểm về 0 chưa quyết định thắng hay thua. Nghĩ xem điểm cũ có còn được tính không.","Đổi số trong ô nhớ không thay nội dung câu hỏi. Nhìn lại hai ván liên tiếp."],
    "demo": "So cách khởi tạo mỗi ván với khởi tạo mỗi câu.",
    "task": "Thử hai câu đúng liên tiếp, rồi mở ván mới; giữ bảng hai phiên bản.",
    "criterion": "Bản đúng cho 2 cuối ván và 0 đầu ván mới.",
@@ -245,7 +299,9 @@ window.courses[4] = {
   },
   {
    "title": "Thiết kế hai mức khó",
-   "question": "Ba vật quen và ba vật cùng màu. Nhóm nào khó đoán hơn và vì sao?",
+   "question": "Nếu chỉ nhìn màu, dễ phân biệt ba vật khác màu hay ba vật cùng màu hơn?",
+   "example": "Đỏ, xanh, vàng cho ba dấu hiệu khác nhau. Khi cả ba đều xanh, em phải nhìn thêm hình dáng nên thử thách khó hơn.",
+   "choiceHints": ["Nếu mọi câu và lựa chọn giữ nguyên, người chơi gặp thêm thử thách nào?","Thấy sẵn đáp án thì việc chọn sẽ dễ hơn. Em cần làm mức hai khó hơn một chút."],
    "demo": "GV xây mức 1 với vật khác hình, mức 2 chỉ hiện một phần đồ vật.",
    "task": "Em chọn hai gợi ý cho từng mức rồi nhờ bạn thử mà chưa mở đáp án.",
    "criterion": "Hai mức có cùng luật điểm nhưng khác lượng thông tin.",
@@ -254,7 +310,9 @@ window.courses[4] = {
   },
   {
    "title": "Đặt sự kiện bắt đầu",
-   "question": "Khi khán giả bấm cờ, trạng thái mức nào được chuẩn bị?",
+   "question": "Trò chơi có hai mức. Bấm cờ mở ván mới, em muốn bắt đầu ở mức nào?",
+   "example": "Bấm cờ là tín hiệu bắt đầu. Trò chơi chuẩn bị mức 1, đặt lại điểm rồi mới hiện câu đầu để em chơi từ đầu.",
+   "retryHint": "Điều gì báo ván mới bắt đầu? Chuẩn bị ô điểm xong mới mời người chơi trả lời.",
    "demo": "GV xếp đặt điểm = 0, mức = 1, hiển thị câu đầu.",
    "task": "Em thử sau khi ván trước đã ở mức 2, bạn kiểm cả hai biến.",
    "criterion": "Bắt đầu lại luôn đưa về mức 1 và điểm 0.",
@@ -263,7 +321,9 @@ window.courses[4] = {
   },
   {
    "title": "Dùng điều kiện qua mức",
-   "question": "Đạt 2 điểm thì qua mức. Điểm 1, 2, 3 sẽ đi đâu?",
+   "question": "Cần ít nhất 2 điểm để qua mức. Các bạn được 1, 2 và 3 điểm sẽ đi đâu?",
+   "example": "1 còn thiếu nên ở lại. 2 vừa đủ, 3 cao hơn, cả hai đều được đi tiếp. Dấu ≥ nghĩa là lớn hơn hoặc bằng.",
+   "choiceHints": ["2 còn thiếu một điểm. Tìm số đầu tiên không còn thấp hơn 3.","1 còn cách ngưỡng hai điểm. “Vừa chạm” nghĩa là bằng đúng số đặt ra."],
    "demo": "So điều kiện điểm ≥ 2 với điểm > 2 ở trường hợp bằng ngưỡng.",
    "task": "Học sinh điền dự đoán ba giá trị rồi chạy với khối điều kiện.",
    "criterion": "1 ở mức đầu, 2 và 3 đủ điều kiện cho mức hai.",
@@ -272,7 +332,9 @@ window.courses[4] = {
   },
   {
    "title": "Chạy lại sau khi thua",
-   "question": "Sau thông báo kết thúc, bấm chơi lại có làm câu hỏi cũ còn trên sân khấu?",
+   "question": "Bấm chơi lại khi câu cuối còn trên sân khấu, em cần dọn gì?",
+   "example": "Ẩn câu cuối và lời báo kết thúc, đưa điểm và mức về lúc khởi đầu, rồi hiện câu đầu. Thử bấm lại để xem có hai câu chồng nhau không.",
+   "choiceHints": ["Đây là một ván mới. Hãy nhớ mức nào xuất hiện ở lần chơi đầu.","Nút có thể biến mất trong khi điểm cũ vẫn còn. Em cần kiểm cả mức lẫn điểm."],
    "demo": "GV tách thao tác kết thúc và sự kiện bắt đầu ván mới.",
    "task": "Một bạn cố ý chọn sai đến hết ván, bạn kia thử chơi lại và trả lời đúng.",
    "criterion": "Ván mới có câu đầu, điểm 0 trước khi trả lời và 1 sau câu đúng.",
@@ -282,6 +344,8 @@ window.courses[4] = {
   {
    "title": "Thử bằng bảng ba tình huống",
    "question": "Một ca thử có tên “chơi đúng” đã đủ để bạn tái hiện chưa?",
+   "example": "Chỉ ghi “chơi đúng” thì bạn chưa biết bắt đầu từ đâu. Ghi “đang 1 điểm, trả lời đúng một câu, mong có 2 điểm” thì bạn thử lại được.",
+   "choiceHints": ["Ba lần cùng một điểm mới thử một phía. Cần thêm số bằng và lớn hơn 3.","Cả ba số đều cao hơn ngưỡng. Tìm cả số ngay trước 3 và chính 3."],
    "demo": "Lập bảng với điểm đầu, đáp án và điểm mong đợi trước khi chạy.",
    "task": "Thử ba hàng: 0 đúng, 1 sai, 1 đúng; ghi thêm mức sau lượt cuối.",
    "criterion": "Kết quả 1, 1, 2; ca cuối chuyển mức theo quy ước.",
@@ -290,7 +354,9 @@ window.courses[4] = {
   },
   {
    "title": "Nhận dạng thông tin riêng tư",
-   "question": "Tên thật, số điện thoại, màu chiếc bút: mục nào cần cho trò đoán vật?",
+   "question": "Trò chơi hỏi màu chiếc bút. Tên thật, số điện thoại và màu bút, em cần dùng gì?",
+   "example": "Chỉ cần biết màu bút để đối chiếu câu trả lời. Em có thể chơi mà không khai tên thật hay số điện thoại.",
+   "choiceHints": ["Điểm cho biết kết quả ván chơi. Mục nào cho người khác biết nơi em sống?","Tên màn chỉ phần đang chơi. Hãy tìm thông tin riêng về gia đình."],
    "demo": "GV dùng phiếu giả và khoanh dữ liệu khiến người khác nhận ra một em.",
    "task": "Các cặp gạch những trường thừa khỏi phiếu đăng điểm mẫu.",
    "criterion": "Bảng trò chơi chỉ cần bí danh và điểm; em giải thích được một trường đã bỏ.",
@@ -300,6 +366,8 @@ window.courses[4] = {
   {
    "title": "Chọn bí danh",
    "question": "Hai bí danh “Mây” giống nhau làm bảng điểm khó đọc thế nào?",
+   "example": "Nếu hai bạn cùng tên Mây, dòng “Mây được 3 điểm” dễ khiến cả hai nhận là của mình. Dùng Mây-01 và Mây-02 để phân biệt.",
+   "choiceHints": ["Số thật có thể khiến người lạ liên lạc với em. Chọn một tên tự nghĩ kèm số thứ tự.","Nơi ở là chuyện riêng của gia đình. Bảng chỉ cần một tên dùng trong trò chơi."],
    "demo": "GV phát thẻ Mây-01, Mây-02 cho hai lượt, tránh dùng tên thật.",
    "task": "Mỗi cặp tạo hai bí danh phân biệt và tìm lại điểm của một lượt.",
    "criterion": "Em tra đúng điểm theo bí danh đã phát, không cần danh tính thật.",
@@ -309,6 +377,8 @@ window.courses[4] = {
   {
    "title": "So ảnh đồ vật với ảnh có mặt người",
    "question": "Chụp chiếc bút nhưng phía sau có khuôn mặt, ảnh đó khác hình tự vẽ thế nào?",
+   "example": "Ảnh chụp bút có thể để lộ mặt một bạn đứng sau. Nếu tự vẽ riêng chiếc bút, em có thể bỏ hết chi tiết về người khác.",
+   "choiceHints": ["Thẻ học sinh có thể hiện tên và ảnh thật. Tìm ảnh chỉ có đồ vật cần học.","Danh sách bên cạnh cốc có thông tin liên lạc. Em có thể bỏ nó khỏi khung hình."],
    "demo": "GV dùng tranh giả lập tình huống có người ở nền; mở khung cắt chỉ còn đồ vật.",
    "task": "Học sinh chọn ảnh đưa vào bộ thử rồi chỉ phần phải cắt hoặc vẽ lại.",
    "criterion": "Ảnh đã chọn chỉ còn chi tiết cần nhận dạng đồ dùng.",
@@ -318,6 +388,8 @@ window.courses[4] = {
   {
    "title": "Che tên trên ví dụ",
    "question": "Tên viết ở góc vở còn đọc được khi dùng bút màu nhạt che không?",
+   "example": "Nét màu nhạt có thể để lộ chữ. Hãy cắt bỏ phần tên hoặc dùng mảng che kín rồi mở lại ảnh đã lưu để kiểm tra.",
+   "choiceHints": ["Phóng to làm chữ dễ đọc hơn. Em cần giữ kín tên trước khi cho cả lớp xem.","Gửi nguyên ảnh khiến người nhận thấy cả phần riêng. Em cần xử lý ảnh từ trước."],
    "demo": "GV dùng ảnh minh họa có tên hư cấu rồi xuất bản đã che kín hoặc cắt bỏ.",
    "task": "Em mở lại bản xuất, phóng to kiểm cả góc và tên tệp.",
    "criterion": "Từ bản đem dùng không đọc lại được tên, vẫn nhận ra quyển vở.",
@@ -326,7 +398,9 @@ window.courses[4] = {
   },
   {
    "title": "Thiết kế bảng điểm dùng bí danh",
-   "question": "Cần hai cột nào để biết mỗi lượt đạt bao nhiêu điểm?",
+   "question": "Muốn biết bạn nào được mấy điểm mà vẫn giữ kín tên thật, em ghi hai cột gì?",
+   "example": "Một dòng “Mây-01 • 4” ghép bí danh với kết quả. Em đọc được điểm của người chơi mà vẫn giữ kín tên thật.",
+   "choiceHints": ["Nơi ở không cần cho việc so điểm. Tìm cách gọi người chơi bằng một tên tự chọn.","Cả hai mục đều là thông tin gia đình. Nhìn xem cặp nào có kết quả của ván chơi."],
    "demo": "GV lập bảng Mây-01: 2 và Lá-02: 1; hỏi có cần số điện thoại không.",
    "task": "Mỗi nhóm ghi ba lượt giả, trao bảng cho bạn đọc theo bí danh.",
    "criterion": "Em truy được điểm và không đưa thông tin nhận diện vào bảng.",
@@ -336,6 +410,8 @@ window.courses[4] = {
   {
    "title": "Gắn nhãn hình đồ vật",
    "question": "Vẽ cốc đỏ và cốc xanh. Hai hình nên chung nhãn nào?",
+   "example": "Cả hai hình cùng mang nhãn “cốc”. Nhãn trả lời câu hỏi “đây là vật gì?”, dù màu của vật thay đổi.",
+   "choiceHints": ["Đỏ tả màu ở phía sau. Đề yêu cầu tên vật đặt trên nền đó.","Nền là phần quanh đồ vật. Nhìn vào vật dùng để uống nước."],
    "demo": "Quy ước nhãn chỉ loại đồ vật, thống nhất “cốc” và “bút”.",
    "task": "Cặp học sinh gắn nhãn sáu tranh, tách tranh không nhìn rõ để hỏi lại.",
    "criterion": "Hai cốc khác màu vẫn cùng nhãn; em giải thích được quy ước.",
@@ -345,6 +421,8 @@ window.courses[4] = {
   {
    "title": "Cô minh họa huấn luyện bằng thẻ hoặc công cụ lớp",
    "question": "Nếu các ảnh cốc đều nền xanh, “máy” có thể học nhầm dấu hiệu nào?",
+   "example": "Máy có thể dùng màu phía sau thay cho hình chiếc cốc. Thử đặt bút lên nền xanh để xem nó có còn đoán đúng không.",
+   "choiceHints": ["Giờ học không xuất hiện trong các hình. Điều gì luôn đi cùng cốc và khác với bút?","Tên lớp không được dùng làm ví dụ. So phần ở phía sau hai đồ vật."],
    "demo": "GV vận hành mô phỏng bằng cách đối chiếu với thẻ đã gắn nhãn; cho cả lớp thấy một luật dựa quá nhiều vào nền.",
    "task": "Học sinh giao bộ thẻ học, cô giấu nhãn một thẻ khác rồi ghi dự đoán trước khi mở.",
    "criterion": "Em phân biệt thẻ làm ví dụ ban đầu với thẻ được đưa ra để thử.",
@@ -354,6 +432,8 @@ window.courses[4] = {
   {
    "title": "Đưa ảnh mới chưa dùng",
    "question": "Đưa lại đúng ảnh đã học có cho biết máy nhận ra một chiếc cốc mới không?",
+   "example": "Ảnh cũ chỉ cho thấy máy đoán được ảnh từng gặp. Em cần chụp một cốc khác và cất ảnh ấy riêng đến lúc thử.",
+   "choiceHints": ["Đổi bản sao sang tên mới vẫn là hình đã học. Chọn một ảnh có nội dung mới.","H2 nằm giữa H1 và H6. Em cần một ảnh ở ngoài nhóm này."],
    "demo": "Niêm phong ba hình mới, ghi số H1–H3 trước khi mở.",
    "task": "Mỗi cặp ghi nhãn mong đợi rồi quan sát cô chạy bộ thử, đếm khớp.",
    "criterion": "Bảng ghi đủ ba mã ảnh; ảnh thử chưa xuất hiện trong bộ ví dụ.",
@@ -363,6 +443,8 @@ window.courses[4] = {
   {
    "title": "Đổi màu nền và quan sát",
    "question": "Giữ nguyên hình chiếc bút nhưng đổi nền xanh thành đỏ sẽ cho biết điều gì?",
+   "example": "Nếu giữ nguyên bút mà đổi nền làm lời đoán đổi theo, đó là dấu hiệu máy có thể đang dựa vào màu nền.",
+   "choiceHints": ["Bút là vật thật. Em đang đóng vai máy chỉ dùng màu phía sau để đoán.","Đề đã cho nền xanh. Theo quy ước, máy gắn màu ấy với vật nào?"],
    "demo": "Chỉ thay nền, giữ kích thước và hình dáng để dễ giải thích khác biệt.",
    "task": "Thử cùng một vật trên hai nền, ghi nguyên hai dự đoán kể cả khi giống nhau.",
    "criterion": "Em kết luận giới hạn trong cặp ảnh đã thử, tránh khẳng định cho mọi ảnh.",
@@ -372,6 +454,8 @@ window.courses[4] = {
   {
    "title": "Ghi hai lần đoán sai",
    "question": "Máy gọi cốc nền đỏ là bút và bút nền xanh là cốc. Ghi lỗi thế nào?",
+   "example": "Ghi tên vật thật trước rồi mới ghi máy đoán gì. Với bút nền xanh bị gọi là cốc, dòng ghi là “bút / cốc”.",
+   "choiceHints": ["Em đang để lời máy đoán lên đầu. Nhìn vật thật trước rồi viết dự đoán sau.","Vế đầu đã đúng. Vế sau phải ghi đúng điều máy đã nói, kể cả khi máy nhầm."],
    "demo": "GV lập cột mã ảnh, nhãn thật, nhãn dự đoán và nét có thể gây nhầm.",
    "task": "Hai bạn ghi hai dòng lỗi riêng, phân biệt điều quan sát và lời giải thích dự đoán.",
    "criterion": "Mỗi lỗi có cặp nhãn đúng–đoán và một ảnh để kiểm lại.",
@@ -381,6 +465,8 @@ window.courses[4] = {
   {
    "title": "Đếm số ảnh từng lớp",
    "question": "Bộ ví dụ có 5 cốc và 1 bút. Nhãn nào ít được đại diện?",
+   "example": "Chỉ có một hình bút để học trong khi cốc có năm. Bút là nhóm ít ví dụ hơn, nên em cần tìm thêm các kiểu bút khác.",
+   "retryHint": "Chỉ tay vào H4, H5 rồi H6. Nhớ tính cả ảnh đầu và ảnh cuối.",
    "demo": "GV xếp hai chồng thẻ và ghi số lượng từng nhãn.",
    "task": "Nhóm lập bảng cho bộ của mình, chọn nhóm còn thiếu ví dụ.",
    "criterion": "Em báo cả hai số, không chỉ tổng 6.",
@@ -389,7 +475,9 @@ window.courses[4] = {
   },
   {
    "title": "Thử bộ ảnh lệch về một màu",
-   "question": "Bộ học có cốc luôn trên nền xanh. Cốc trên nền vàng sẽ ra sao?",
+   "question": "Nếu chỉ thấy cốc nền xanh lúc học, em có biết chắc máy đoán đúng cốc trên nền vàng không?",
+   "example": "Chưa đủ bằng chứng. Em có thể giữ cốc, thay nền bằng màu vàng rồi ghi lại lời máy đoán để kiểm tra.",
+   "choiceHints": ["Ta có thể đếm ngay các ảnh xanh trong bộ hiện tại. Màu nền nào còn chưa xuất hiện?","Nhãn thật đã có để chấm từng ảnh. Em cần tìm hoàn cảnh chưa được thử."],
    "demo": "GV giữ lại hai ảnh khác nền, không dùng chúng làm ví dụ học.",
    "task": "Lập dự đoán rồi thử; so kết quả riêng cho cùng nền và nền mới.",
    "criterion": "Em ghi ảnh nền nào gây nhầm và bằng chứng của lượt thử.",
@@ -399,6 +487,8 @@ window.courses[4] = {
   {
    "title": "Bổ sung ví dụ thiếu",
    "question": "Để bớt nhầm do màu, nên thêm nhiều bản sao của cùng một ảnh hay thêm nền khác?",
+   "example": "Thêm ảnh cùng vật trên nhiều nền giúp máy gặp cả bút lẫn cốc ở từng màu. Sao chép một ảnh chỉ lặp lại màu cũ.",
+   "choiceHints": ["Bản sao này vẫn là cốc. Hãy kiểm tra cả tên vật và màu nền đang bị thiếu.","Tên người cầm bút không tạo ra tấm ảnh còn thiếu. Em cần thấy bút trên nền nào?"],
    "demo": "Minh họa cốc đỏ, xanh trên hai nền và bút cũng trên hai nền.",
    "task": "Bổ sung tranh mới vào bộ học nhưng giữ nguyên bộ thử tách riêng.",
    "criterion": "Em chỉ được ví dụ vừa thêm và sự đa dạng nó mang lại.",
@@ -408,6 +498,8 @@ window.courses[4] = {
   {
    "title": "So kết quả trước sau",
    "question": "Trước đúng 2/4, sau đúng 3/4 trên cùng bốn ảnh. Có thể báo gì?",
+   "example": "Đúng thêm 1 ảnh trong chính bộ bốn ảnh, từ 2 lên 3. Em chưa biết kết quả trên những ảnh khác.",
+   "retryHint": "So số đúng lần sau với số đúng lần đầu bằng cách lấy số lớn trừ số nhỏ.",
    "demo": "GV đánh dấu theo từng mã để nhìn ảnh nào đổi từ sai sang đúng.",
    "task": "Học sinh đối chiếu hai cột và tìm xem còn ảnh nào sai ở cả hai lần.",
    "criterion": "Tăng một ảnh đúng trên bộ bốn ảnh; ghi rõ mẫu thử và lỗi còn lại.",
@@ -417,6 +509,8 @@ window.courses[4] = {
   {
    "title": "Viết một giới hạn của mô hình",
    "question": "Nếu chưa thử ảnh chụp tối, nên nói gì khi giới thiệu trò chơi?",
+   "example": "Em có thể nói “Trò chơi đã thử với ảnh đủ sáng. Em chưa biết kết quả khi chụp tối”. Nêu rõ điều đã kiểm và điều còn bỏ ngỏ.",
+   "choiceHints": ["Mới kiểm bốn ảnh thì còn rất nhiều ảnh chưa gặp. Từ “luôn” có chắc không?","Một lớp khác có thể dùng đồ vật và nền khác. Em mới có kết quả trên bốn ảnh."],
    "demo": "GV đổi “nhận ra mọi đồ vật” thành câu mô tả phạm vi ảnh đã thử.",
    "task": "Em viết một giới hạn và một phép thử tiếp theo cho cùng đối tượng.",
    "criterion": "Phiếu nêu được điều chưa biết, ví dụ ảnh tối, và cách kiểm tra bằng ảnh mới.",
@@ -424,91 +518,110 @@ window.courses[4] = {
    "support": "So các phiên bản trên đúng cùng mã ảnh."
   },
   {
-   "title": "Chốt người dùng và tiêu chí thành công",
-   "question": "Người dùng cần nhìn thấy điều gì để biết sản phẩm đã làm đúng việc?",
+   "title": "Bảng điểm của từng ván",
+   "question": "Bạn vừa bấm chơi lại. Nhìn đâu để biết điểm nào thuộc ván mới?",
+   "starter": "Kẻ hai dòng ván 1 và ván 2. Cùng một bí danh, ghi điểm khi bắt đầu và khi kết thúc từng ván.",
    "demo": "GV đóng vai người dùng, đưa một trường hợp thành công và một trường hợp dễ nhầm. Cả lớp chuyển mong muốn thành dấu hiệu quan sát được.",
-   "task": "Mời người chơi thử một ván đoán vật và chơi lại. Ghi cách họ nhận ra điểm thuộc đúng ván, đúng bí danh.",
+   "task": "Dùng tên trong trò chơi như Mây-01. Chơi một ván đoán đồ vật rồi bấm chơi lại. Dựa vào đâu em biết điểm thuộc về ai và ở ván nào?",
+   "selfCheck": "Em đã chỉ cách nhận ra điểm của từng ván theo bí danh.",
    "criterion": "Tiêu chí có điểm sau hai ván và hai dự đoán trên hình mới để giải thích.",
    "materials": "Bộ ảnh tự vẽ; hai ván; bảng điểm theo bí danh; bảng lỗi trên ảnh chưa học.",
    "support": "Cho em đánh dấu khối đặt điểm ở lần bắt đầu ván mới."
   },
   {
-   "title": "Phác thảo cá nhân và đọc thử",
-   "question": "Nếu chỉ đưa bản phác cho bạn, chỗ nào bạn sẽ phải đoán?",
+   "title": "Vẽ đường đi của một câu hỏi",
+   "question": "Trên sơ đồ, em xem ảnh trước hay sau khi chọn đáp án?",
+   "starter": "Vẽ hình chiếc ảnh cạnh bước hiện câu hỏi. Khoanh đúng nơi trò chơi cần thay đổi ô điểm.",
    "demo": "Mỗi em phác riêng trước khi trao đổi. Người đọc chỉ theo dấu trên bản, tác giả ghi lại điểm người đọc cần hỏi.",
-   "task": "Vẽ sơ đồ mở ván → đặt điểm → hỏi → xử lý đáp án. Bạn đánh dấu vị trí lấy ảnh thử và cập nhật điểm.",
+   "task": "Vẽ các bước từ lúc mở ván đến khi tính điểm cho một câu trả lời. Đánh dấu nơi em xem ảnh và nơi trò chơi cộng điểm.",
+   "selfCheck": "Em đã đánh dấu nơi đặt điểm đầu ván và nơi cộng điểm.",
    "criterion": "Sơ đồ thể hiện rõ chỉ khởi tạo đầu ván, chỉ cộng ở nhánh đúng.",
    "materials": "Bộ ảnh tự vẽ; hai ván; bảng điểm theo bí danh; bảng lỗi trên ảnh chưa học.",
    "support": "Cho em đánh dấu khối đặt điểm ở lần bắt đầu ván mới."
   },
   {
-   "title": "Làm bản đầu cho một trường hợp",
-   "question": "Trường hợp nhỏ nhất nào cho thấy ý tưởng có thể hoạt động?",
+   "title": "Lượt đầu của Mây-01",
+   "question": "Mây-01 đang 0 điểm. Chọn đúng “cốc” thì bảng sẽ đổi thế nào?",
+   "starter": "Viết “trước …, sau …” rồi tự bấm thử một lần để so với dự đoán.",
    "demo": "Chốt đầu vào và kết quả dự kiến trước khi tạo bản đầu. Chạy một lượt rồi đối chiếu từng bước.",
-   "task": "Dựng một câu hỏi nhận dạng cốc cho bí danh Mây-01. Ghi điểm mong đợi trước và sau một lượt đúng.",
+   "task": "Vẽ một chiếc cốc. Đặt một câu hỏi cho bạn chơi tên Mây-01. Ghi điểm trước và sau khi bạn trả lời đúng.",
+   "selfCheck": "Em đã so điểm của Mây-01 trước và sau lượt trả lời đúng.",
    "criterion": "Điểm bắt đầu 0 rồi lên 1, thông báo gắn đúng bí danh.",
    "materials": "Bộ ảnh tự vẽ; hai ván; bảng điểm theo bí danh; bảng lỗi trên ảnh chưa học.",
    "support": "Cho em đánh dấu khối đặt điểm ở lần bắt đầu ván mới."
   },
   {
-   "title": "Hoàn thiện luồng chính",
-   "question": "Hai phần làm riêng đã nối thành một lượt dùng trọn vẹn chưa?",
+   "title": "Chơi và so hai ván",
+   "question": "Ván sau đúng ít hơn ván trước. Làm sao biết trò chơi có cộng lẫn điểm?",
+   "starter": "Dùng một màu cho mỗi ván, đánh một dấu cho mỗi câu đúng rồi so từng hàng với bảng điểm.",
    "demo": "GV cho một em làm người dùng, một em theo dấu dữ liệu hoặc động tác. Sau lượt đầu, đổi vai để cả hai giải thích được phần mình làm.",
-   "task": "Hoàn thiện hai mức và câu cuối ván; chơi ván một đúng hai lần, ván hai đúng một lần. Kiểm dữ liệu lưu theo lượt.",
+   "task": "Chơi hai ván. Ván đầu trả lời đúng hai câu. Ván sau đúng một câu. Ghi điểm riêng từng ván rồi so với bảng điểm của trò chơi.",
+   "selfCheck": "Em đã kiểm tra điểm của từng ván bằng số câu trả lời đúng.",
    "criterion": "Kết quả hai ván là 2 và 1, không cộng thành 3 ở ván hai.",
    "materials": "Bộ ảnh tự vẽ; hai ván; bảng điểm theo bí danh; bảng lỗi trên ảnh chưa học.",
    "support": "Cho em đánh dấu khối đặt điểm ở lần bắt đầu ván mới."
   },
   {
-   "title": "Thử một tình huống khác mẫu",
-   "question": "Nếu đổi một điều kiện của ca mẫu, dự đoán nào phải đổi theo?",
+   "title": "Đổi nền ảnh thử",
+   "question": "Đổi nền ảnh bút có làm đổi tên vật thật không?",
+   "starter": "Giữ lại ảnh gốc. Với mỗi ảnh, ghi tên vật trước rồi mới xem máy đoán gì.",
    "demo": "Giữ bản đang chạy. Thay đúng một yếu tố trong ca thử, ghi dự đoán trước rồi khoanh vị trí đầu tiên có khác biệt.",
-   "task": "Thay nền một ảnh bút bằng màu thường dùng cho cốc. Dùng nhãn vật thật để đối chiếu rồi thử thêm ảnh cốc trên nền lạ.",
+   "task": "Vẽ bút trên nền xanh và cốc trên nền đỏ. Dùng quy tắc máy chỉ nhìn màu nền của tiết 20. So tên máy đoán với tên vật thật.",
+   "selfCheck": "Em đã so điều máy đoán với đồ vật thật khi đổi nền ảnh.",
    "criterion": "Hai lượt có mã ảnh, dự đoán, nhãn thật; nếu mẫu chưa sai, dùng hai ca sai đã lưu ở tiết 20 để giải thích.",
    "materials": "Bộ ảnh tự vẽ; hai ván; bảng điểm theo bí danh; bảng lỗi trên ảnh chưa học.",
    "support": "Cho em đánh dấu khối đặt điểm ở lần bắt đầu ván mới."
   },
   {
-   "title": "Quan sát người dùng thử",
-   "question": "Bạn ngoài nhóm sẽ sử dụng sản phẩm thế nào nếu tác giả không chỉ tay?",
+   "title": "Mời bạn chơi lại",
+   "question": "Người chơi mới có biết mình đã bắt đầu ván khác chưa?",
+   "starter": "Nhờ bạn nói thành tiếng khi bấm chơi lại. Em chép chuỗi chọn đúng, sai để thử giống bạn.",
    "demo": "Giao bạn thẻ nhiệm vụ và quan sát. Ghi nguyên thao tác cùng kết quả, rồi để tác giả tự tái hiện nhận xét trên chính phiên bản vừa dùng.",
-   "task": "Người chơi mới dùng bí danh, chơi lại và kể lúc thấy điểm khác dự kiến. Nhóm tái hiện bằng cùng chuỗi đáp án.",
+   "task": "Mời bạn dùng một tên trong trò chơi và chơi lại. Nếu điểm khác điều bạn nghĩ, ghi các lượt đúng, sai rồi thử lại theo đúng thứ tự đó.",
+   "selfCheck": "Em đã thử lại đúng lượt chơi mà bạn thấy điểm khác dự đoán.",
    "criterion": "Nhận xét có tên ván, điểm trước và sau thao tác, không chứa danh tính người chơi.",
    "materials": "Bộ ảnh tự vẽ; hai ván; bảng điểm theo bí danh; bảng lỗi trên ảnh chưa học.",
    "support": "Cho em đánh dấu khối đặt điểm ở lần bắt đầu ván mới."
   },
   {
-   "title": "Sửa lỗi và kiểm tra lại",
-   "question": "Sau khi sửa một điểm, bằng chứng nào cho thấy phần cũ vẫn hoạt động?",
+   "title": "Sửa điểm đầu ván",
+   "question": "Một câu sai ngay đầu ván hai sẽ để lại số điểm nào?",
+   "starter": "Ghi ba mốc, cuối ván một, đầu ván hai và sau câu đầu. So các số để xem điểm cũ mất lúc nào.",
    "demo": "Đặt tên hai phiên bản trước/sau. Dùng lại ca đã đạt và ca cần sửa, giữ cùng điều kiện xuất phát.",
-   "task": "Đặt lại điểm đúng chỗ đầu ván. Thử một ván có hai câu đúng và ván mới bắt đầu bằng một câu sai.",
+   "task": "Cho trò chơi đặt điểm về 0 khi bắt đầu mỗi ván. Chơi ván đầu đúng hai lần, ván sau mở đầu bằng một câu sai. Xem điểm ở từng bước.",
+   "selfCheck": "Em đã xem điểm ngay đầu ván hai và sau câu trả lời sai.",
    "criterion": "Ván đầu 2 điểm, đầu và cuối lượt sai của ván hai đều 0; so bản trước/sau.",
    "materials": "Bộ ảnh tự vẽ; hai ván; bảng điểm theo bí danh; bảng lỗi trên ảnh chưa học.",
    "support": "Cho em đánh dấu khối đặt điểm ở lần bắt đầu ván mới."
   },
   {
-   "title": "Nghiệm thu theo tiêu chí của lớp",
-   "question": "Ai khác có thể nghiệm thu sản phẩm bằng cùng bộ tiêu chí?",
+   "title": "Tìm lỗi tính điểm và lỗi đoán",
+   "question": "Nếu máy gọi nhầm bút là cốc, em dựa vào đâu để xem trò chơi tính điểm đúng chưa?",
+   "starter": "Kẻ các cột vật thật, lời máy đoán, câu người chơi chọn và điểm được cộng. So từng cặp riêng.",
    "demo": "Trao bộ ca và sản phẩm cho người kiểm. Với từng tiêu chí, yêu cầu chỉ đúng dòng dữ liệu, hành động hoặc kết quả nhìn thấy.",
-   "task": "Nghiệm thu bằng bảng hai ván và hai ảnh mới có dự đoán sai ở bộ minh họa. Tách lỗi trò chơi khỏi lỗi máy đoán.",
+   "task": "Đọc bảng điểm của hai ván. Xem lại hai ảnh máy đoán sai. Em chỉ ra khi nào lỗi do cộng điểm, khi nào do máy gọi sai tên vật.",
+   "selfCheck": "Em đã kiểm tra riêng cách cộng điểm và cách máy đoán ảnh.",
    "criterion": "Em đối chiếu đúng điểm từng ván và giải thích hai nhầm lẫn bằng đặc điểm ảnh đã quan sát.",
    "materials": "Bộ ảnh tự vẽ; hai ván; bảng điểm theo bí danh; bảng lỗi trên ảnh chưa học.",
    "support": "Cho em đánh dấu khối đặt điểm ở lần bắt đầu ván mới."
   },
   {
-   "title": "Trình diễn và giải thích cá nhân",
-   "question": "Nếu bỏ một quyết định của em, phần nào của sản phẩm sẽ thay đổi?",
+   "title": "Giải thích khối đặt lại điểm",
+   "question": "Nếu bỏ khối đặt lại điểm, em sẽ thấy gì khi bắt đầu ván sau?",
+   "starter": "Chọn một ván kết thúc với điểm lớn hơn 0. Vẽ hai bảng dự kiến khi có và khi bỏ khối đó.",
    "demo": "GV gọi từng em trình diễn ngắn. Bạn cùng nhóm giữ vai người xem; GV hỏi thêm một câu về nguyên nhân và bằng chứng.",
-   "task": "Từng em chỉ vào một khối cập nhật điểm và một hình có nền gây nhầm; trả lời nếu bỏ khối đặt lại thì chuyện gì xảy ra.",
+   "task": "Chỉ khối đặt điểm về 0 và một hình có nền dễ gây nhầm. Kể điều có thể xảy ra nếu bỏ khối đặt lại điểm.",
+   "selfCheck": "Em đã chỉ khối đặt lại điểm và một nền ảnh dễ gây nhầm.",
    "criterion": "Lời giải thích liên kết biến với kết quả và thuộc tính ảnh với sai số.",
    "materials": "Bộ ảnh tự vẽ; hai ván; bảng điểm theo bí danh; bảng lỗi trên ảnh chưa học.",
    "support": "Cho em đánh dấu khối đặt điểm ở lần bắt đầu ván mới."
   },
   {
-   "title": "Thử thách thay đổi độc lập",
-   "question": "Yêu cầu mới làm thay đổi phần nào và phần nào vẫn phải đúng?",
+   "title": "Tự thử ảnh mới và hai ván",
+   "question": "Em dự đoán các kết quả nào khi thử ảnh mới và chơi hai ván riêng?",
    "demo": "GV giao bản đầu giống nhau và phiếu yêu cầu cho từng em. Học sinh tự dự đoán, thực hiện và kiểm tra trước khi nhận phản hồi. Không dùng AI trong lượt đánh giá độc lập.",
-   "task": "Tự thêm một ảnh nền chưa dùng, ghi nhãn thật trước khi thử. Sửa bản quên đặt lại điểm, chạy hai ván riêng.",
+   "task": "Tự thêm một ảnh có nền chưa dùng, ghi nhãn thật rồi thử. Sửa bản trò chơi quên đặt lại điểm. Chơi hai ván, ghi các kết quả và giải thích cách em kiểm tra.",
+   "selfCheck": "Em đã tự thử ảnh mới và ghi lại điểm ở cả hai ván.",
    "criterion": "Có kết quả ảnh mới dù đoán đúng hay sai, và bảng chứng minh đầu ván hai về 0.",
    "materials": "Bộ ảnh tự vẽ; hai ván; bảng điểm theo bí danh; bảng lỗi trên ảnh chưa học.",
    "support": "Thu bản làm đầu tiên và lời giải thích của từng em trước khi chữa bài. Ghi riêng phần tự làm và phần cần gợi ý."

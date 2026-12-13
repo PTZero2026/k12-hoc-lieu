@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Phiếu quan sát học thử · VNEST K12</title>
+  <style>
+    @page { size:A4; margin:0 }
+    * { box-sizing:border-box }
+    :root { --ink:#163b36; --text:#223d3a; --green:#146957; --muted:#465d59; --line:#b5c7bf; --tint:#e8f3ec }
+    body { margin:0; background:#edf2ef; color:var(--text); font:10.6pt/1.42 "Segoe UI",Arial,sans-serif }
+    .screen { max-width:210mm; margin:22px auto 0; display:flex; gap:12px; justify-content:space-between; align-items:center; font-size:15px; padding:0 12px }
+    button { padding:11px 17px; background:var(--ink); color:white; border:0; font:600 15px "Segoe UI",Arial,sans-serif; border-radius:7px; cursor:pointer; white-space:nowrap }
+    .page { width:210mm; min-height:297mm; margin:6mm auto; padding:11mm 14mm; background:white; display:flex; flex-direction:column; box-shadow:0 4px 24px #17392e12; break-after:page }
+    .page:last-child { break-after:auto }
+    header,footer { display:flex; align-items:center; justify-content:space-between; gap:8px; font-weight:600 }
+    header { border-top:4px solid var(--green); padding-top:2.2mm; color:var(--green); font-size:9.5pt; letter-spacing:.06em }
+    footer { font-size:9pt; color:var(--muted); border-top:1px solid var(--line); padding-top:2mm; margin-top:auto; }
+    footer b { color:var(--green); white-space:nowrap }
+    h1,h2,p { margin:0 }
+    h1 { margin-top:4mm; color:var(--ink); font-size:24pt; line-height:1.16; letter-spacing:-.025em }
+    .lead { margin-top:2mm; color:var(--muted) }
+    h2 { font-size:13pt; color:var(--ink); line-height:1.32; margin:3.7mm 0 1.3mm }
+    h2 span { color:var(--green); margin-right:2mm; font-variant-numeric:tabular-nums }
+    .identity { display:grid; grid-template-columns:1fr 2fr 1fr; column-gap:6mm; margin:4mm 0 0; }
+    .identity div, .write { border-bottom:1px solid #a2b6ad; min-height:7.5mm; }
+    .note { background:var(--tint); padding:2.5mm 4mm; border-left:3px solid var(--green); color:var(--ink); margin-top:3mm }
+    .write { margin-top:1mm }
+    .choices { display:flex; flex-wrap:wrap; gap:2mm 6mm; margin:1.8mm 0; align-items:center }
+    i { display:inline-block; width:3.6mm; height:3.6mm; border:1.2px solid #506d64; border-radius:2px; margin-right:1.1mm; vertical-align:-.45mm }
+    table { width:100%; border-spacing:0; border-collapse:collapse; margin:2.5mm 0 0; text-align:left }
+    th,td { border-bottom:1px solid var(--line); padding:1.65mm 1.7mm; vertical-align:top }
+    th { color:var(--green); background:var(--tint); font-weight:650; font-size:9.5pt }
+    .observe th:not(:first-child),.observe td:not(:first-child) { text-align:center; width:17% }
+    .observe th:first-child { width:49% }
+    .observe td:first-child { font-size:10.2pt }
+    .observe i { margin:0 }
+    .small { font-size:9.4pt; color:var(--muted); margin-top:1.3mm }
+    .next { margin-top:3mm; font-weight:600 }
+    .bank h2 { margin-top:3mm; margin-bottom:0 }
+    .bank table { margin-top:.6mm; table-layout:fixed; font-size:10pt; line-height:1.28 }
+    .bank td { padding:1.45mm 1.4mm }
+    .bank td:first-child { width:21%; font-weight:650; color:var(--green); }
+    .bank td:nth-child(2) { width:48% }
+    .bank td:last-child { width:31% }
+    .bank td span { display:block; font-weight:400; color:var(--muted); font-size:9.4pt }
+    .bank .key { font-size:9.5pt; padding:2.1mm 1.6mm; background:var(--tint); color:var(--green); font-weight:650; display:grid; grid-template-columns:21% 48% 31%; margin-top:3mm; gap:0 }
+    .bank .note { font-size:10pt }
+    @media print {
+      * { -webkit-print-color-adjust:exact; print-color-adjust:exact }
+      body { background:white }
+      .screen { display:none }
+      .page { width:210mm; min-height:296.5mm; margin:0; box-shadow:none }
+    }
+    @media screen and (max-width:810px) {
+      .screen,.page { width:100%; padding:16px }
+      .screen { flex-wrap:wrap; margin-top:0 }
+      .page { margin:0 auto 12px; min-height:0; font-size:16px }
+      h1 { font-size:26px }
+      header,footer { flex-wrap:wrap; font-size:12px }
+      footer { margin-top:22px }
+      .identity { grid-template-columns:1fr }
+      .identity div { min-height:38px; margin-top:5px }
+      .observe th { font-size:12px; word-spacing:30px; padding:6px 2px }
+      .observe th:first-child { word-spacing:normal; width:43% }
+      .observe td { vertical-align:middle; padding:8px 2px }
+      .bank .key { display:none }
+      .bank tr,.bank td { display:block; width:100% !important; border:0; padding:0 }
+      .bank tr { border-bottom:1px solid var(--line); padding:10px 0 }
+      .bank td { font-size:15px; margin-top:5px }
+      .bank td:first-child span { display:inline; margin-left:7px }
+      .bank td:last-child::before { content:"Quan sát · "; font-weight:650 }
+    }
+  </style>
+</head>
+<body>
+  <div class="screen"><span>Phiếu ghi tay cho giáo viên và gia đình. In trang 1 cho mỗi lượt học, giữ trang 2 để chọn bài.</span><button type="button" onclick="window.print()">In hoặc lưu PDF</button></div>
+  <section class="page" aria-labelledby="title">
+    <header><span>VNEST K12</span><span>QUAN SÁT HỌC THỬ &nbsp; / &nbsp; 01</span></header>
+    <h1 id="title">Em vướng ở bước nào?</h1>
+    <p class="lead">Một em · Một bài · Khoảng 8–10 phút. Quan sát cách em làm và hỏi lý do. Có thể dừng khi em mệt. Với trẻ nhỏ, chấp nhận chỉ tay, vẽ hoặc làm mẫu.</p>
+    <div class="identity"><div>Khối</div><div>Môn và tên bài</div><div>Ngày</div></div>
+    <div class="choices"><b>Thiết bị</b><span><i></i>Điện thoại</span><span><i></i>Máy tính bảng</span><span><i></i>Máy tính</span><span><i></i>Giấy, đồ vật</span></div>
+    <div class="note"><strong>Lời mời</strong> &nbsp;“Hôm nay mình thử xem bài học có dễ hiểu không. Con cứ làm theo cách của con. Nếu thấy khó ở đâu, con chỉ cho cô/chú xem nhé.”</div>
+    <h2><span>01</span>Trước khi gợi ý</h2>
+    <p>“Con nghĩ bài này muốn con làm gì? Con bắt đầu từ đâu?” Ghi lời nói hoặc hành động đầu tiên.</p>
+    <div class="write"></div><div class="write"></div>
+    <h2><span>02</span>Trong lúc làm bài</h2>
+    <p>Để em thử trước. Nếu em dừng, cho nghe hoặc đọc lại, rồi mở một gợi ý. Chỉ làm mẫu khi cần.</p>
+    <table class="observe" aria-label="Bảng quan sát mức hỗ trợ">
+      <thead><tr><th>Đánh dấu một ô mỗi hàng</th><th>Tự làm</th><th>Cần giúp</th><th>Chưa rõ</th></tr></thead>
+      <tbody>
+        <tr><td>Nói hoặc chỉ đúng yêu cầu</td><td><i></i></td><td><i></i></td><td><i></i></td></tr>
+        <tr><td>Thực hiện được bước đầu tiên</td><td><i></i></td><td><i></i></td><td><i></i></td></tr>
+        <tr><td>Thử cách khác khi gặp lỗi</td><td><i></i></td><td><i></i></td><td><i></i></td></tr>
+        <tr><td>Giải thích bằng một chi tiết cụ thể</td><td><i></i></td><td><i></i></td><td><i></i></td></tr>
+      </tbody>
+    </table>
+    <p class="small">Để trống hàng không áp dụng. Chọn “Chưa rõ” khi em đã thử nhưng chưa đủ căn cứ kết luận.</p>
+    <div class="choices"><b>Khó ở</b><span><i></i>Từ ngữ</span><span><i></i>Nghe / nhìn</span><span><i></i>Nút bấm</span><span><i></i>Kiến thức</span><span><i></i>Chưa xác định</span></div>
+    <p>Từ, câu hoặc thao tác khiến em dừng và điều đã giúp em đi tiếp</p>
+    <div class="write"></div><div class="write"></div>
+    <h2><span>03</span>Thử lại sau khoảng 48 giờ</h2>
+    <p>Chọn tình huống ở trang 2. Để em tự thử và hỏi “Điều gì khiến con chọn cách đó?”</p>
+    <div class="choices"><span><i></i>Tự làm và giải thích</span><span><i></i>Cần gợi ý</span><span><i></i>Chưa làm được</span><span><i></i>Chưa thử lại</span></div>
+    <p>Chi tiết em đã dùng để giải thích</p><div class="write"></div>
+    <p class="next">Một thay đổi nên thử ở bài này</p><div class="write"></div>
+    <footer><span>Dùng cho việc sửa bài học. Không ghi tên thật, thông tin liên hệ hay điểm số.</span><b>1 / 2</b></footer>
+  </section>
+  <section class="page bank" aria-labelledby="bank-title">
+    <header><span>VNEST K12</span><span>TÌNH HUỐNG THỬ LẠI &nbsp; / &nbsp; 02</span></header>
+    <h1 id="bank-title">Đổi dữ kiện, xem em hiểu đến đâu</h1>
+    <p class="lead">Chọn một dòng gần với bài đã học. Người lớn chỉ đọc phần giữa, có thể thay bằng tranh hoặc đồ vật. Che cột cuối và chờ em giải thích trước khi gợi ý. Mọi lịch và bản tin đều là ví dụ giả định.</p>
+    <div class="key" aria-hidden="true"><span>Bài gốc</span><span>Câu hỏi khi thử lại</span><span>Điều cần quan sát</span></div>
+    <h2>Mẫu giáo đến lớp 2</h2>
+    <table aria-label="Hoạt động thử lại từ mẫu giáo đến lớp 2"><tbody>
+      <tr><td>Tiếng Anh<span>Lớp 1 · Bài 1</span></td><td>Vẽ bé trai cầm diều, bé gái cầm diều và bé trai cầm bóng. Đọc “This is my brother. He has a kite.” Con chỉ hình nào?</td><td>Chỉ bé trai cầm diều. Em dựa vào cả “brother” và “kite”.</td></tr>
+      <tr><td>Tin học<span>Mẫu giáo · Tiết 26</span></td><td>Vẽ lưới 3 × 3. Đặt robot ở góc dưới trái, gấu ở góc dưới phải. Con đưa robot tới gấu thế nào?</td><td>Chỉ ô đầu, ô đích và từng bước. Hai bước sang phải là một cách.</td></tr>
+      <tr><td>Sử dụng AI<span>Lớp 1 · Bài 3</span></td><td>Đặt năm hạt giấy. “Máy bảo có bốn hạt. Con làm sao biết máy nói đúng không?”</td><td>Chạm mỗi hạt một lần và đếm được năm hạt.</td></tr>
+    </tbody></table>
+    <h2>Lớp 3–5</h2>
+    <table aria-label="Hoạt động thử lại lớp 3 đến lớp 5"><tbody>
+      <tr><td>Tiếng Anh<span>Lớp 4 · Bài 2</span></td><td>“I can get the plates, but I can’t wash the vegetables.” Em nhận việc gì? Nói một câu để giúp bạn.</td><td>Nhận rửa rau, chẳng hạn “I can wash the vegetables.”</td></tr>
+      <tr><td>Tin học<span>Lớp 5 · Tiết 30</span></td><td>Lúc 8 giờ đo được 0 °C. Lúc 10 giờ quên đo. Em đánh dấu hai thời điểm ấy trên biểu đồ ra sao?</td><td>Vẽ một điểm ở mức 0 lúc 8 giờ và ghi thiếu số đo lúc 10 giờ.</td></tr>
+      <tr><td>Sử dụng AI<span>Lớp 5 · Bài 3</span></td><td>Bạn gửi ảnh sân trường đang sửa, bảo mai nghỉ học. Ảnh không ghi ngày. Em nhắn lại gì?</td><td>Nhờ người lớn cùng xem tin mới của trường rồi mới chia sẻ.</td></tr>
+    </tbody></table>
+    <h2>Lớp 6–9</h2>
+    <table aria-label="Hoạt động thử lại lớp 6 đến lớp 9"><tbody>
+      <tr><td>Tiếng Anh<span>Lớp 7 · Bài 1–2</span></td><td>“My aunt is free on Saturday. The park is closed that day. The museum is open.” Em hẹn ở đâu, hôm nào, vì sao?</td><td>Chọn bảo tàng vào thứ Bảy. Nêu ngày dì rảnh và nơi mở cửa.</td></tr>
+      <tr><td>Tin học<span>Lớp 6 · Tiết 18</span></td><td>Tổng bắt đầu bằng 0. Ba vé lần lượt là 20.000, 40.000 và 20.000 đồng. Sau mỗi vé, tổng là bao nhiêu?</td><td>Ghi được 20.000, 60.000, 80.000 và giải thích cách giữ tổng trước.</td></tr>
+      <tr><td>Sử dụng AI<span>Lớp 7 · Dự án</span></td><td>Lịch ghi phòng đọc mở 9–15 giờ. Bài đăng nói 19 giờ vẫn mở. Em viết lại thông báo thế nào?</td><td>Nêu giờ có trên lịch. Hỏi lại người phụ trách về giờ tối.</td></tr>
+    </tbody></table>
+    <h2>Lớp 10–12</h2>
+    <table aria-label="Hoạt động thử lại lớp 10 đến lớp 12"><tbody>
+      <tr><td>Tin học<span>Lớp 10 · Tiết 14</span></td><td>P03 và P04 cùng tên “Âm nhạc” ở hai tòa. Có một lượt đặt P04. Em ghép bảng theo gì?</td><td>Dùng mã phòng. Ghép theo tên có thể tạo hai hàng.</td></tr>
+      <tr><td>Sử dụng AI<span>Lớp 11 · Bài 1</span></td><td>Quy định 2025 cho mượn sách 7 ngày. Bản hiệu lực từ 2026 cho mượn 12 ngày. Em trả lời người hỏi về năm 2025 thế nào?</td><td>Trả lời 7 ngày và dẫn bản áp dụng cho năm được hỏi, dù đã có bản mới.</td></tr>
+    </tbody></table>
+    <p class="note"><strong>Khi em chọn đúng nhưng chưa giải thích được</strong> &nbsp;Hỏi “Nếu đổi một từ, một số hoặc một ngày thì điều gì sẽ khác?” Chấp nhận cách diễn đạt tương đương. Với trẻ nhỏ, để em chỉ hoặc diễn lại.</p>
+    <footer><span>Tiếng Anh hiện có đến lớp 9. Lớp 10–12 thử hai lĩnh vực còn lại.</span><b>2 / 2</b></footer>
+  </section>
+</body>
+</html>

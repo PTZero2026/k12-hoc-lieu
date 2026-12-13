@@ -291,6 +291,13 @@ function topic(g, u, c) {
       })
       .join("") +
     "</div>" + StageExams.topicCard(g, u);
+  main.append(topicPractice(g, u, c));
+}
+function topicPractice(g, u, c) {
+  return extraPractice(c.topicPractice[u-1], {
+    title: "Thử thêm · " + c.modules[u-1],
+    listen: g <= 2 && canRead ? readQuestion : null,
+  });
 }
 const hues = [
   "#fffdf6",
@@ -312,22 +319,54 @@ function hasWork(r) {
     r.experiment?.rows?.some((row) => row.some((cell) => cell.trim())),
   );
 }
+const canRead = !!(window.speechSynthesis && window.SpeechSynthesisUtterance);
+let reading;
+function stopReading() {
+  reading = null;
+  $("#read-status")?.remove();
+  if (canRead) speechSynthesis.cancel();
+}
 function readQuestion(text) {
-  speechSynthesis.cancel();
-  const utterance = new SpeechSynthesisUtterance(text);
+  stopReading();
+  const trigger = document.activeElement;
+  function fallback() {
+    if ($("#read-status")) return;
+    const message = document.createElement("p");
+    message.id = "read-status";
+    message.className = "info";
+    message.setAttribute("role", "status");
+    message.textContent = "Máy chưa đọc được. Con có thể nhờ người lớn đọc cùng nhé.";
+    if (main.contains(trigger) && trigger !== main) trigger.after(message);
+    else main.prepend(message);
+  }
+  if (!canRead) return fallback();
+  const directions = { "↑": "lên", "→": "sang phải", "↓": "xuống", "←": "sang trái" };
+  const utterance = new SpeechSynthesisUtterance(
+    text.replace(/[↑→↓←]/g, arrow => " " + directions[arrow] + " "),
+  );
   utterance.lang = "vi-VN";
   utterance.rate = 0.88;
-  speechSynthesis.speak(utterance);
+  reading = utterance;
+  utterance.onerror = event => {
+    if (reading === utterance && !["canceled", "interrupted"].includes(event.error)) fallback();
+  };
+  try {
+    speechSynthesis.speak(utterance);
+  } catch {
+    fallback();
+  }
 }
-function teachingPanel(g, n, u, l, guide) {
+function teachingPanel(g, u, l, guide) {
   const choices = (g + u) % 2 ? [guide.answer, guide.alternative] : [guide.alternative, guide.answer];
   return `<section class="panel teaching-panel" aria-labelledby="teaching-title">
-    <h2 id="teaching-title" tabindex="-1">Làm mẫu trong tiết này</h2>
-    <p>${esc(l.demo)}</p>
-    <details class="section-tools" id="topic-example" ${n === bounds(u)[0] ? "open" : ""}>
+    <h2 id="teaching-title" tabindex="-1">${u === 6 ? "Nhiệm vụ của em" : "Cùng xem cách làm"}</h2>
+    <p>${esc(u === 6 ? l.task : l.example)}</p>
+    ${l.starter ? `<p class="info">${esc(l.starter)}</p>` : ""}
+    ${g <= 2 && canRead ? '<button class="quiet" type="button" id="hear-model">Nghe cách làm</button>' : ""}
+    <details class="section-tools" id="topic-example">
       <summary>Ví dụ của chủ đề · ${esc(guide.title)}</summary>
       <p>${esc(guide.example)}</p>
-      ${g <= 2 && "speechSynthesis" in window ? '<button class="quiet" type="button" id="hear-example">Nghe ví dụ và câu hỏi</button>' : ""}
+      ${g <= 2 && canRead ? '<button class="quiet" type="button" id="hear-example">Nghe ví dụ và câu hỏi</button>' : ""}
       <fieldset class="example-check"><legend>${esc(guide.question)}</legend>
         <div class="options">${choices.map(choice =>
           `<button class="option" type="button" data-example-choice aria-pressed="false">${esc(choice)}</button>`
@@ -339,6 +378,8 @@ function teachingPanel(g, n, u, l, guide) {
 }
 
 function bindTeachingPanel(guide) {
+  const model = $("#hear-model");
+  if (model) model.onclick = () => readQuestion($(".teaching-panel > p").textContent);
   const example = $("#topic-example");
   const choices = $$("[data-example-choice]", example);
   const feedback = $(".example-feedback", example);
@@ -359,52 +400,50 @@ function lesson(g, n, c) {
     guide = n === 35 ? null : c.guides?.[u - 1],
     project = n > 25;
   const r = record(g, n);
-  const stages = ["Dự đoán", project ? "Làm đồ án" : "Thực hành", "Đối chiếu"];
+  const action = !project ? "Thực hành" : n === 35 ? "Tự làm" : g <= 2 ? "Làm thử" : "Làm đồ án";
+  const stages = ["Dự đoán", action, g <= 2 ? "Xem lại" : "Đối chiếu"];
   const reference = `<details class="panel"><summary>Học liệu của lớp</summary><p>${esc(l.materials)}</p>${
-    n === 35
-      ? ""
-      : c.cards
+    n === 35 ? "" : c.cards
           .map(([title, body]) => `<h3>${esc(title)}</h3><p>${esc(body)}</p>`)
           .join("")
   }</details>`;
   main.innerHTML =
     back(topicUrl(g, u), c.modules[u - 1]) +
     `
-    <div class="detail-head"><div class="kicker">${names[g]} · Tiết ${pad(n)} / 35</div>
-      <h1>${esc(l.title)}</h1><p class="sub">${esc(c.modules[u - 1])} · ${c.minutes} phút gợi ý cho cả tiết</p>
+    <div class="detail-head lesson-heading"><div class="kicker">${names[g]} · Tiết ${pad(n)} / 35</div>
+      <h1>${esc(l.title)}</h1><p class="sub">${c.minutes} phút gợi ý cho cả tiết</p>
     </div>
     <div class="lesson-stages" role="group" aria-label="Các bước của tiết học">
       ${stages.map((s, i) => `<button type="button" data-stage="${i}" aria-controls="stage-${i}"><b>${i + 1}</b> ${s}</button>`).join("")}
     </div>
-    <div class="layout lesson-body"><div class="stack">
+    <div class="layout lesson-body${g <= 2 ? " early" : ""}"><div class="stack">
       <section class="panel lesson-start" id="stage-0">
         <div class="prediction-heading"><img src="art/topic-${u - 1}.png" width="56" height="49" alt="">
-          <h2 tabindex="-1">${n === 35 ? "Thử thách cá nhân" : "Em dự đoán điều gì?"}</h2></div>
+          <h2 tabindex="-1">${n === 35 ? "Thử thách cá nhân" : g === 0 ? "Con thử đoán nhé" : "Em dự đoán điều gì?"}</h2></div>
+        ${project ? `<p class="info">${esc(l.task)}</p>` : ""}
         <p class="prompt">${esc(l.question)}</p>
-        ${n === 35 ? `<p class="info">${esc(l.task)}</p>` : ""}
-        ${g <= 2 && "speechSynthesis" in window ? '<button id="hear-question" class="quiet">Nghe câu hỏi</button>' : ""}
-        <label class="field">Dự đoán của em (tùy chọn)
-          <textarea id="prediction" maxlength="1600" rows="2" placeholder="Em có thể nghĩ trong đầu, nói ra hoặc viết ở đây."></textarea>
-        </label>
-        <div class="actions"><button class="primary" data-go="1">Bắt đầu ${project ? "làm đồ án" : "thực hành"} →</button></div>
+        ${g <= 2 && canRead ? '<button id="hear-question" class="quiet">Nghe câu hỏi</button>' : ""}
+        <p class="small">${g === 0 ? "Con có thể chỉ tay hoặc nói rồi sang bước 2." : "Em có thể nghĩ trong đầu rồi sang bước 2."}</p>
+        <details class="section-tools" ${r.prediction ? "open" : ""}><summary>Ghi lại dự đoán (tùy chọn)</summary>
+          <label class="field">Dự đoán của em<textarea id="prediction" maxlength="1600" rows="2"></textarea></label>
+        </details>
+        <div class="actions"><button class="primary" data-go="1">${action} →</button></div>
       </section>
       <section id="stage-1" class="stack">
+        ${guide ? teachingPanel(g, u, l, guide) : ""}
+        ${n === 35 ? `<div class="panel"><h2 tabindex="-1">Nhiệm vụ cá nhân</h2><p>${esc(l.task)}</p></div>` : ""}
         ${g === 0 && ((n >= 11 && n <= 20) || project) ? `<section class="panel" id="robot-lab" aria-labelledby="robot-title">
           <div class="robot-heading"><h2 id="robot-title" tabindex="-1">Sa bàn robot</h2>
-          ${"speechSynthesis" in window ? '<button class="secondary" type="button" id="hear-robot">🔊 Nghe cách chơi</button>' : ""}</div>
+          ${canRead ? '<button class="secondary" type="button" id="hear-robot">🔊 Nghe cách chơi</button>' : ""}</div>
           <div id="lab-content"></div></section>` : ""}
-        ${guide ? teachingPanel(g, n, u, l, guide) : ""}
-        ${
-          project
-            ? `<div class="panel"><h2 tabindex="-1">Nhiệm vụ của em</h2><p>${esc(l.task)}</p></div>`
-            : '<section class="panel" id="quiz" aria-label="Bài luyện tương tác"></section>'
-        }
+        ${project ? "" : '<section class="panel" id="quiz" aria-label="Bài luyện tương tác"></section>'}
         <section class="panel" id="workspace"></section>
         <div class="actions"><button class="secondary" data-go="2">Đối chiếu bài làm →</button></div>
       </section>
       <section id="stage-2" class="stack">
         <div class="panel"><h2 tabindex="-1">So với dự đoán ban đầu</h2>
           <dl class="evidence"><dt>Em đã dự đoán</dt><dd id="review-guess"></dd>
+            ${l.example ? `<dt>Giải thích câu mở đầu</dt><dd>${esc(l.example)}</dd>` : ""}
             <dt>${project ? "Sản phẩm" : "Lần kiểm tra gần nhất"}</dt><dd id="review-outcome"></dd></dl>
           <div id="review-criterion"></div>
           <p class="info" id="review-ai" hidden></p>
@@ -415,8 +454,10 @@ function lesson(g, n, c) {
         <div id="after"></div>
       </section>
     </div><aside class="stack">
-      ${n !== 35 ? `<details class="panel"><summary>Gợi ý của tiết</summary>${guide ? "" : `<p>${esc(l.demo)}</p>`}<p class="info">${esc(l.support)}</p></details>` : ""}
-      ${!project ? `<details class="panel"><summary>Thử sức thêm</summary><p>${esc(l.task)}</p></details>` : ""}
+      ${n !== 35 ? `<details class="panel"><summary>Dành cho người hướng dẫn</summary>
+        <p>${esc(l.demo)}</p><p class="info">${esc(l.support)}</p>
+        ${!project ? `<h3>Hoạt động cùng lớp</h3><p>${esc(l.task)}</p>` : ""}
+        <h3>Dấu hiệu đạt yêu cầu</h3><p>${esc(l.criterion)}</p></details>` : ""}
       ${reference}
       <div class="panel"><h2>Trong chủ đề này</h2><p class="small">${esc(c.modules[u - 1])}</p>
         <div class="actions">${n > bounds(u)[0] ? link(url(g, n - 1), "← Tiết " + (n - 1)) : ""}${link(topicUrl(g, u), "Danh sách tiết")}</div>
@@ -432,10 +473,12 @@ function lesson(g, n, c) {
   K12PhotoInput.attach($("#prediction"));
   K12PhotoInput.attach($("#reflection"));
   if ($("#hear-question"))
-    $("#hear-question").onclick = () => readQuestion(l.question);
+    $("#hear-question").onclick = () => readQuestion((project ? l.task + " " : "") + l.question);
+  if (n === (project ? 34 : bounds(u)[1]))
+    $("#stage-2").append(topicPractice(g, u, c));
 
   function show(stage, focus) {
-    if ("speechSynthesis" in window && focus) speechSynthesis.cancel();
+    if (focus) stopReading();
     $$(".lesson-stages button").forEach((b, i) => {
       if (i === stage) b.setAttribute("aria-current", "step");
       else b.removeAttribute("aria-current");
@@ -509,12 +552,19 @@ function after(g, n, l) {
       outcome +
       (r.attempts ? " Số lượt kiểm tra: " + r.attempts + "." : "");
   }
-  $("#review-criterion").innerHTML =
-    n !== 35 || r.done
-      ? '<h3>Dấu hiệu đạt yêu cầu</h3><p class="info">' +
-        esc(l.criterion) +
-        "</p>"
-      : "";
+  const review = $("#review-criterion");
+  review.replaceChildren();
+  if (n > 25 && (n !== 35 || r.done)) {
+    review.innerHTML = '<h3>' + (r.done ? 'Tự kiểm sản phẩm' : 'Em đã làm được điều này chưa?') +
+      '</h3><p class="info">' + esc(l.selfCheck) + '</p>' +
+      (r.done ? '<details class="section-tools"><summary>Xem tiêu chí đối chiếu</summary><p>' +
+        esc(l.criterion) + '</p></details>' : "");
+  } else if (n <= 25 && r.last === false) {
+    const hint = document.createElement("p");
+    hint.className = "info";
+    hint.textContent = $("#feedback").textContent;
+    review.append(hint);
+  }
   $("#after").innerHTML = r.done
     ? '<section class="panel done"><h2>' +
       (n > 25 ? "Đã ghi nhận sản phẩm" : "Đã hoàn thành bài luyện") +
@@ -555,9 +605,9 @@ function quiz(g, n, c) {
   const quizBox = $("#quiz");
   quizBox.innerHTML =
     '<div class="row"><span class="tag">' +
-    (order ? "XẾP THẺ" : numeric ? "ĐIỀN SỐ" : "CHỌN ĐÁP ÁN") +
+    "Luyện tập · " + (order ? "Xếp thẻ" : numeric ? "Điền số" : "Chọn đáp án") +
     "</span>" +
-    (g <= 2 && "speechSynthesis" in window
+    (g <= 2 && canRead
       ? '<button id="listen" class="quiet" aria-label="Nghe câu hỏi và lựa chọn">◖)) Nghe đề</button>'
       : "") +
     '</div><h2 class="prompt" style="margin-top:14px">' +
@@ -578,14 +628,16 @@ function quiz(g, n, c) {
     (order
       ? '<button class="secondary" id="repair" hidden>Sửa từ thẻ bị lệch</button>'
       : "") +
-    '<details class="section-tools" id="retry-hint" hidden><summary>Xem gợi ý rồi thử lại</summary><p>' +
-    esc(c.lessons[n - 1].support) +
-    "</p></details>" +
+    (g <= 2 && canRead
+      ? '<button class="quiet" type="button" id="hear-feedback" hidden>Nghe nhận xét</button>'
+      : "") +
     '<button class="secondary" data-go="2" id="quiz-review" hidden>Xem phần đối chiếu →</button>';
   const feedback = $("#feedback");
+  const listenFeedback = $("#hear-feedback");
+  if (listenFeedback) listenFeedback.onclick = () => readQuestion(feedback.textContent);
   function controls() {
     $("#quiz-review").hidden = true;
-    $("#retry-hint").hidden = true;
+    if (listenFeedback) listenFeedback.hidden = true;
     if (order) $("#repair").hidden = true;
     if (!numeric) {
       const parent = $("#choices");
@@ -626,7 +678,7 @@ function quiz(g, n, c) {
       patch(g, n, { number: e.target.value, last: null });
       feedback.textContent = "";
       $("#quiz-review").hidden = true;
-      $("#retry-hint").hidden = true;
+      if (listenFeedback) listenFeedback.hidden = true;
     };
   if (order)
     $("#undo").onclick = () => {
@@ -637,20 +689,21 @@ function quiz(g, n, c) {
     };
   const showFeedback = (ok) => {
     $("#quiz-review").hidden = !ok;
-    $("#retry-hint").hidden = ok;
+    if (listenFeedback) listenFeedback.hidden = false;
     if (order) $("#repair").hidden = ok;
     const firstMismatch = picked.findIndex((value, i) => value !== i);
     feedback.classList.toggle("wrong", !ok);
+    const l = c.lessons[n - 1];
     feedback.textContent = ok
       ? (order ? "Đúng thứ tự! " : "Chính xác! ") +
         (order ? answers.join(" → ") : answers[0])
       : order
         ? "Thứ tự bắt đầu lệch ở thẻ số " +
           (firstMismatch + 1) +
-          ". Em có thể giữ phần đúng và xếp lại từ đây."
+          ". " + l.retryHint
         : numeric
-          ? "Chưa đúng. Em hãy kiểm lại dữ kiện và thử một kết quả khác."
-          : c.lessons[n - 1].choiceHints?.[picked[0] - 1] || "Chưa khớp với tình huống. Em có thể xem hướng dẫn rồi chọn lại.";
+          ? "Thử lại nhé. " + l.retryHint
+          : l.choiceHints[picked[0] - 1] || "Em chọn lại một đáp án rồi kiểm tra nhé.";
   };
   if (order)
     $("#repair").onclick = () => {
@@ -686,11 +739,8 @@ function quiz(g, n, c) {
     after(g, n, c.lessons[n - 1]);
   };
   if ($("#listen"))
-    $("#listen").onclick = () => {
-      readQuestion(
-        numeric ? q : q + ". " + deck.map((i) => answers[i]).join(". "),
-      );
-    };
+    $("#listen").onclick = () =>
+      readQuestion(numeric ? q : [q, ...deck.map(i => answers[i])].join(". "));
   controls();
   if (r.last === false || r.last === true) showFeedback(r.last);
 }
@@ -715,12 +765,14 @@ function workspace(g, n, l) {
   const owner = active;
   holder.innerHTML =
     "<h2>" +
-    (project ? "Bàn làm đồ án" : "Sổ tay của tiết") +
+    (n === 35 ? "Bài làm cá nhân" : project ? (g <= 2 ? "Góc thực hành" : "Bàn làm đồ án") : "Sổ tay và thực hành thêm") +
     '</h2><p class="small">' +
     (project
-      ? "Viết, vẽ hoặc làm thử bên dưới để lưu lại sản phẩm của riêng em."
-      : "Em có thể viết dự đoán, vẽ sơ đồ hoặc lưu kết quả thực hành ở đây.") +
+      ? (g <= 2 ? "Em có thể vẽ hoặc chơi thử rồi đánh dấu xác nhận bên dưới." : "Viết, vẽ hoặc làm thử. Kiểm lại sản phẩm rồi đánh dấu xác nhận bên dưới.")
+      : "Phần này tùy chọn. Em có thể ghi lại cách làm hoặc thử hoạt động cùng lớp.") +
     "</p>" +
+    (project ? "" : '<details class="section-tools"><summary>Hoạt động cùng lớp</summary><p>' +
+      esc(l.task) + '</p><p class="info">' + esc(l.criterion) + '</p></details>') +
     (project && n > 26 && !hasWork(r) && hasWork(record(g, n - 1))
       ? '<button class="quiet copy" id="copy">Dùng bản làm của tiết trước</button>'
       : "") +
@@ -743,7 +795,7 @@ function workspace(g, n, l) {
           ? "Sân khấu của em"
           : g === 2
             ? "Máy tạo nhịp"
-            : instrument === temperatureLab
+            : instrument === temperatureLab || (project && g === 5)
               ? "Thử với biểu đồ nhiệt độ"
               : instrument === bookingLab
                 ? "Mô phỏng lịch đặt phòng"
@@ -759,10 +811,10 @@ function workspace(g, n, l) {
       ? '<div class="choice-list"><label><input id="review" type="checkbox"' +
         (r.done ? " checked" : "") +
         "> " +
-        (n === 35
-          ? "Em đã tự làm và thử yêu cầu thay đổi."
-          : "Em đã kiểm tra sản phẩm của tiết này.") +
-        '</label></div><button class="primary" id="finish"' +
+        esc(l.selfCheck) +
+        '</label></div>' +
+        (g <= 2 && canRead ? '<button type="button" class="quiet" id="hear-check">Nghe câu tự kiểm</button>' : "") +
+        '<button class="primary" id="finish"' +
         (r.done ? " disabled" : "") +
         ">" +
         (r.done ? "Đã hoàn thành" : "Hoàn thành tiết") +
@@ -826,6 +878,33 @@ function workspace(g, n, l) {
           changed({ code }),
         );
     };
+  // Put the main project tools before the optional written notes, especially on phones.
+  if (project) {
+    const tools = g <= 2 ? ["#lab", "#sketch"] : ["#program", "#lab"];
+    for (const selector of tools) {
+      const tool = $(selector, holder);
+      if (tool) $(".project-work", holder).before(tool);
+    }
+  } else {
+    for (const selector of ["#program", "#lab"]) {
+      const tool = $(selector, holder);
+      if (!tool) continue;
+      const launch = document.createElement("button");
+      launch.type = "button";
+      launch.className = selector === "#program" ? "secondary" : "quiet";
+      const summary = $("summary", tool);
+      const label = selector === "#program"
+        ? "Thử " + (language === "sql" ? "SQL" : "Python")
+        : summary.textContent;
+      launch.textContent = label + " →";
+      launch.onclick = () => {
+        tool.open = true;
+        summary.focus();
+        summary.scrollIntoView({ block: "start" });
+      };
+      $("#quiz .actions").append(launch);
+    }
+  }
   $("#sketch").ontoggle = (e) => {
     if (e.target.isConnected && e.target.open && !$("#board"))
       drawBoard(record(g, n).grid || "", (grid) => changed({ grid }));
@@ -835,17 +914,6 @@ function workspace(g, n, l) {
     const listen = $("#hear-robot", robot);
     if (listen) listen.onclick = () => readQuestion($("#lab-content p", robot).textContent);
   } else if (hasLab) {
-    if (!project) {
-      const launch = document.createElement("button");
-      launch.type = "button";
-      launch.className = "quiet";
-      launch.textContent = $("#lab summary").textContent + " →";
-      launch.onclick = () => {
-        $("#lab").open = true;
-        $("#lab summary").focus();
-      };
-      $("#quiz .actions").append(launch);
-    }
     $("#lab").ontoggle = (e) => {
       if (
         !e.target.isConnected ||
@@ -864,6 +932,8 @@ function workspace(g, n, l) {
     };
   }
   if (project) {
+    const hearCheck = $("#hear-check");
+    if (hearCheck) hearCheck.onclick = () => readQuestion(l.selfCheck);
     $("#finish").onclick = () => {
       const msg = $("#work-msg");
       if (!hasWork(record(g, n))) {
@@ -1022,7 +1092,7 @@ const tableTemplates = {
   ],
   7: [
     ["Mã sách", "Tên", "Người mượn", "Trạng thái"],
-    ["S01", "Dế Mèn", "", "Rảnh"],
+    ["S01", "Gió", "", "Rảnh"],
   ],
   8: [
     ["Mã học sinh", "CLB", "Thao tác", "Kết quả"],
@@ -1049,12 +1119,27 @@ const tableTemplates = {
 function dataTable(g, state, commit) {
   const [head, ...sample] = tableTemplates[g];
   let rows = (state?.rows || sample).map((row) => [...row]);
+  let compareDay = false;
   const area = $("#lab-content");
   function draw() {
     area.innerHTML =
-      '<p class="small">Điền bảng theo nhiệm vụ của tiết. Em có thể sửa dữ liệu mẫu và thêm hàng để thử tình huống mới.</p><div class="table-scroll" role="region" aria-label="Bảng thực nghiệm có thể cuộn ngang" tabindex="0"><table><thead><tr>' +
+      '<p class="small">' + (g === 5
+        ? "Sửa số trong bảng để xem biểu đồ bên dưới thay đổi. Kéo bảng sang ngang để xem các cột còn lại."
+        : "Điền bảng theo nhiệm vụ của tiết. Em có thể sửa dữ liệu mẫu và thêm hàng để thử tình huống mới.") +
+      '</p><div class="table-scroll" role="region" aria-label="Bảng thực nghiệm có thể cuộn ngang" tabindex="0"><table><thead><tr>' +
       head.map((h) => '<th scope="col">' + esc(h) + "</th>").join("") +
-      '<th scope="col">Bỏ</th></tr></thead><tbody></tbody></table></div><button class="secondary" id="more-row">+ Thêm hàng</button>';
+      '<th scope="col">Bỏ</th></tr></thead><tbody></tbody></table></div><button class="secondary" id="more-row">+ Thêm hàng</button>' +
+      (g === 5 ? '<div class="choice-list"><label><input type="checkbox" id="compare-day">So sánh thêm với ngày B</label></div>' +
+        '<p class="plot-status" role="status"></p><canvas class="weather-plot" width="640" height="352" aria-hidden="true"></canvas>' : "");
+    if (g === 5) {
+      const compare = $("#compare-day", area);
+      compare.checked = compareDay;
+      compare.onchange = () => {
+        compareDay = compare.checked;
+        updateTemperatureProject(area, rows);
+      };
+      updateTemperatureProject(area, rows);
+    }
     const tbody = $("tbody", area);
     let selected;
     const fromPhoto = K12PhotoInput.buttonFor(() => selected);
@@ -1075,6 +1160,7 @@ function dataTable(g, state, commit) {
         };
         input.oninput = () => {
           row[j] = input.value;
+          if (g === 5 && j < 3) updateTemperatureProject(area, rows);
           commit({ rows });
         };
         td.append(input);
@@ -1126,7 +1212,7 @@ function miniLab(g, n, state, commit) {
       "🐰 Thỏ đi",
       "🐰 Thỏ đáp",
     ],
-    ["👏 Vỗ", "🦶 Dậm", "🙆 Giơ tay"],
+    ["👏 Vỗ", "🦶 Giậm", "🙆 Giơ tay", "🦘 Nhảy", "➡️ Bước phải", "⬅️ Bước trái"],
   ][g];
   const publish = (result) =>
     commit({ commands: [...commands], target, loops, result });
@@ -1135,8 +1221,9 @@ function miniLab(g, n, state, commit) {
       '<p class="small">' +
       [
         (courses[g].lessons[n-1].robotTask || "Chạm một ô để đặt gấu. Robot bắt đầu ở góc dưới bên trái.") + " Chạm các mũi tên rồi bấm Chạy thử.",
-        "Bắt đầu mỗi dải lệnh bằng một sự kiện. Ghép hành động của mèo hoặc thỏ rồi bấm sự kiện để diễn.",
-        "Chọn động tác và số lần lặp. Chạy thử rồi đếm số phách.",
+        "Chọn thẻ cờ hoặc chạm trước. Ghép việc của mèo hoặc thỏ vào sau. Bấm cờ hoặc chạm nhân vật ở dưới để diễn.",
+        n > 25 ? "Ghép các thẻ của đoạn giữa. Máy chỉ đếm phách ở đoạn ấy. Em diễn phần chào đầu và cúi chào cuối ở ngoài." :
+          "Chọn động tác và số lượt lặp. Mỗi thẻ là một phách. Chạy thử rồi đếm số phách.",
       ][g] +
       "</p>" +
       (g === 0
@@ -1423,7 +1510,7 @@ let renderId = 0;
 async function render() {
   const token = ++renderId,
     current = location.hash.slice(1);
-  if ("speechSynthesis" in window) speechSynthesis.cancel();
+  stopReading();
   const m = /^lop\/(\d{1,2})(?:\/(chu-de|tiet|kiem-tra)\/(\d{1,2}))?$/.exec(current);
   const book = /^so-tay(?:\/(\d{1,2}))?$/.exec(current);
   let g = m ? +m[1] : book?.[1] !== undefined ? +book[1] : gradeDefault();

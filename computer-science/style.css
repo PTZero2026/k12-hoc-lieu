@@ -690,6 +690,23 @@ footer .wrap {
 .lesson-body .lesson-start {
   border-top: 4px solid #82a37d;
 }
+.lesson-start .section-tools summary,
+.teaching-panel .section-tools summary,
+#workspace .section-tools summary {
+  min-height: 44px;
+  padding-block: 10px;
+}
+.lesson-body .panel, .lesson-body .field { min-width: 0; overflow-wrap: anywhere; }
+.lesson-body .field textarea { min-width: 0; }
+.lesson-body .teaching-panel { background: #f6faf2; }
+.lesson-body #quiz .options { align-items: stretch; }
+.lesson-body #quiz .option { flex: 1 1 10rem; }
+.lesson-body.early .option { min-height: 52px; font-size: 1.1rem; }
+.lesson-body.early #choices .option::first-letter { font-size: 1.35em; }
+.lesson-body.early #workspace .field { margin-top: 12px; }
+.lesson-body .section-tools summary { scroll-margin-top: 1rem; }
+.lesson-body .stack > .extra-practice { margin-top: 0; }
+.lesson-body .extra-practice legend { font-size: 1.05rem; }
 .teaching-panel details {
   border-top: 1px solid var(--edge);
   margin-top: 14px;
@@ -1091,9 +1108,9 @@ footer a {
     padding: 0 15px;
   }
   .top {
-    gap: 7px;
+    gap: 3px 7px;
     flex-wrap: wrap;
-    padding-top: 10px;
+    padding-top: 6px;
   }
   .brand {
     font-size: 25px;
@@ -1104,11 +1121,16 @@ footer a {
   }
   .profile {
     order: 1;
+    min-width: 0;
+    max-width: calc(100% - 156px);
+    gap: 5px;
+    padding-right: 7px;
   }
+  .profile .avatar { flex-shrink: 0; }
   .top nav {
     order: 2;
     width: 100%;
-    padding: 4px 0 8px;
+    padding: 0 0 4px;
   }
   .top nav a {
     min-height: 40px;
@@ -1205,6 +1227,13 @@ footer a {
   .detail-head h1 {
     font-size: 1.85rem;
   }
+  .lesson-heading { padding: 6px 0 12px; }
+  .lesson-heading h1 { margin: 4px 0; font-size: 1.65rem; }
+  .lesson-heading .sub { margin-top: 4px; font-size: .9rem; }
+  .lesson-stages { margin-bottom: 12px; }
+  .teaching-panel details { margin-top: 9px; padding-top: 3px; }
+  .teaching-panel summary { font-size: .95rem; }
+  .early #lab-content .cmd { padding-inline: 8px; }
   .row {
     flex-wrap: wrap;
     gap: 8px;

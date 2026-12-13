@@ -197,10 +197,56 @@ window.courses[10] = {
   "Cộng tác với Git",
   "Đồ án và đánh giá cá nhân"
  ],
+ "topicPractice": [
+   {
+     "question": "Một phòng đã được đặt K1. Cùng ngày, lớp khác muốn dùng K2 còn trống. Có xung đột theo quy ước khung cố định không?",
+     "correct": "Không, hai khung khác nhau",
+     "other": "Có, vì trùng phòng và ngày",
+     "hint": "Đối chiếu đủ ba thành phần của lịch.",
+     "why": "Bộ ba thay đổi ở khung giờ. Trong mô hình khung tách biệt, hai lớp có thể dùng phòng lần lượt."
+   },
+   {
+     "question": "Lập từ điển mất 20 bước, mỗi lần tra mất 1 bước. Duyệt danh sách mất 5 bước mỗi lần. Tra 10 lần, cách nào ít bước hơn?",
+     "correct": "Từ điển, tổng 30 bước",
+     "other": "Danh sách, tổng 50 bước",
+     "hint": "Tính chi phí chuẩn bị đúng một lần rồi cộng phần tra.",
+     "why": "Từ điển dùng 20 + 10 = 30 bước. Danh sách dùng 5 × 10 = 50 bước trong ví dụ giả định."
+   },
+   {
+     "question": "Cùng phòng P02 có hai lượt K1 vào hai ngày khác nhau. Chỉ lọc ma_phong = 'P02' có lấy riêng một ngày được không?",
+     "correct": "Cần thêm điều kiện ngày",
+     "other": "Đủ vì P02 là mã riêng",
+     "hint": "Mã riêng của phòng có phải mã riêng của lượt đặt không?",
+     "why": "Nhiều lượt có thể tham chiếu cùng một phòng. Điều kiện ngày mới tách được hai lượt này."
+   },
+   {
+     "question": "Hệ thống báo cơ sở dữ liệu đang bận. Có thể báo luôn “phòng đã có người đặt” không?",
+     "correct": "Chưa, cần kiểm lại lịch sau khi hết bận",
+     "other": "Có, mọi tình huống bận đều do trùng lịch",
+     "hint": "Đang bận là trạng thái của kho hay của phòng?",
+     "why": "Kho bận có thể do một thao tác khác. Cần kết quả đọc lại để biết trạng thái thật của phòng."
+   },
+   {
+     "question": "Bạn sửa cách lọc ngày, kiểm thử đạt nhưng bản so sánh còn có thay đổi tên phòng ngoài dự kiến. Nên làm gì?",
+     "correct": "Làm rõ phần đổi tên trước khi ghép",
+     "other": "Ghép ngay vì bộ thử đã đạt",
+     "hint": "Bộ thử lọc ngày đã bao quát việc đổi tên chưa?",
+     "why": "Duyệt phần thay đổi giúp phát hiện việc ngoài phạm vi mà các ca thử hiện tại chưa kiểm."
+   },
+   {
+     "question": "Một lớp hỏi liệu lịch chạy nhanh khi trường thêm phòng. Báo cáo nào hữu ích hơn?",
+     "correct": "Số bước với 10, 100 và 1.000 phòng",
+     "other": "Một ảnh chụp lịch có ba phòng",
+     "hint": "Cần quan sát điều gì khi kích thước thay đổi?",
+     "why": "Các phép đo ở nhiều quy mô, cùng cách chọn mã, cho biết chi phí tra tăng ra sao."
+   }
+ ],
  "lessons": [
   {
    "title": "Phỏng vấn người xếp lịch bằng kịch bản",
-   "question": "Hai lớp cùng xin phòng A vào tiết 2. Người xếp lịch đang làm những bước nào?",
+   "question": "Hai lớp cùng xin phòng A vào tiết 2 cùng ngày. Người xếp lịch cần kiểm những gì?",
+   "example": "Xác định đúng phòng, ngày và tiết. Nếu đã có lượt đặt, người xếp lịch cần báo bận và tìm khung khác. Đây là một ràng buộc, tức quy tắc lịch phải tuân theo.",
+   "choiceHints": ["Màu giúp nhìn lịch dễ hơn. Em cần hỏi điều kiện khiến một lượt đặt bị từ chối.","Phông chữ không quyết định lúc nào hai lớp tranh cùng một chỗ. Hỏi về quy tắc xếp phòng."],
    "demo": "GV đóng vai người xếp lịch, đưa hai phiếu có giờ nhận, phòng, ngày và tiết. Yêu cầu hỏi cách giải quyết khi trùng.",
    "task": "Một em phỏng vấn, một em ghi lại câu nói và quy tắc rút ra; đổi vai với ca hủy.",
    "criterion": "Phiếu có người dùng, việc cần làm và ít nhất một ràng buộc được người dùng xác nhận.",
@@ -210,6 +256,8 @@ window.courses[10] = {
   {
    "title": "Xác định phòng và khung giờ",
    "question": "“Phòng Tin, thứ Hai” đã đủ để xác định một lượt đặt chưa?",
+   "example": "Có thể có hai phòng Tin và nhiều ngày thứ Hai. Phiếu “P01, 08/03/2026, K1” xác định cả phòng, ngày cụ thể và khung giờ.",
+   "choiceHints": ["Tên phòng có thể lặp ở hai tòa. Em cũng cần biết lúc nào dùng phòng.","Một môn có thể học ở nhiều phòng và nhiều buổi. Tìm đủ ba thông tin để giữ chỗ."],
    "demo": "Tách thực thể phòng khỏi một lần dùng phòng. Lịch mẫu chỉ dùng khung K1, K2 cố định trong từng ngày.",
    "task": "Gắn thẻ P01, ngày 08/03 và K1 lên hai phiếu; lần lượt thay ngày hoặc khung.",
    "criterion": "Em chỉ được bộ ba phòng–ngày–khung. Đổi một thành phần có thể tạo lịch riêng.",
@@ -219,6 +267,8 @@ window.courses[10] = {
   {
    "title": "Chọn mã phòng",
    "question": "Hai tòa nhà đều có phòng “Tin học”. Tên có làm khóa tốt không?",
+   "example": "Trong bảng dữ liệu, khóa là giá trị dùng để phân biệt các hàng. Hai phòng cùng tên cần hai mã khác nhau, chẳng hạn P01 ở tòa A và P02 ở tòa B.",
+   "choiceHints": ["Thử chỉ vào một phòng duy nhất khi cả hai đều ghi “Tin học”. Dấu hiệu nào tách được hai phòng?","Hai phòng có thể có cùng số ghế. Khóa cần phân biệt được cả khi chúng giống nhau về sức chứa."],
    "demo": "Đặt P01 ở tòa A, P02 ở tòa B; mã ổn định, tên có thể sửa.",
    "task": "Đổi tên hiển thị P01 rồi tìm lại một đơn đặt cũ bằng mã.",
    "criterion": "Đơn cũ còn trỏ đúng phòng, không nhập nhầm lịch của P02.",
@@ -227,7 +277,9 @@ window.courses[10] = {
   },
   {
    "title": "Vẽ liên kết bảng",
-   "question": "Một phòng có thể có nhiều lượt đặt nhưng một lượt dùng mấy phòng?",
+   "question": "Trong mô hình mỗi phiếu đặt một phòng, cùng một mã phòng có thể xuất hiện trên nhiều phiếu không?",
+   "example": "Có. Phòng P01 xuất hiện một lần trong bảng Phong, nhưng có thể xuất hiện trên nhiều hàng của bảng Dat vào các buổi khác nhau. Mỗi hàng Dat trỏ tới một phòng.",
+   "choiceHints": ["Ngày cho biết lúc sử dụng. Cần nối mã phòng với cột nhận diện phòng trong danh mục.","Tên có thể trùng nhau. Cột nào của Phong chứa chính mã như P01?"],
    "demo": "GV vẽ Phong(ma,ten,toa) và Dat(ma_dat,ma_phong,ngay,khung), chỉ chiều khóa ngoại.",
    "task": "Hai em vẽ sơ đồ rồi nối ba phiếu đặt vào hai phòng; khoanh một mã phòng chưa tồn tại.",
    "criterion": "Giải thích được quan hệ một–nhiều và vì sao mã lạ cần bị từ chối.",
@@ -236,7 +288,9 @@ window.courses[10] = {
   },
   {
    "title": "Viết ba quy tắc hợp lệ",
-   "question": "Những phiếu nào không hợp lệ dù trông giống phiếu bình thường?",
+   "question": "Danh mục chỉ có P01 và P02. Phiếu P03, ngày 08/03, K1 trông đủ ba ô, có nhận được không?",
+   "example": "Dù điền đủ, P03 không có trong danh mục. Báo người đặt chọn lại một phòng có thật trước khi ghi phiếu.",
+   "choiceHints": ["Nếu mã để trống thì em sẽ tìm phòng nào trong danh mục?","Các khung có thể dùng nhiều phòng khác nhau. Hãy kiểm phòng được chọn có thật hay không."],
    "demo": "Viết ba quy tắc: phòng tồn tại, khung thuộc danh mục, mỗi bộ ba chỉ có một lượt đang hiệu lực.",
    "task": "Lập ba ca vi phạm riêng và một ca hợp lệ, dự đoán trạng thái kho sau mỗi ca.",
    "criterion": "Mỗi ca chỉ kiểm một quy tắc, có kết quả chấp nhận/từ chối và số hàng mong đợi.",
@@ -245,7 +299,9 @@ window.courses[10] = {
   },
   {
    "title": "Tra phòng bằng danh sách",
-   "question": "Tra P04 trong danh sách P01…P05 cần bao nhiêu phép so?",
+   "question": "Tra từ đầu danh sách [P01, P02, P03, P04, P05] tới P04 thì so mấy lần?",
+   "example": "So lần lượt với P01, P02, P03 rồi P04. Tính cả lần khớp, em dùng bốn phép so và dừng trước P05.",
+   "retryHint": "Viết một vạch cho mỗi mã đã xét, gồm cả mã đầu và chính mã cần tìm.",
    "demo": "GV đánh dấu từng lần so trước khi dừng ở mã khớp.",
    "task": "Học sinh tra mã đầu, giữa, cuối và mã vắng, giữ nguyên danh sách năm phần tử.",
    "criterion": "P04 cần bốn phép so; mã không có cần năm.",
@@ -254,7 +310,9 @@ window.courses[10] = {
   },
   {
    "title": "Lập chỉ mục bằng từ điển",
-   "question": "Nếu phải tra một trăm lần, có thể chuẩn bị trước cấu trúc nào?",
+   "question": "Nếu phải tra theo mã một trăm lần, em chuẩn bị gì trước để đỡ dò từng hàng?",
+   "example": "Lập từ điển, một cấu trúc ghép khóa với giá trị như “P01 → Tin học, tòa A”. Sau một lần chuẩn bị, mỗi lần tra em đưa vào mã để lấy thông tin phòng.",
+   "choiceHints": ["Số thứ tự ghế có thể lặp ở mọi phòng. Khóa cần xác định một phòng duy nhất.","Ngày mai người đặt có thể khác. Chọn thông tin ổn định của chính phòng."],
    "demo": "Tạo chỉ mục Python phong_theo_ma = {p[\"ma\"]: p for p in ds}. Minh họa get với một mã vắng.",
    "task": "Em so kết quả của quét danh sách và tra từ điển, tách chi phí lập chỉ mục ban đầu.",
    "criterion": "Trả đúng cùng bản ghi; mã vắng trả None. Nêu được điều kiện mã phòng duy nhất.",
@@ -264,6 +322,8 @@ window.courses[10] = {
   {
    "title": "Đo số bước khi tăng dữ liệu",
    "question": "Tăng từ 10 lên 100 phòng, tra mã cuối bằng danh sách tăng bao nhiêu bước?",
+   "example": "Duyệt tuần tự tới phòng cuối cần 10 lần so trong danh sách cũ và 100 ở danh sách mới. Số bước tăng thêm 90, tức số bước mới gấp 10 lần số cũ.",
+   "retryHint": "Đề hỏi số mục tăng thêm. Lấy số mục mới trừ đi số mục cũ.",
    "demo": "GV đặt phép đếm trong vòng quét; với từ điển ghi số lời gọi tra ở cấp chương trình.",
    "task": "Đo với 10,100,1000 phòng và cùng quy tắc chọn mã cuối, trình bày thành bảng.",
    "criterion": "Phép so tuyến tính là 10,100,1000; không đồng nhất một lời gọi get với một phép toán máy.",
@@ -273,6 +333,8 @@ window.courses[10] = {
   {
    "title": "Phân biệt thời gian đo với bậc tăng trưởng",
    "question": "Một lượt đo nhỏ cho thấy danh sách nhanh hơn từ điển. Có bác được nhận định về bậc tăng không?",
+   "example": "Một lần chạy với vài phòng chưa cho thấy chi phí tăng thế nào khi danh sách dài ra. Thử 10, 100 rồi 1.000 phòng, ghi số bước và tách thời gian chuẩn bị khỏi thời gian tra.",
+   "choiceHints": ["Một kết quả chỉ mô tả lần chạy ấy. Cần thay đổi quy mô để nhìn thấy xu hướng.","Máy nhanh làm thời gian thay đổi. Em cần xem số phép so thay đổi ra sao khi thêm phòng."],
    "demo": "Phân biệt thời gian thực đo với số thao tác theo n. Đo nhiều lượt, dùng cùng dữ liệu và tách thời gian dựng.",
    "task": "So số bước xấu nhất của quét với tra từ điển trung bình, ghi thêm chi phí bộ nhớ.",
    "criterion": "Em giải thích biến động thời gian; quét O(n), tra từ điển trung bình O(1) sau chi phí dựng O(n).",
@@ -282,6 +344,8 @@ window.courses[10] = {
   {
    "title": "Chọn cấu trúc và giải thích",
    "question": "Với ba phòng chỉ tra một lần và với 1.000 phòng tra liên tục, chọn giống nhau không?",
+   "example": "Ba phòng và một lượt tra có thể duyệt trực tiếp. Với 1.000 phòng và nhiều lượt tra theo mã, chi phí lập từ điển một lần có thể được bù bằng những lượt tra nhanh sau đó.",
+   "choiceHints": ["Nối hết thành chữ vẫn phải dò và tách lại từng phần. Tìm cấu trúc nối thẳng mã với bản ghi.","Ảnh cho biết hình dáng phòng. Em cần tra dữ liệu bằng chính mã riêng của nó."],
    "demo": "GV đặt hai tình huống lên cùng bảng số liệu đo và số truy vấn.",
    "task": "Mỗi em viết quyết định cho một tình huống rồi phản biện bằng tình huống kia.",
    "criterion": "Quyết định dẫn ít nhất một số liệu, nêu công dựng, tần suất truy vấn hoặc bộ nhớ.",
@@ -290,7 +354,9 @@ window.courses[10] = {
   },
   {
    "title": "Tạo bảng và khóa",
-   "question": "Tạo bảng đặt trước hay phải có danh mục phòng trước khi chèn dữ liệu liên kết?",
+   "question": "Khi bật kiểm tra khóa ngoại, muốn ghi một lượt đặt P01 thì bảng nào cần có P01 trước?",
+   "example": "Thêm P01 vào danh mục Phong trước. Khóa ngoại là cột tham chiếu sang bảng khác. Khi ghi Dat.ma_phong, cơ sở dữ liệu kiểm mã đó trong Phong.ma.",
+   "choiceHints": ["Hai phòng dùng một mã sẽ không phân biệt được. Khóa ngoại dùng để nối lượt đặt tới một phòng.","Muốn kiểm xem mã phòng có tồn tại, cần có danh mục làm nơi đối chiếu."],
    "demo": "Dùng SQLite bật PRAGMA foreign_keys=ON cho mỗi kết nối. Tạo bảng Phong có khóa chính, Dat tham chiếu ma_phong.",
    "task": "Học sinh chèn P01 trước, thử đặt P01 và một mã không tồn tại trên dữ liệu thử.",
    "criterion": "Dòng P01 hợp lệ; mã lạ bị ràng buộc khóa ngoại chặn.",
@@ -299,7 +365,9 @@ window.courses[10] = {
   },
   {
    "title": "Nạp lịch mẫu",
-   "question": "Một lịch mẫu tối thiểu cần dữ liệu gì để kiểm hai phòng và hai khung?",
+   "question": "Muốn thử cả hai phòng và hai khung, em có thể chuẩn bị lịch nhỏ thế nào?",
+   "example": "Dùng P01 và P02 với K1, K2 cùng ngày. Đặt cả hai ở K1, để K2 trống. Ta có cả trường hợp đã đặt và còn chỗ để thử.",
+   "choiceHints": ["Nếu cả ba giá trị trùng nhau thì sẽ có xung đột. So từng phần của hai hàng được cho.","K1 vẫn là một phần của lịch. Hai hàng có khung và ngày giống nhau, phần nào khác?"],
    "demo": "GV chuẩn bị P01, P02 và ba lượt khác bộ ba. Kiểm số hàng sau nạp.",
    "task": "Nạp trên cơ sở dữ liệu mới rồi đọc lại theo thứ tự mã phòng, khung.",
    "criterion": "Em đối chiếu được hai phòng, ba lượt; ghi rõ cách khởi tạo lại bộ dữ liệu thử.",
@@ -309,6 +377,8 @@ window.courses[10] = {
   {
    "title": "Truy vấn lịch theo ngày",
    "question": "Lấy lịch ngày 08/03 có được lẫn ngày 09/03 không?",
+   "example": "Thêm điều kiện WHERE ngay = '2026-03-08' vào truy vấn SQL. WHERE giữ các hàng thỏa điều kiện, nên hàng của ngày 09/03 bị loại.",
+   "choiceHints": ["Cùng phòng có thể được đặt nhiều ngày. Trường nào cho biết ngày sử dụng?","Giới hạn số dòng có thể giữ nhầm ngày. Cần một điều kiện đúng với mốc 08/03."],
    "demo": "Lưu ngày chuẩn YYYY-MM-DD, dùng WHERE ngay = ? với tham số và ORDER BY khung, ma_phong.",
    "task": "Thử ngày có hai lượt và ngày không có, kiểm danh sách trống.",
    "criterion": "Mọi dòng trả về thuộc đúng ngày; ngày trống không phát sinh hàng giả.",
@@ -318,6 +388,8 @@ window.courses[10] = {
   {
    "title": "Ghép tên phòng với lượt đặt",
    "question": "Ghép bảng chỉ bằng tên hiển thị sẽ thế nào nếu hai phòng cùng tên?",
+   "example": "Khi có hai phòng “Tin học”, một lượt của P01 có thể ghép ra cả hai tòa nếu chỉ so tên. Dùng JOIN, tức ghép bảng, theo hai cột mã để lấy đúng một phòng.",
+   "choiceHints": ["Ngày và tên mô tả hai điều khác nhau. Cặp cột nối cần cùng biểu diễn mã phòng.","K1 là thời điểm còn P01 là địa điểm. Tìm cột trong Dat cũng giữ giá trị P01."],
    "demo": "GV nối Dat.ma_phong = Phong.ma, hiển thị thêm tòa để phân biệt.",
    "task": "Em thử hai phòng cùng tên có hai mã và hai lượt; đếm hàng trước/sau JOIN.",
    "criterion": "Mỗi lượt ghép đúng một phòng và đúng tòa, không nhân đôi kết quả.",
@@ -327,6 +399,8 @@ window.courses[10] = {
   {
    "title": "Đặt ràng buộc duy nhất cho một phòng và một khung giờ cố định",
    "question": "Hai lượt có thể cùng phòng cùng khung K1 nếu khác ngày không?",
+   "example": "Có. P01 ở K1 hôm nay và P01 ở K1 ngày mai khác nhau ở ngày. Quy tắc UNIQUE chỉ chặn lượt trùng cả ba giá trị phòng, ngày và khung.",
+   "choiceHints": ["Hai người khác nhau vẫn có thể cùng xin một phòng vào một giờ. Cần xác định chỗ được đặt.","Một ngày có nhiều phòng và nhiều khung. Chỉ giữ một lượt cho cả ngày sẽ loại cả các lượt hợp lệ."],
    "demo": "Thêm UNIQUE(ma_phong,ngay,khung) với ba trường NOT NULL. Bản mẫu xóa hàng khi hủy.",
    "task": "Thử ba ca: trùng cả ba, cùng khung khác phòng, cùng phòng khác ngày.",
    "criterion": "Chỉ bộ ba trùng bị từ chối; không cấm nhầm mọi lượt K1.",
@@ -335,7 +409,9 @@ window.courses[10] = {
   },
   {
    "title": "Mô phỏng hai lượt đặt cùng khung",
-   "question": "Hai kết nối cùng thấy một chỗ trống, liệu cả hai lần đọc có bảo đảm không trùng?",
+   "question": "Hai người cùng thấy phòng trống trước khi đặt. Hai lần đọc có bảo đảm lịch cuối không bị trùng?",
+   "example": "Cả hai có thể đọc trước khi ai kịp lưu. Khi ghi, ràng buộc duy nhất trên phòng, ngày và khung mới ngăn hai lượt cùng chiếm một chỗ.",
+   "retryHint": "Đếm lượt được lưu hợp lệ, không đếm lần bấm. Hai yêu cầu đang tranh đúng một chỗ.",
    "demo": "Mô phỏng bằng hai phiếu dự kiến cùng P01/ngày D/K1. Quyết định cuối thuộc lần ghi có ràng buộc.",
    "task": "Dùng hai kết nối vào cùng tệp thử, yêu cầu cùng bộ ba, ghi kết quả sau khi các giao dịch kết thúc.",
    "criterion": "Một lượt có hiệu lực; phân biệt chờ khóa tạm thời với vi phạm duy nhất sau khi bên kia đã ghi.",
@@ -344,7 +420,9 @@ window.courses[10] = {
   },
   {
    "title": "Dùng giao dịch để ghi an toàn",
-   "question": "Nếu thao tác ghi chỉ hoàn tất một phần, kho phải ở trạng thái nào?",
+   "question": "Nếu một giao dịch đặt phòng chỉ ghi được một phần, lịch nên thế nào?",
+   "example": "Giao dịch gom nhiều bước thành một lần thay đổi. Nếu một bước bắt buộc thất bại, dùng ROLLBACK để bỏ phần dở. Khi tất cả thành công, COMMIT xác nhận thay đổi.",
+   "retryHint": "Mở giao dịch trước rồi mới ghi. Chỉ báo thành công sau bước xác nhận các thay đổi.",
    "demo": "GV minh họa BEGIN, INSERT, COMMIT; khi lỗi thì ROLLBACK. Giữ UNIQUE ở cơ sở dữ liệu.",
    "task": "Tạo một lượt hợp lệ rồi một lượt trùng; kiểm tra số hàng sau từng giao dịch.",
    "criterion": "Giao dịch thành công có đủ bản ghi; giao dịch lỗi không để lại phần ghi dở.",
@@ -354,6 +432,8 @@ window.courses[10] = {
   {
    "title": "Trả thông báo khi trùng",
    "question": "Thông báo “lỗi” có giúp người đặt khác chọn lại không?",
+   "example": "“Lỗi” chưa giúp người đặt biết phải làm gì. Nếu đã xác nhận chỗ bận, hãy nêu rõ “P01 ở K1 đã có lớp. Em hãy chọn giờ khác”.",
+   "choiceHints": ["Khung đã thuộc về người khác. Thông báo thành công có khiến người sau hiểu nhầm không?","Đóng trang làm người đặt mất cả kết quả lẫn hướng xử lý. Cho họ biết cách chọn lại."],
    "demo": "Phân loại xung đột lịch với dữ liệu sai hoặc hệ thống bận. Lấy phòng/ngày/khung từ yêu cầu của chính người dùng.",
    "task": "Viết ba phản hồi cho phiếu thử: trùng, phòng lạ, thành công; kiểm trạng thái lưu.",
    "criterion": "Trùng báo khung đã có người đặt và gợi chọn khung khác, lịch cũ còn nguyên.",
@@ -362,7 +442,9 @@ window.courses[10] = {
   },
   {
    "title": "Kiểm tra huỷ rồi đặt lại",
-   "question": "Nếu hủy P01/K1, phòng khác đang ở cùng K1 có bị ảnh hưởng không?",
+   "question": "Hủy P01 ở K1 ngày 08/03. Lượt của P02 cùng khung hôm đó có bị ảnh hưởng không?",
+   "example": "Chỉ hủy dòng khớp cả P01, ngày 08/03 và K1. P02 có mã khác nên vẫn còn, và P01 có thể nhận lượt đặt mới.",
+   "choiceHints": ["Lượt cũ đã bị hủy nên không tính vào số lượt đang hiệu lực. Đếm lại sau khi đặt mới.","Hủy trả khung về trạng thái trống. Đề còn nói lượt đặt lại đã hợp lệ."],
    "demo": "Hủy bằng mã lượt đặt trên bản sao thử, kiểm số hàng bị xóa và giao dịch.",
    "task": "Đặt P01 và P02 cùng khung, hủy P01 rồi đặt lại đúng bộ ba với mã lượt mới.",
    "criterion": "P02 còn nguyên, P01 đặt lại được, mỗi phòng tối đa một lượt ở khung đó.",
@@ -371,7 +453,9 @@ window.courses[10] = {
   },
   {
    "title": "Viết kiểm thử hồi quy",
-   "question": "Bộ test nào sẽ phát hiện ai đó bỏ ràng buộc duy nhất?",
+   "question": "Phép thử nào cho biết chương trình vẫn chặn hai lượt đặt trùng nhau?",
+   "example": "Dùng cùng một bộ phòng, ngày, khung cho hai yêu cầu. Đếm hàng có hiệu lực sau khi xử lý cả hai. Chạy lại phép thử sau mỗi lần sửa để phát hiện lỗi quay lại.",
+   "choiceHints": ["Mở lịch chỉ kiểm được phần xem. Em cần tình huống thực sự có hai yêu cầu cùng chỗ.","Số tên phòng không cho biết có mấy lượt dùng cùng khung. Kiểm số lượt theo đúng bộ ba."],
    "demo": "GV tách dữ liệu chuẩn bị, hành động, hai khẳng định: số lượt thành công và số hàng hiệu lực.",
    "task": "Em viết test trùng và test đối chứng khác phòng được chấp nhận; chạy lại từ tệp thử sạch.",
    "criterion": "Test trùng yêu cầu đúng một hàng; test đối chứng yêu cầu hai, tránh giải pháp từ chối tất cả.",
@@ -381,6 +465,8 @@ window.courses[10] = {
   {
    "title": "Chụp phiên bản đầu",
    "question": "Muốn quay lại bản lịch chạy đúng hôm nay cần lưu gì trong Git?",
+   "example": "Trong Git, em chọn các tệp liên quan rồi tạo commit, tức một mốc lưu nội dung. Ghi kèm mô tả thay đổi và mã mốc để có thể tìm lại bản đã thử.",
+   "choiceHints": ["Màu chỉ là thiết lập hiển thị. Thao tác nào ghi nội dung đã chọn vào lịch sử dự án?","Đóng cửa sổ có thể giữ tệp trên máy nhưng chưa tạo mốc trong Git. Tìm tên thao tác ghi phiên bản."],
    "demo": "GV chọn mã, lược đồ, dữ liệu giả tạo lại và test; xem git status trước khi ghi phiên bản.",
    "task": "Tạo commit đầu trong kho bài học, ghi mã ngắn và câu lệnh chạy test.",
    "criterion": "Từ phiên bản ghi nhận có thể tái tạo dữ liệu thử và chạy lại kiểm tra.",
@@ -390,6 +476,8 @@ window.courses[10] = {
   {
    "title": "Tạo nhánh cho một thay đổi",
    "question": "Vì sao thêm hiển thị tòa trên một nhánh riêng?",
+   "example": "Nhánh cho phép làm riêng phần hiện tên tòa và chạy thử trước khi ghép vào bản chung. Trong thời gian đó, các bạn vẫn dùng được bản cũ.",
+   "choiceHints": ["Một bản ghi đặt phòng là dữ liệu của lịch. Em đang tìm cách tách công việc thay đổi mã.","Thông tin riêng cần giữ kín. Hãy tìm tính năng của Git dùng cho một hướng phát triển riêng."],
    "demo": "Tạo nhánh hien-thi-toa từ bản chạy đúng; nhánh chia sẻ nguyên trạng lúc bắt đầu.",
    "task": "Em sửa phần hiển thị, kiểm so sánh với nhánh gốc và mô tả mục đích thay đổi.",
    "criterion": "Có tên nhánh, bản gốc và thay đổi giới hạn ở chức năng cần sửa.",
@@ -398,7 +486,9 @@ window.courses[10] = {
   },
   {
    "title": "Đọc bản so sánh do bạn viết",
-   "question": "Bản diff thay JOIN theo mã bằng JOIN theo tên. Chi tiết nhỏ này có hậu quả gì?",
+   "question": "Bản so sánh thay đổi (diff) cho thấy JOIN theo mã bị đổi sang JOIN theo tên. Hai phòng cùng tên sẽ ra sao?",
+   "example": "Một lượt đặt có thể ghép với nhiều phòng cùng tên, khiến lịch hiện lặp hoặc sai tòa. Dùng hai phòng cùng tên để kiểm tác động của đúng dòng đã đổi.",
+   "choiceHints": ["Tên người viết không giải thích hành vi mới. So các dòng bỏ đi và thêm vào.","Màu chủ đề chỉ đổi cách trình bày. Tìm nội dung lệnh thay đổi và hệ quả của nó."],
    "demo": "GV chỉ dòng bị thay và cho ví dụ hai phòng cùng tên. Đọc cả điều kiện kiểm thử quanh dòng.",
    "task": "Bạn duyệt nêu một câu hỏi và yêu cầu ca hai phòng trước khi đồng ý.",
    "criterion": "Nhận xét dẫn dòng logic cụ thể và dự đoán kết quả nhân hàng hoặc ghép sai.",
@@ -407,7 +497,9 @@ window.courses[10] = {
   },
   {
    "title": "Kiểm chứng gợi ý AI bằng test",
-   "question": "AI đề nghị dùng kiểm tra “còn trống” thay cho UNIQUE. Bằng chứng nào cần có?",
+   "question": "AI đề nghị chỉ đọc “còn trống” trước khi ghi và bỏ UNIQUE. Em sẽ kiểm chứng thế nào?",
+   "example": "Trên lịch mẫu, so kết quả khi hai yêu cầu cùng đọc một khung trống trước khi ghi. Thử thêm hai phòng khác nhau để chắc rằng lịch vẫn nhận lượt hợp lệ.",
+   "choiceHints": ["Lời giải thích là giả thuyết. Cần kết quả quan sát từ lịch sau khi xử lý.","Một lượt dễ chưa chạm đến nguy cơ hai yêu cầu cùng chọn một chỗ. Kiểm thêm cả trường hợp trùng."],
    "demo": "Cho hai yêu cầu cạnh tranh và sơ đồ đọc–đọc–ghi; nhắc lại nguồn quyết định tại cơ sở dữ liệu.",
    "task": "Nhóm ghi gợi ý, chạy test trùng và khác phòng, quyết định giữ ràng buộc.",
    "criterion": "Em giải thích vì sao kiểm tra trước ghi chỉ hỗ trợ giao diện; test xác nhận số hàng cuối.",
@@ -416,7 +508,9 @@ window.courses[10] = {
   },
   {
    "title": "Ghép nhánh sau khi duyệt",
-   "question": "Khi hai nhánh đều qua test riêng, còn cần kiểm gì sau khi ghép?",
+   "question": "Sau khi ghép hai nhánh đã được thử riêng, còn cần kiểm gì?",
+   "example": "Chạy lại trên bản ghép, chẳng hạn đặt P01 rồi xem tòa có đúng không. Hai phần cùng chạm vào mã phòng có thể ảnh hưởng nhau khi chạy chung.",
+   "retryHint": "Trước khi nhập vào nhánh chung, hãy tự kiểm thay đổi rồi nhờ bạn duyệt. Bản ghép còn cần được kiểm lại.",
    "demo": "GV ghép thay đổi đã được duyệt trên bản thử rồi tạo lại dữ liệu theo hướng dẫn.",
    "task": "Chạy các ca đặt, trùng, hủy, đặt lại, truy vấn theo ngày và phòng cùng tên.",
    "criterion": "Ghi phiên bản sau ghép, kết quả cả bộ test và người đã duyệt thay đổi.",
@@ -424,91 +518,110 @@ window.courses[10] = {
    "support": "Đọc diff và chạy lại test trước khi ghép nhánh."
   },
   {
-   "title": "Chốt người dùng và tiêu chí thành công",
-   "question": "Người dùng cần nhìn thấy điều gì để biết sản phẩm đã làm đúng việc?",
+   "title": "Lịch đặt phòng của trường",
+   "question": "Hai lớp cùng chọn K1, điều gì khiến cả hai phiếu vẫn được nhận?",
+   "starter": "Viết bộ ba P01, ngày D, K1. Tạo thêm ba phiếu, mỗi phiếu chỉ thay đúng một thành phần rồi so kết quả dự kiến.",
    "demo": "GV đóng vai người dùng, đưa một trường hợp thành công và một trường hợp dễ nhầm. Cả lớp chuyển mong muốn thành dấu hiệu quan sát được.",
    "task": "Đóng vai người xếp lịch, chốt rằng P01/ngày D/K1 chỉ có một đặt chỗ, phòng khác và ngày khác vẫn được đặt.",
+   "selfCheck": "Em đã ghi một ví dụ đặt trùng và một ví dụ vẫn được đặt.",
    "criterion": "Tiêu chí ghi chính xác bộ ba duy nhất cùng một ví dụ được phép và một ví dụ trùng.",
    "materials": "SQLite, hai phòng khác mã, cùng khung, test đặt trùng và hủy rồi đặt lại.",
    "support": "Ghi ID phòng trong mọi ca, không dựa vào tên hiển thị."
   },
   {
-   "title": "Phác thảo cá nhân và đọc thử",
-   "question": "Nếu chỉ đưa bản phác cho bạn, chỗ nào bạn sẽ phải đoán?",
+   "title": "Nối phòng với lượt đặt",
+   "question": "Trên sơ đồ, làm sao đi từ một lượt đặt đến đúng tòa nhà?",
+   "starter": "Gạch dưới mã phòng ở hai bảng. Vẽ đường nối rồi dùng một màu khác để theo lượt hủy.",
    "demo": "Mỗi em phác riêng trước khi trao đổi. Người đọc chỉ theo dấu trên bản, tác giả ghi lại điểm người đọc cần hỏi.",
    "task": "Phác bảng phòng, bảng đặt và vòng đời đặt–hủy–đặt lại. Đổi bản cho bạn đi theo một yêu cầu qua giao diện đến SQLite.",
+   "selfCheck": "Em đã theo một yêu cầu từ lúc chọn phòng đến lúc lưu mã phòng.",
    "criterion": "Có khóa phòng ổn định, ràng buộc duy nhất đúng trường và vị trí phản hồi sau khi lưu.",
    "materials": "SQLite, hai phòng khác mã, cùng khung, test đặt trùng và hủy rồi đặt lại.",
    "support": "Ghi ID phòng trong mọi ca, không dựa vào tên hiển thị."
   },
   {
-   "title": "Làm bản đầu cho một trường hợp",
-   "question": "Trường hợp nhỏ nhất nào cho thấy ý tưởng có thể hoạt động?",
+   "title": "Ghi và tra một lượt đặt",
+   "question": "Nếu K1 đang trống, sau khi nhận yêu cầu đầu, truy vấn sẽ thấy gì?",
+   "starter": "Chọn ngày chưa có lượt đặt. Ghi một hàng dự kiến gồm mã phòng, ngày, khung rồi so với hàng truy vấn trả về.",
    "demo": "Chốt đầu vào và kết quả dự kiến trước khi tạo bản đầu. Chạy một lượt rồi đối chiếu từng bước.",
    "task": "Dựng P01 có K1 trống, ghi một đặt chỗ và truy lại đúng ngày D. Đối chiếu hàng dự kiến với cơ sở dữ liệu.",
+   "selfCheck": "Em đã so lịch vừa ghi với kết quả tra đúng ngày và một ngày khác.",
    "criterion": "Một bản ghi có đúng mã phòng, ngày và khung; ngày khác vẫn trả danh sách trống.",
    "materials": "SQLite, hai phòng khác mã, cùng khung, test đặt trùng và hủy rồi đặt lại.",
    "support": "Ghi ID phòng trong mọi ca, không dựa vào tên hiển thị."
   },
   {
-   "title": "Hoàn thiện luồng chính",
-   "question": "Hai phần làm riêng đã nối thành một lượt dùng trọn vẹn chưa?",
+   "title": "Đặt rồi hủy theo phòng",
+   "question": "Hủy K1 của P01 sẽ làm số lượt ở P02 đổi ra sao?",
+   "starter": "Kẻ hai cột P01 và P02, mỗi hàng là một thao tác. Ghi số lượt hiệu lực sau từng bước.",
    "demo": "GV cho một em làm người dùng, một em theo dấu dữ liệu hoặc động tác. Sau lượt đầu, đổi vai để cả hai giải thích được phần mình làm.",
    "task": "Hoàn thiện tra phòng, đặt, hủy và xem lịch. So số hàng của P01 và P02 sau khi mỗi phòng có một lượt K1.",
+   "selfCheck": "Em đã kiểm tra lịch từng phòng trước và sau khi hủy một lượt.",
    "criterion": "Luồng ngày D trả đúng hai phòng; hủy P01 không ảnh hưởng P02.",
    "materials": "SQLite, hai phòng khác mã, cùng khung, test đặt trùng và hủy rồi đặt lại.",
    "support": "Ghi ID phòng trong mọi ca, không dựa vào tên hiển thị."
   },
   {
-   "title": "Thử một tình huống khác mẫu",
-   "question": "Nếu đổi một điều kiện của ca mẫu, dự đoán nào phải đổi theo?",
+   "title": "Hai yêu cầu cùng lúc",
+   "question": "Nếu hai yêu cầu cùng nhìn thấy K1 trống, lịch cuối sẽ có mấy hàng cho K1 của P01 hôm đó?",
+   "starter": "Vẽ hai dòng thời gian, đánh dấu lúc đọc và lúc ghi. Mô phỏng trong bài chỉ để dự đoán. Phép thử hai kết nối cần cùng tệp SQLite của lớp.",
    "demo": "Giữ bản đang chạy. Thay đúng một yếu tố trong ca thử, ghi dự đoán trước rồi khoanh vị trí đầu tiên có khác biệt.",
    "task": "Gửi hai yêu cầu đặt cùng P01/D/K1 trên hai kết nối thử. Ghi kết quả sau khi các giao dịch hoàn tất, thử lại có giới hạn nếu bận.",
+   "selfCheck": "Em đã đối chiếu phản hồi của hai lượt với số chỗ đặt được lưu.",
    "criterion": "Tối đa một hàng hiệu lực và có phản hồi rõ cho lượt còn lại; không gọi mọi lỗi khóa là đặt trùng.",
    "materials": "SQLite, hai phòng khác mã, cùng khung, test đặt trùng và hủy rồi đặt lại.",
    "support": "Ghi ID phòng trong mọi ca, không dựa vào tên hiển thị."
   },
   {
-   "title": "Quan sát người dùng thử",
-   "question": "Bạn ngoài nhóm sẽ sử dụng sản phẩm thế nào nếu tác giả không chỉ tay?",
+   "title": "Phân biệt phòng cùng tên",
+   "question": "Hai phòng cùng tên Tin học. Bạn dựa vào chi tiết nào để chọn đúng tòa?",
+   "starter": "Nhờ bạn chọn phòng tòa B trên bản mẫu. Ghi lại điều bạn đọc đầu tiên và mã phòng đã chọn.",
    "demo": "Giao bạn thẻ nhiệm vụ và quan sát. Ghi nguyên thao tác cùng kết quả, rồi để tác giả tự tái hiện nhận xét trên chính phiên bản vừa dùng.",
    "task": "Người dùng thử chọn một trong hai phòng cùng tên hiển thị. Tái hiện một điểm dễ nhầm về mã hoặc tòa.",
+   "selfCheck": "Em đã ghi mã phòng người dùng định chọn và mã họ thực sự chọn.",
    "criterion": "Phiếu ghi phòng dự định, phòng đã chọn và cách phát hiện nếu không trùng.",
    "materials": "SQLite, hai phòng khác mã, cùng khung, test đặt trùng và hủy rồi đặt lại.",
    "support": "Ghi ID phòng trong mọi ca, không dựa vào tên hiển thị."
   },
   {
-   "title": "Sửa lỗi và kiểm tra lại",
-   "question": "Sau khi sửa một điểm, bằng chứng nào cho thấy phần cũ vẫn hoạt động?",
+   "title": "Sửa cách ghép bảng",
+   "question": "Một lượt đặt có thể hiện hai lần dù bảng Dat chỉ có một hàng không?",
+   "starter": "Giữ nguyên dữ liệu đặt, so số hàng trước và sau phép ghép. Dùng cả tên trùng lẫn tên duy nhất.",
    "demo": "Đặt tên hai phiên bản trước/sau. Dùng lại ca đã đạt và ca cần sửa, giữ cùng điều kiện xuất phát.",
    "task": "Sửa phần truy vấn từng ghép tên thay vì mã. Thử cả hai phòng cùng tên và một phòng tên duy nhất.",
+   "selfCheck": "Em đã thử cả trường hợp phòng trùng tên và khác tên rồi đếm số hàng.",
    "criterion": "Sau sửa mỗi lượt ghép đúng một phòng, không nhân đôi và không làm mất lượt ở trường hợp cũ.",
    "materials": "SQLite, hai phòng khác mã, cùng khung, test đặt trùng và hủy rồi đặt lại.",
    "support": "Ghi ID phòng trong mọi ca, không dựa vào tên hiển thị."
   },
   {
-   "title": "Nghiệm thu theo tiêu chí của lớp",
-   "question": "Ai khác có thể nghiệm thu sản phẩm bằng cùng bộ tiêu chí?",
+   "title": "Đo tốc độ và kiểm lịch",
+   "question": "Kết quả nào cho thấy việc chống trùng vẫn cho phép đặt lại sau khi hủy?",
+   "starter": "Lập bảng bước thử, phản hồi, số hàng và ngày đang xem. Đo riêng thời gian chuẩn bị và tra mã.",
    "demo": "Trao bộ ca và sản phẩm cho người kiểm. Với từng tiêu chí, yêu cầu chỉ đúng dòng dữ liệu, hành động hoặc kết quả nhìn thấy.",
    "task": "Kiểm tra theo ngày, hai lượt cạnh tranh, hủy rồi đặt lại. Bổ sung bảng đo tra danh sách/từ điển dùng khi giải thích thiết kế.",
+   "selfCheck": "Em đã kiểm tra lịch sau khi đặt lại và ghi điều kiện đo tốc độ tra cứu.",
    "criterion": "Có test số hàng và kết quả truy vấn, kèm điều kiện đo dẫn tới quyết định chọn cấu trúc.",
    "materials": "SQLite, hai phòng khác mã, cùng khung, test đặt trùng và hủy rồi đặt lại.",
    "support": "Ghi ID phòng trong mọi ca, không dựa vào tên hiển thị."
   },
   {
-   "title": "Trình diễn và giải thích cá nhân",
-   "question": "Nếu bỏ một quyết định của em, phần nào của sản phẩm sẽ thay đổi?",
+   "title": "Giải thích lựa chọn thiết kế lịch",
+   "question": "Quyết định thiết kế nào của em sẽ tạo ra hai kết quả có thể phân biệt?",
+   "starter": "Nêu một dự đoán cho mỗi cách làm với cùng bộ dữ liệu, rồi chọn phép đo hoặc câu truy vấn để kiểm.",
    "demo": "GV gọi từng em trình diễn ngắn. Bạn cùng nhóm giữ vai người xem; GV hỏi thêm một câu về nguyên nhân và bằng chứng.",
    "task": "Mỗi em chọn một quyết định giữa khóa duy nhất, giao dịch hoặc chỉ mục. Trình diễn một phép thử phân biệt hai cách làm.",
+   "selfCheck": "Em đã trình bày một phép thử và nói rõ điều nó chưa cho biết.",
    "criterion": "Giải thích được dữ liệu đầu vào, kết quả quan sát và giới hạn của phép thử.",
    "materials": "SQLite, hai phòng khác mã, cùng khung, test đặt trùng và hủy rồi đặt lại.",
    "support": "Ghi ID phòng trong mọi ca, không dựa vào tên hiển thị."
   },
   {
-   "title": "Thử thách thay đổi độc lập",
-   "question": "Yêu cầu mới làm thay đổi phần nào và phần nào vẫn phải đúng?",
+   "title": "Tự thêm phòng ở tòa khác",
+   "question": "Em dự đoán lịch sẽ thay đổi ra sao ở từng bước khi có thêm phòng mới?",
    "demo": "GV giao bản đầu giống nhau và phiếu yêu cầu cho từng em. Học sinh tự dự đoán, thực hiện và kiểm tra trước khi nhận phản hồi. Không dùng AI trong lượt đánh giá độc lập.",
-   "task": "Thêm P12 cùng tên hiển thị với P01 nhưng ở tòa khác; đặt hai phòng cùng ngày và khung rồi hủy một lượt.",
+   "task": "Tự thêm P12 cùng tên hiển thị với P01 ở một tòa khác. Đặt cả hai phòng cùng ngày và khung rồi hủy một lượt. Trình bày truy vấn và kết quả trước, sau khi hủy.",
+   "selfCheck": "Em đã tự kiểm tra lịch hai phòng ở hai tòa trước và sau khi hủy.",
    "criterion": "Cả hai đặt ban đầu thành công; sau hủy chỉ lịch phòng được chọn thay đổi. Trình diễn truy vấn có mã và tòa.",
    "materials": "SQLite, hai phòng khác mã, cùng khung, test đặt trùng và hủy rồi đặt lại.",
    "support": "Thu bản làm đầu tiên và lời giải thích của từng em trước khi chữa bài. Ghi riêng phần tự làm và phần cần gợi ý."

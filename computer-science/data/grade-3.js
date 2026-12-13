@@ -197,10 +197,55 @@ window.courses[3] = {
   "Máy phân loại",
   "Đồ án và đánh giá cá nhân"
  ],
+ "topicPractice": [
+   {
+     "question": "Hai chiếc bút đều bằng nhựa, một dài và một ngắn. Chia theo chiều dài thì sao?",
+     "correct": "Tách thành hai nhóm",
+     "other": "Gộp vào nhóm nhựa",
+     "hint": "Em đang đo độ dài hay tìm chất liệu?",
+     "why": "Hai bút giống chất liệu nhưng khác độ dài. Tiêu chí ở đây là dài và ngắn."
+   },
+   {
+     "question": "Nếu thẻ có ngôi sao thì vỗ tay, còn lại thì gõ bàn. Thẻ có hình trăng đến lượt rồi!",
+     "correct": "Gõ bàn",
+     "other": "Vỗ tay",
+     "hint": "Trên thẻ trăng có ngôi sao không?",
+     "why": "Điều kiện “có ngôi sao” sai nên em làm động tác ở phần còn lại."
+   },
+   {
+     "question": "Thùng A chỉ nhận vật hoàn toàn bằng gỗ. Bút chì gỗ có đầu tẩy cao su có phù hợp không?",
+     "correct": "Cần tìm nơi khác",
+     "other": "Đưa vào A ngay",
+     "hint": "Chạm vào phần tẩy. Phần này làm bằng gì?",
+     "why": "Đầu tẩy bằng cao su nên chiếc bút có nhiều hơn một chất liệu."
+   },
+   {
+     "question": "Bạn chọn sai hai lần rồi đúng một lần. Nếu chỉ đếm lần đúng, ô đếm từ 0 lên mấy?",
+     "correct": "1",
+     "other": "3",
+     "hint": "Nhìn kỹ tên ô đếm, có tính cả lần sai không?",
+     "why": "Có ba lần chọn nhưng chỉ lần cuối đúng. Ô đếm lần đúng tăng một lần."
+   },
+   {
+   "question": "Máy đoán vật tròn nào cũng là cam. Vật nào giúp em chỉ ra lỗi của luật này?",
+     "correct": "Quả bóng tròn",
+     "other": "Một quả cam tròn",
+     "hint": "Tìm thứ tròn mà em không thể bóc vỏ ăn như cam.",
+     "why": "Bóng cũng tròn. Máy sẽ gọi nhầm bóng là cam nếu chỉ xem hình dạng."
+   },
+   {
+     "question": "Em muốn biết bạn hiểu câu hỏi của trò chơi chưa. Em làm gì trước?",
+     "correct": "Để bạn tự đọc và chọn",
+     "other": "Bấm giúp bạn ngay",
+     "hint": "Khi em bấm hộ, em có biết bạn hiểu chỗ nào không?",
+     "why": "Xem bạn tự chọn rồi hỏi chỗ bạn phân vân sẽ giúp em sửa câu hỏi cho dễ hiểu."
+   }
+ ],
  "lessons": [
   {
    "title": "Ghi tên và vật liệu",
    "question": "Hai vật cùng tên “hộp” có chắc cùng vật liệu không?",
+   "example": "Hộp đựng bánh có thể bằng giấy, hộp đựng bút có thể bằng kim loại. “Hộp” là tên đồ vật. Muốn biết vật liệu, em hỏi nó làm từ gì.",
    "demo": "Cho hộp giấy và hộp kim loại; lập hai cột tên và vật liệu.",
    "task": "Cặp học sinh thêm lon và tờ báo, đọc chéo một hàng.",
    "criterion": "Mỗi vật có tên và vật liệu riêng; hai hộp không bị gộp chỉ vì cùng tên.",
@@ -210,7 +255,9 @@ window.courses[3] = {
   },
   {
    "title": "Nhóm theo thuộc tính",
-   "question": "Một tờ giấy và lon cùng màu xanh nên ở cùng nhóm nào?",
+   "question": "Tờ giấy xanh và lon nhôm xanh giống nhau ở điểm nào?",
+   "example": "Nếu chia theo màu, cả hai vào nhóm xanh. Nếu chia theo vật liệu, một bên là giấy, một bên là nhôm.",
+   "choiceHints": ["Inox là kim loại. Em tìm vật làm từ giấy như chiếc hộp.","Cốc này làm từ thủy tinh. Hãy xem vật nào làm bằng những tờ giấy in chữ."],
    "demo": "Thử một lần theo màu, một lần theo vật liệu, viết tên tiêu chí trên rổ.",
    "task": "Bạn phân bốn thẻ, người kia đoán tiêu chí rồi kiểm bằng một thẻ khác màu.",
    "criterion": "Em nêu tiêu chí và xếp nhất quán cả bốn thẻ.",
@@ -220,6 +267,8 @@ window.courses[3] = {
   {
    "title": "Lập bảng đếm",
    "question": "Có ba thẻ giấy, hai thẻ kim loại, một thẻ chưa rõ. Đếm sao để không đếm lại?",
+   "example": "Đọc xong một thẻ, em chuyển thẻ ấy sang bên phải. Ghi ba vạch cho giấy, hai cho kim loại và một ở cột “chưa rõ”.",
+   "retryHint": "Đặt một vạch cho mỗi tờ báo. Hộp làm bằng giấy cũng được thêm một vạch.",
    "demo": "GV chuyển mỗi thẻ đã đếm sang một bên và kẻ vạch vào đúng cột.",
    "task": "Hai em lập bảng đếm, đổi bảng để cộng kiểm với tổng thẻ.",
    "criterion": "Các cột là 3, 2, 1; tổng bằng 6.",
@@ -228,7 +277,9 @@ window.courses[3] = {
   },
   {
    "title": "Đổi tiêu chí nhóm",
-   "question": "Nếu đổi tiêu chí từ vật liệu sang hình dạng, thẻ nào phải di chuyển?",
+   "question": "Một hộp giấy vuông và một hộp giấy tròn có còn cùng nhóm khi chia theo hình không?",
+   "example": "Cả hai đều làm từ giấy. Đổi sang chia theo hình, em đưa hộp vuông và hộp tròn vào hai nhóm riêng.",
+   "choiceHints": ["Chỉ khi chia theo màu thì cả ba mới vào nhóm đỏ. Em đang chia theo chất làm ra vật.","Đọc lần lượt giấy, gỗ, nhựa. Mỗi vật liệu khác nhau cần một nhóm riêng."],
    "demo": "So tờ giấy tròn, nắp kim loại tròn và mảnh giấy vuông.",
    "task": "Em phân hai lần rồi vẽ mũi tên theo một vật đã đổi bạn cùng nhóm.",
    "criterion": "Hai vật tròn cùng nhóm ở lần hai dù khác vật liệu.",
@@ -238,6 +289,8 @@ window.courses[3] = {
   {
    "title": "Đọc một dòng dữ liệu",
    "question": "Dòng “H04 – nắp – kim loại” cho biết gì về H04?",
+   "example": "H04 là mã riêng của chiếc nắp. Đọc tiếp dòng ấy, em biết đây là nắp làm bằng kim loại.",
+   "choiceHints": ["Đọc ô đầu để tìm tên đồ vật. Ô cuối chỉ cho biết số lượng.","Chai nhựa sẽ có chữ “chai” ở ô đầu. Em đọc lại ô đứng trước “kim loại”."],
    "demo": "Dò ngang cùng một dòng trước khi nhìn xuống dòng bên.",
    "task": "Hai bạn đọc theo mã rồi tìm vật liệu của H05 là hộp giấy. Đổi vai hỏi–đáp.",
    "criterion": "Em đọc đúng hai trường cùng hàng, không lấy tên ở H04 và chất liệu ở H05.",
@@ -246,7 +299,9 @@ window.courses[3] = {
   },
   {
    "title": "Chơi nếu thì",
-   "question": "Nếu thẻ là giấy thì giơ tay. Khi gặp lon, luật đã yêu cầu gì?",
+   "question": "Luật là “nếu thẻ ghi giấy thì giơ tay”. Gặp thẻ ghi nhôm, em làm gì?",
+   "example": "Thẻ nhôm không khớp với chữ “giấy”. Em bỏ qua động tác giơ tay và chờ thẻ kế tiếp.",
+   "choiceHints": ["Tờ báo làm từ giấy. Hãy dò thùng được nhắc ngay sau chữ “thì”.","Vật liệu của tờ báo đã rõ. Thử đọc trọn câu “nếu là giấy thì…”."],
    "demo": "GV làm mẫu điều kiện đúng mới thực hiện hành động.",
    "task": "Cặp em lần lượt đưa báo, lon, bìa; đánh dấu lượt giơ tay.",
    "criterion": "Báo và bìa kích hoạt, lon không kích hoạt.",
@@ -255,7 +310,9 @@ window.courses[3] = {
   },
   {
    "title": "Thêm nhánh còn lại",
-   "question": "Cần phản hồi cả khi điều kiện sai, ta đặt thẻ hành động ở đâu?",
+   "question": "Nhân vật nói “đúng” khi em chọn đúng. Muốn nhân vật nhắc em khi chọn sai, đặt lời nhắc ở đâu?",
+   "example": "Em ghép hai đường đi. Nếu chọn đúng thì nói “đúng”, còn nếu sai thì nói “thử lại nhé”. Lời nhắc nằm ở nhánh “còn lại”.",
+   "choiceHints": ["A dành cho giấy. Lon kim loại có thỏa điều kiện đó không?","Một lượt chỉ đi theo một nhánh. Khi câu trả lời là “không”, em theo đường còn lại."],
    "demo": "Thêm nhánh “còn lại” vào luật giấy, cho thẻ sai đi nhánh riêng.",
    "task": "Bạn lần theo cả hai đường với tờ giấy và hộp thiếc; ghi phản hồi thực tế.",
    "criterion": "Mỗi thẻ đi đúng một nhánh, có phản hồi cho cả hai.",
@@ -265,6 +322,8 @@ window.courses[3] = {
   {
    "title": "Vẽ cây hai nhánh",
    "question": "Từ câu hỏi “Làm bằng giấy?” có thể vẽ bao nhiêu đường ra?",
+   "example": "Thử với một tờ báo và một cái thìa. Báo đi theo đường “có”, thìa inox theo đường “không”. Đó là hai đường ra.",
+   "choiceHints": ["“Tròn” và “dài” tả hình dáng. Thử trả lời đúng câu “Làm từ giấy?” cho một tờ báo.","To hay nhỏ là kích thước. Câu hỏi về vật liệu chỉ cần em gật hoặc lắc đầu."],
    "demo": "GV vẽ hình thoi và gắn nhãn có/không trước khi dán kết quả.",
    "task": "Em tự vẽ cây với hai lá, bạn đặt vật vào gốc và chỉ đường.",
    "criterion": "Đường có dẫn tới giấy; đường không dẫn tới nhóm còn lại.",
@@ -273,7 +332,9 @@ window.courses[3] = {
   },
   {
    "title": "Viết điều kiện Scratch",
-   "question": "Biến vật_liệu chứa “giấy”. Khối bằng trong Scratch trả kết quả gì?",
+   "question": "Ô vật_liệu chứa “giấy”. So sánh vật_liệu = giấy có đúng không?",
+   "example": "Thay tên ô bằng chữ đang cất trong đó. So “giấy” với “giấy” thì hai bên giống nhau, nên điều kiện đúng.",
+   "choiceHints": ["Tên dài hay ngắn chưa cho biết chất liệu. Em thử nhìn tên ô cần so sánh.","Cùng một tờ báo có thể đặt trên nhiều nền. Hãy dùng thông tin của chính đồ vật."],
    "demo": "Đặt phép so sánh trong khe lục giác của nếu–thì–nếu không.",
    "task": "Nhập “giấy” rồi “kim loại”; bạn đọc điều kiện trước khi nhân vật phản hồi.",
    "criterion": "Hai đầu vào cho hai kết quả đúng/sai khác nhau.",
@@ -283,6 +344,8 @@ window.courses[3] = {
   {
    "title": "Thử cả hai nhánh",
    "question": "Chạy ba thẻ giấy đã đủ để biết nhánh còn lại đúng chưa?",
+   "example": "Ba thẻ giấy đều rẽ vào đường “có”. Thử thêm một chiếc thìa inox mới thấy trò chơi làm gì khi câu trả lời là “không”.",
+   "choiceHints": ["Báo và hộp giấy cùng đi theo đường “có”. Thay một vật bằng đồ kim loại.","Thìa inox và lon nhôm cùng đi theo đường “không”. Em cần thêm một vật làm bằng giấy."],
    "demo": "GV lập hai hàng đầu vào – nhánh dự kiến, để thực tế trống.",
    "task": "Chọn một thẻ giấy và một kim loại, chạy hai hàng rồi so cột.",
    "criterion": "Có minh chứng chạy cả hai nhánh và kết quả khớp dự kiến.",
@@ -292,6 +355,8 @@ window.courses[3] = {
   {
    "title": "Phân giấy và kim loại",
    "question": "Một lon và một tờ báo, thuộc tính nào đủ để tách chúng?",
+   "example": "Lon nhôm và tờ báo có thể cùng màu. Chia theo vật liệu thì lon vào nhóm kim loại, báo vào nhóm giấy.",
+   "choiceHints": ["Tờ bìa thuộc nhóm giấy. Hãy tìm món làm bằng nhôm.","Tên “hộp giấy” cho biết chất liệu rồi. Nhôm mới là một loại kim loại."],
    "demo": "Đặt luật giấy → hộp giấy, kim loại → hộp kim loại trên bảng.",
    "task": "Bạn mô phỏng theo thẻ vật liệu, đổi màu hai thẻ mà giữ chất liệu.",
    "criterion": "Kết quả không đổi khi chỉ đổi màu của lon hoặc báo.",
@@ -300,7 +365,9 @@ window.courses[3] = {
   },
   {
    "title": "Thêm vật nhiều chất liệu",
-   "question": "Một hộp giấy có lớp kim loại có vừa đúng một luật cũ không?",
+   "question": "Hộp giấy có nắp kim loại có thể mang cả hai dấu hiệu nào?",
+   "example": "Thân hộp bằng giấy, nắp bằng kim loại. Nếu trò chơi chỉ cho chọn một nhóm, em cần biết quy tắc cho vật làm từ nhiều chất.",
+   "choiceHints": ["Đề chỉ cho biết có giấy và kim loại. Em dựa vào đâu để gọi đó là nhựa?","Chiếc nắp cũng thuộc đồ vật. Hãy tìm cách xét cả phần thân lẫn nắp."],
    "demo": "Đánh hai dấu cho vật pha trộn; hỏi cần thêm thông tin hay chuyển người xem.",
    "task": "Hai em thử thẻ hộp pha và viết phản hồi đề nghị kiểm tra.",
    "criterion": "Vật pha đi nhóm chưa rõ theo quy ước hoạt động; có lời giải thích.",
@@ -309,7 +376,9 @@ window.courses[3] = {
   },
   {
    "title": "Đổi thứ tự điều kiện",
-   "question": "Nếu xét “có giấy” trước “có nhiều vật liệu”, hộp pha sẽ đi đâu?",
+   "question": "Gặp hộp giấy có nắp nhôm, trò chơi dừng ngay khi thấy giấy. Hộp sẽ vào nhóm nào?",
+   "example": "Trò chơi gặp giấy ở thân hộp nên dừng tại nhóm giấy. Nó chưa kịp nhìn nắp nhôm để biết đây là hộp pha vật liệu.",
+   "choiceHints": ["Thấy giấy trước thì máy có thể dừng ngay ở phần thân hộp. Còn chiếc nắp thì sao?","Một chữ trong tên chưa cho biết hộp làm từ mấy chất. Em cần đếm các vật liệu."],
    "demo": "GV lần theo cây ưu tiên luật rộng rồi đảo hai điều kiện.",
    "task": "Em thử lại cùng hộp pha và tờ báo thuần ở hai cây.",
    "criterion": "Kiểm tra vật pha trước ngăn hộp pha bị xếp nhầm vào giấy.",
@@ -318,7 +387,9 @@ window.courses[3] = {
   },
   {
    "title": "Tạo lựa chọn chưa biết",
-   "question": "Một thẻ không có nhãn chất liệu nên nhận phản hồi nào?",
+   "question": "Một thẻ chỉ ghi “hộp”, chưa cho biết làm từ gì. Trò chơi nên báo gì?",
+   "example": "Báo “chưa rõ vật liệu” rồi xin thêm dấu hiệu, chẳng hạn ảnh phần thân hộp. Chỉ đọc tên chưa đủ để chọn nhóm.",
+   "choiceHints": ["Phần bị che có thể bằng kim loại. Tìm nhãn cho lúc em chưa đủ thông tin.","Phần bị che cũng có thể bằng giấy. Em có thể để câu trả lời chờ kiểm tra."],
    "demo": "Thêm nhánh cuối “chưa rõ – hỏi người phụ trách” sau hai điều kiện xác định.",
    "task": "Bạn nhập giấy, kim loại và bỏ trống lần lượt; bạn kia ghi cả ba phản hồi.",
    "criterion": "Giá trị trống đi nhánh chưa rõ thay vì mặc định kim loại.",
@@ -328,6 +399,8 @@ window.courses[3] = {
   {
    "title": "Giải thích ca mơ hồ",
    "question": "Chỉ nhìn ảnh vật màu bạc có kết luận là kim loại được không?",
+   "example": "Giấy gói quà cũng có thể sáng màu bạc như nắp nhôm. Đọc nhãn vật liệu sẽ giúp em phân biệt hai thứ ấy.",
+   "choiceHints": ["Hãy nghĩ tới đồ nhựa sơn bạc. Màu sơn có làm nhựa biến thành kim loại không?","Giấy gói và nắp nhôm có thể giống màu. Cần tìm thêm điều gì trước khi chọn?"],
    "demo": "GV cho ảnh giấy bọc màu bạc và lon; hai hình cùng màu nhưng thiếu bằng chứng.",
    "task": "Em nói cần xem thêm nhãn vật liệu hoặc kiểm tra vật, rồi chọn nhánh tạm.",
    "criterion": "Lời giải thích chỉ ra thuộc tính chưa biết và lựa chọn chưa rõ.",
@@ -337,6 +410,8 @@ window.courses[3] = {
   {
    "title": "Tạo câu hỏi",
    "question": "Nhân vật hỏi “Loại gì?” thì người chơi có biết cần nhập gì không?",
+   "example": "“Loại gì?” có thể khiến bạn đáp “màu xanh” hoặc “hình tròn”. Hỏi “Vật này làm từ gì?” giúp bạn biết cần nói chất liệu.",
+   "choiceHints": ["Màu em thích có thể khác màu của vật. Em cần hỏi về vật liệu.","Đổi chỗ ngồi không làm tờ báo đổi chất. Tìm câu hỏi nói về đồ vật."],
    "demo": "So câu mơ hồ với “Chọn vật liệu: giấy, kim loại hoặc chưa rõ”.",
    "task": "Cặp em thiết kế câu hỏi và ba thẻ lựa chọn trên màn hình hay trên giấy.",
    "criterion": "Bạn mới chọn được một câu trả lời thuộc danh sách đã cho.",
@@ -346,6 +421,8 @@ window.courses[3] = {
   {
    "title": "Phản hồi khi đúng",
    "question": "Người chơi chọn giấy cho tờ báo. Phản hồi nào giúp bạn biết lý do?",
+   "example": "Em có thể nói “Đúng rồi, tờ báo làm từ giấy”. Nửa sau của câu giải thích vì sao em xếp như vậy.",
+   "choiceHints": ["“Xong” báo đã hết lượt. Bạn còn cần biết vì sao lon thuộc nhóm ấy.","Bạn đã chọn đúng. Hãy giúp bạn nhận ra dấu hiệu để lần sau tự chọn."],
    "demo": "GV ghép đáp án đúng với thuộc tính quan sát được, tránh chỉ báo “đúng”.",
    "task": "Viết hai lời phản hồi riêng cho báo và lon, chạy thử cả hai.",
    "criterion": "Ví dụ “Đúng, tờ báo làm bằng giấy” gắn phản hồi với vật cụ thể.",
@@ -355,6 +432,8 @@ window.courses[3] = {
   {
    "title": "Cho thử lại khi sai",
    "question": "Chọn kim loại cho báo, trò chơi có nên chuyển ngay sang vật kế không?",
+   "example": "Hãy giữ tờ báo trên màn hình và nhắc “Sờ thử trang báo làm từ gì nhé”. Nhờ vậy, bạn có thể xem lại và tự sửa.",
+   "choiceHints": ["Khóa trò chơi thì bạn không chọn lần hai được. Hãy để bạn thử tiếp.","Cộng điểm chưa cho biết sai ở đâu. Tìm cách nhắc bạn nhìn lại đồ vật."],
    "demo": "GV đặt vòng hỏi lại cùng một thẻ cho đến khi trả lời phù hợp.",
    "task": "Một em chọn sai rồi đúng, bạn quan sát vật hiện trên cả hai lượt.",
    "criterion": "Vật giữ nguyên sau lượt sai, sang lượt mới sau đáp án đúng.",
@@ -363,7 +442,9 @@ window.courses[3] = {
   },
   {
    "title": "Lưu số lượt",
-   "question": "Sai một lần rồi đúng, biến số_lượt bằng bao nhiêu?",
+   "question": "Ban đầu số_lượt là 0. Sai một lần rồi đúng, nếu mỗi lần chọn đều được đếm, số_lượt là mấy?",
+   "example": "Lần sai đưa ô đếm từ 0 lên 1. Lần đúng đưa từ 1 lên 2. Ô này đếm số lần chọn, dù đúng hay sai.",
+   "retryHint": "Em chạm vào “giấy” một lần rồi chạm vào “kim loại” một lần. Đếm cả hai lần chạm.",
    "demo": "Đặt số_lượt về 0 ở đầu vật, cộng 1 sau mỗi lần gửi đáp án.",
    "task": "Hai em thử chuỗi sai–sai–đúng rồi một vật mới đúng ngay.",
    "criterion": "Kết quả lần lượt là 3 và 1; em chỉ chỗ đặt lại biến.",
@@ -373,6 +454,8 @@ window.courses[3] = {
   {
    "title": "Đọc bảng kết quả",
    "question": "Bảng ghi Báo 1, Lon 3, Hộp pha 2. Vật nào cần nhiều lượt nhất?",
+   "example": "So ba số 1, 3 và 2, số lớn nhất là 3. Đọc tên đứng trước số đó, em tìm ra lon.",
+   "choiceHints": ["3 là số lượt đúng. Bớt các lượt đúng khỏi cả 5 lượt để tìm phần còn lại.","5 bao gồm cả lượt đúng và sai. Gạch đi một vạch cho mỗi lượt đúng."],
    "demo": "GV đọc đầu cột “số lượt”, hỏi vì sao số lớn chưa nói được nguyên nhân.",
    "task": "Chọn vật cần xem lại, đưa một giả thuyết và một cách quan sát tiếp.",
    "criterion": "Em chỉ đúng lon 3 lượt, phân biệt số đã ghi với nguyên nhân dự đoán.",
@@ -381,7 +464,9 @@ window.courses[3] = {
   },
   {
    "title": "Xem bộ hình mới",
-   "question": "Trong bộ hình mới có lon méo và giấy nhăn. Ta đã từng dùng chính ảnh này chưa?",
+   "question": "Máy đã xem ảnh lon tròn. Em vừa chụp ảnh lon bị méo. Dùng ảnh nào để thử?",
+   "example": "Ảnh lon méo vừa chụp là ảnh máy chưa xem. Dùng ảnh ấy để biết máy có nhận ra một hình dáng khác của lon không.",
+   "choiceHints": ["Bản sao vẫn cho máy thấy đúng hình cũ. Em cần đổi sang hình máy chưa xem.","Ảnh đã thuộc chỉ kiểm được trí nhớ với ảnh ấy. Tìm một ảnh lạ."],
    "demo": "GV cất bộ minh họa ban đầu, đánh số bộ mới để không lẫn khi thử.",
    "task": "Học sinh dự đoán cho từng ảnh mới trước khi GV mở nhãn vật liệu.",
    "criterion": "Bảng có mã ảnh và dự đoán, không chép nhãn đã mở.",
@@ -391,6 +476,8 @@ window.courses[3] = {
   {
    "title": "Dự đoán nhãn",
    "question": "Máy dự đoán “kim loại” cho ảnh sáng bóng. Ta kiểm bằng gì?",
+   "example": "So lời đoán với nhãn thật đã kiểm tra trên đồ vật. Nếu ảnh là nhựa phủ bạc thì lời đoán “kim loại” đã sai.",
+   "choiceHints": ["Nhựa là vật liệu thật. Đề hỏi máy sẽ nói gì khi nó chỉ nhìn màu bạc.","Đọc lại quy tắc của máy. Chữ ở sau mũi tên mới là lời máy đoán."],
    "demo": "GV ghi hai cột dự đoán và nhãn đã xác nhận từ vật thật.",
    "task": "Mỗi em chọn nhãn cho hai ảnh rồi so từng ảnh với thẻ đáp án.",
    "criterion": "Em nhận ra ít nhất một dòng khớp hoặc lệch và chỉ được căn cứ.",
@@ -400,6 +487,8 @@ window.courses[3] = {
   {
    "title": "Tìm hai vật dễ nhầm",
    "question": "Giấy gói ánh bạc và nắp nhôm giống nhau ở chi tiết nào?",
+   "example": "Cả hai có thể sáng màu bạc. Một vật là giấy, một vật là nhôm nên chỉ nhìn màu rất dễ xếp nhầm.",
+   "choiceHints": ["Trắng và xanh đã khác màu. Em cần hai vật cùng có vẻ ngoài màu bạc.","Đen và trắng phân biệt được bằng màu. Hãy tìm hai vật khác chất mà cùng màu bạc."],
    "demo": "Đặt hai ảnh cạnh nhau, che nhãn thật rồi chỉ màu bề mặt.",
    "task": "Cặp em chọn hai vật dễ nhầm khác, viết hoặc nói lý do nhầm.",
    "criterion": "Em nêu đặc điểm chung gây nhầm và hai nhãn cần phân biệt.",
@@ -409,6 +498,8 @@ window.courses[3] = {
   {
    "title": "Đề xuất thuộc tính mới",
    "question": "Ngoài màu, quan sát gì giúp phân loại chính xác hơn?",
+   "example": "Đọc dòng ghi chất liệu trên bao bì, chẳng hạn “nhựa”. Đó là dấu hiệu giúp phân biệt hai vật có cùng màu.",
+   "choiceHints": ["Chuyển vật sang bàn khác thì nền thay đổi. Chất liệu của vật vẫn giữ nguyên.","Hai bạn có thể chụp cùng một chiếc cốc. Tìm dấu hiệu gắn với chính chiếc cốc."],
    "demo": "GV thêm thẻ “thông tin vật liệu trên bao bì” vào bảng đang chỉ có màu.",
    "task": "Thử lại cặp giấy bạc màu và nắp nhôm với thuộc tính mới, ghi khi vẫn chưa đủ.",
    "criterion": "Em chỉ rõ thuộc tính giúp phân biệt hoặc chuyển chưa rõ.",
@@ -418,6 +509,8 @@ window.courses[3] = {
   {
    "title": "Thử trên bộ hình khác",
    "question": "Một quy tắc tốt trên ba hình cũ có dùng được cho sáu hình mới không?",
+   "example": "Muốn biết luật dùng được đến đâu, em đoán trên sáu hình mới rồi so từng lời đoán với nhãn thật. Đúng ba hình cũ vẫn chưa đủ.",
+   "choiceHints": ["Luật có thể chỉ đúng với vật em vừa sửa. Thử thêm vật lạ có nhãn để so.","Nhiều quy tắc vẫn có thể đoán sai. Em cần so lời đoán với vật thật."],
    "demo": "Giữ nguyên quy tắc vừa chọn và tách một phong bì ảnh chưa dùng.",
    "task": "Hai em xét bộ mới, đếm đúng/sai, lưu một hình để giải thích lỗi.",
    "criterion": "Báo cáo số đúng trên tổng số ảnh thử và minh họa một trường hợp cụ thể.",
@@ -425,91 +518,110 @@ window.courses[3] = {
    "support": "Đánh số ảnh trước khi mở nhãn thật."
   },
   {
-   "title": "Chốt người dùng và tiêu chí thành công",
-   "question": "Người dùng cần nhìn thấy điều gì để biết sản phẩm đã làm đúng việc?",
+   "title": "Trò chơi phân loại đồ vật",
+   "question": "Bạn chọn nhóm cho chiếc lon. Bạn muốn nghe lý do gì?",
+   "starter": "Vẽ ba thẻ. Trên thẻ đầu, viết “Báo → giấy → vì…”. Em điền lý do rồi thử với hai vật còn lại.",
    "demo": "GV đóng vai người dùng, đưa một trường hợp thành công và một trường hợp dễ nhầm. Cả lớp chuyển mong muốn thành dấu hiệu quan sát được.",
-   "task": "Cho người chơi thử báo, lon và hộp pha vật liệu. Ghi trên ba thẻ thế nào là phản hồi hợp lý ở mỗi lượt.",
+   "task": "Vẽ ba thẻ cho tờ báo, lon nhôm và hộp làm bằng nhiều vật liệu. Mỗi lần người chơi chọn một nhóm, trò chơi nên trả lời thế nào?",
+   "selfCheck": "Em đã viết lời đáp cho cả báo, lon và hộp làm từ nhiều vật liệu.",
    "criterion": "Trò chơi phân hai loại rõ và có “chưa rõ” cho vật pha theo quy ước.",
    "materials": "Bộ sáu vật thử có giấy, kim loại và vật pha; phiếu đầu vào – nhánh – phản hồi.",
    "support": "Dùng ba thẻ kết quả để chạy thử trước khi ghép khối."
   },
   {
-   "title": "Phác thảo cá nhân và đọc thử",
-   "question": "Nếu chỉ đưa bản phác cho bạn, chỗ nào bạn sẽ phải đoán?",
+   "title": "Vẽ các đường rẽ",
+   "question": "Bạn lần ngón tay từ hình chiếc hộp đến cuối sơ đồ. Bạn có thể bị kẹt ở đâu?",
+   "starter": "Vẽ một chấm bắt đầu và một câu hỏi. Ghi “có” hoặc “không” trên từng mũi tên đi ra.",
    "demo": "Mỗi em phác riêng trước khi trao đổi. Người đọc chỉ theo dấu trên bản, tác giả ghi lại điểm người đọc cần hỏi.",
-   "task": "Mỗi em vẽ cây từ vật liệu đến ba đầu ra, đưa bạn chạy bằng thẻ chưa mở nhãn. Đánh dấu nhánh bạn không đi được.",
+   "task": "Vẽ các đường đi tới ba ô “giấy”, “kim loại” và “chưa rõ”. Thử đi từng đường bằng ngón tay. Đánh dấu chỗ nào không đi tiếp được.",
+   "selfCheck": "Em đã đi theo từng đường rẽ và tìm được chỗ đến cho cả ba thẻ.",
    "criterion": "Cây có đường cho giấy, kim loại và chưa rõ, mỗi thẻ đến đúng một lá.",
    "materials": "Bộ sáu vật thử có giấy, kim loại và vật pha; phiếu đầu vào – nhánh – phản hồi.",
    "support": "Dùng ba thẻ kết quả để chạy thử trước khi ghép khối."
   },
   {
-   "title": "Làm bản đầu cho một trường hợp",
-   "question": "Trường hợp nhỏ nhất nào cho thấy ý tưởng có thể hoạt động?",
+   "title": "Chơi thử với một tờ báo",
+   "question": "Em chọn giấy cho tờ báo. Nhân vật sẽ nói câu nào?",
+   "starter": "Thử đóng vai nhân vật trên giấy trước. Viết lời hỏi, khoanh lựa chọn rồi nói lý do.",
    "demo": "Chốt đầu vào và kết quả dự kiến trước khi tạo bản đầu. Chạy một lượt rồi đối chiếu từng bước.",
-   "task": "Dùng một tờ báo làm ca đầu, cho nhân vật hỏi và nhận lựa chọn giấy; ghi trước câu phản hồi mong đợi.",
+   "task": "Cho nhân vật hỏi tờ báo làm bằng gì. Viết trước điều em muốn nhân vật nói khi người chơi chọn “giấy”, rồi thử xem.",
+   "selfCheck": "Em đã chọn giấy cho tờ báo và kiểm tra lời giải thích của nhân vật.",
    "criterion": "Đáp giấy cho báo cho phản hồi đúng kèm lý do liên quan vật liệu.",
    "materials": "Bộ sáu vật thử có giấy, kim loại và vật pha; phiếu đầu vào – nhánh – phản hồi.",
    "support": "Dùng ba thẻ kết quả để chạy thử trước khi ghép khối."
   },
   {
-   "title": "Hoàn thiện luồng chính",
-   "question": "Hai phần làm riêng đã nối thành một lượt dùng trọn vẹn chưa?",
+   "title": "Ghép câu hỏi với lời đáp",
+   "question": "Sau khi chọn nhãn cho lon, trò chơi sẽ hiện gì?",
+   "starter": "Dùng ngón tay đi hết một lượt từ câu hỏi đến lời giải thích. Đổi vật rồi đi lại.",
    "demo": "GV cho một em làm người dùng, một em theo dấu dữ liệu hoặc động tác. Sau lượt đầu, đổi vai để cả hai giải thích được phần mình làm.",
-   "task": "Nối ba đầu ra với hỏi, nhận lựa chọn và phản hồi. Hai em thay nhau điều khiển người chơi và kiểm nhánh.",
+   "task": "Chơi lần lượt với báo, lon và hộp làm bằng nhiều vật liệu. Mỗi lượt, em hỏi, chọn nhóm rồi nghe hoặc đọc lời đáp.",
+   "selfCheck": "Em đã chơi đủ ba lượt và nhận được lời đáp cho mỗi thẻ.",
    "criterion": "Báo, lon, hộp pha đều nhận phản hồi tương ứng, không kẹt ở lượt hỏi.",
    "materials": "Bộ sáu vật thử có giấy, kim loại và vật pha; phiếu đầu vào – nhánh – phản hồi.",
    "support": "Dùng ba thẻ kết quả để chạy thử trước khi ghép khối."
   },
   {
-   "title": "Thử một tình huống khác mẫu",
-   "question": "Nếu đổi một điều kiện của ca mẫu, dự đoán nào phải đổi theo?",
+   "title": "Giấy màu bạc đi đâu?",
+   "question": "Tờ giấy đổi màu nhưng vẫn làm từ giấy. Đường đi có đổi không?",
+   "starter": "Đặt hai thẻ cạnh nhau. Khoanh phần khác nhau rồi xem sơ đồ có hỏi phần đó không.",
    "demo": "Giữ bản đang chạy. Thay đúng một yếu tố trong ca thử, ghi dự đoán trước rồi khoanh vị trí đầu tiên có khác biệt.",
-   "task": "Đổi thẻ báo thành giấy màu bạc trong khi dữ kiện vật liệu vẫn là giấy. Dự đoán nhánh trước khi chạy.",
+   "task": "Lần này tờ giấy có màu bạc như chiếc lon. Em đoán nó sẽ đi vào nhóm nào rồi chơi thử.",
+   "selfCheck": "Em đã kiểm tra cách xếp tờ giấy trước và sau khi đổi màu.",
    "criterion": "Vẫn đi nhánh giấy; nếu màu đánh lạc hướng thì xác định điều kiện cần sửa.",
    "materials": "Bộ sáu vật thử có giấy, kim loại và vật pha; phiếu đầu vào – nhánh – phản hồi.",
    "support": "Dùng ba thẻ kết quả để chạy thử trước khi ghép khối."
   },
   {
-   "title": "Quan sát người dùng thử",
-   "question": "Bạn ngoài nhóm sẽ sử dụng sản phẩm thế nào nếu tác giả không chỉ tay?",
+   "title": "Khi chưa biết vật liệu",
+   "question": "Nếu bạn chưa biết chất liệu, bạn sẽ bấm vào đâu?",
+   "starter": "Để bạn tự chọn. Em vẽ lại vị trí bạn dừng tay lần đầu.",
    "demo": "Giao bạn thẻ nhiệm vụ và quan sát. Ghi nguyên thao tác cùng kết quả, rồi để tác giả tự tái hiện nhận xét trên chính phiên bản vừa dùng.",
-   "task": "Cho bạn mới thử một thẻ không ghi vật liệu; ghi lại liệu bạn có tìm thấy “chưa rõ” và tái hiện thao tác.",
+   "task": "Cho bạn thử một thẻ chưa ghi vật liệu. Bạn có tìm được ô “chưa rõ” không? Ghi lại chỗ bạn dừng tay.",
+   "selfCheck": "Em đã ghi chỗ người chơi ngập ngừng khi thẻ thiếu thông tin.",
    "criterion": "Nhận xét nêu thẻ nào, lựa chọn nào, phản hồi nào khiến bạn dừng hoặc đi tiếp.",
    "materials": "Bộ sáu vật thử có giấy, kim loại và vật pha; phiếu đầu vào – nhánh – phản hồi.",
    "support": "Dùng ba thẻ kết quả để chạy thử trước khi ghép khối."
   },
   {
-   "title": "Sửa lỗi và kiểm tra lại",
-   "question": "Sau khi sửa một điểm, bằng chứng nào cho thấy phần cũ vẫn hoạt động?",
+   "title": "Sửa đường đi của hộp pha",
+   "question": "Sau khi sửa đường đi của hộp pha, tờ báo còn về đúng nhóm không?",
+   "starter": "Kẻ hai cột “trước” và “sau”. Mỗi hàng là một vật, ghi nơi nó đến ở từng bản.",
    "demo": "Đặt tên hai phiên bản trước/sau. Dùng lại ca đã đạt và ca cần sửa, giữ cùng điều kiện xuất phát.",
-   "task": "Sửa cây từng đưa hộp pha vào giấy. Chạy lại báo thuần và hộp pha trên bản mới lẫn bản cũ.",
+   "task": "Trò chơi đang xếp hộp có cả giấy và kim loại vào nhóm giấy. Em sửa đường đi rồi thử lại cả tờ báo lẫn chiếc hộp.",
+   "selfCheck": "Em đã thử lại cả tờ báo và hộp nhiều vật liệu sau khi sửa.",
    "criterion": "Ca báo vẫn đúng, hộp pha chuyển chưa rõ, chỉ được điều kiện tạo thay đổi.",
    "materials": "Bộ sáu vật thử có giấy, kim loại và vật pha; phiếu đầu vào – nhánh – phản hồi.",
    "support": "Dùng ba thẻ kết quả để chạy thử trước khi ghép khối."
   },
   {
-   "title": "Nghiệm thu theo tiêu chí của lớp",
-   "question": "Ai khác có thể nghiệm thu sản phẩm bằng cùng bộ tiêu chí?",
+   "title": "Đổi phiếu thử với bạn",
+   "question": "Hai nhóm thử cùng một thẻ có ra cùng kết quả không?",
+   "starter": "Gấp phần đáp án xuống. Để nhóm bạn ghi kết quả trước khi mở ra so.",
    "demo": "Trao bộ ca và sản phẩm cho người kiểm. Với từng tiêu chí, yêu cầu chỉ đúng dòng dữ liệu, hành động hoặc kết quả nhìn thấy.",
-   "task": "Trao ba phiếu thử có đáp án riêng cho nhóm bên. Mỗi em phụ trách giải thích một nhánh.",
+   "task": "Viết ba phiếu, mỗi phiếu có một vật và nhóm dự đoán ở mặt sau. Nhờ bạn chơi hoặc tự thử cả ba. So với mặt sau từng phiếu.",
+   "selfCheck": "Em đã so điều dự đoán với kết quả của từng thẻ.",
    "criterion": "Ba kết quả có mã vật, nhánh mong đợi, nhánh thực tế; ghi nguyên lỗi còn lại.",
    "materials": "Bộ sáu vật thử có giấy, kim loại và vật pha; phiếu đầu vào – nhánh – phản hồi.",
    "support": "Dùng ba thẻ kết quả để chạy thử trước khi ghép khối."
   },
   {
-   "title": "Trình diễn và giải thích cá nhân",
-   "question": "Nếu bỏ một quyết định của em, phần nào của sản phẩm sẽ thay đổi?",
+   "title": "Giải thích một lựa chọn",
+   "question": "Vật nào sẽ đi sai đường nếu em chỉ nhìn màu?",
+   "starter": "Chọn hai đồ vật giống màu. Chỉ vào câu hỏi trên sơ đồ giúp em phân biệt chúng.",
    "demo": "GV gọi từng em trình diễn ngắn. Bạn cùng nhóm giữ vai người xem; GV hỏi thêm một câu về nguyên nhân và bằng chứng.",
-   "task": "Chọn một thẻ mà chỉ nhìn màu dễ đoán nhầm. Từng em điều khiển trò chơi và giải thích nhánh.",
+   "task": "Chọn một vật dễ đoán nhầm nếu chỉ nhìn màu. Chơi một lượt rồi kể vì sao em chọn nhóm ấy.",
+   "selfCheck": "Em đã giải thích cách chọn bằng vật liệu ghi trên thẻ.",
    "criterion": "Em chỉ được dữ kiện vật liệu và giải thích khi thiếu bằng chứng phải chọn chưa rõ.",
    "materials": "Bộ sáu vật thử có giấy, kim loại và vật pha; phiếu đầu vào – nhánh – phản hồi.",
    "support": "Dùng ba thẻ kết quả để chạy thử trước khi ghép khối."
   },
   {
-   "title": "Thử thách thay đổi độc lập",
-   "question": "Yêu cầu mới làm thay đổi phần nào và phần nào vẫn phải đúng?",
+   "title": "Tự thử một vật mới",
+   "question": "Em dự đoán kết quả cho từng vật trong lần thử riêng này thế nào?",
    "demo": "GV giao bản đầu giống nhau và phiếu yêu cầu cho từng em. Học sinh tự dự đoán, thực hiện và kiểm tra trước khi nhận phản hồi. Không dùng AI trong lượt đánh giá độc lập.",
-   "task": "Thêm riêng thẻ hộp giấy có lớp kim loại; dự đoán, chỉnh hoặc dùng nhánh thích hợp và chạy lại một lon thuần.",
+   "task": "Tự thêm thẻ hộp giấy có lớp kim loại. Ghi dự đoán, dùng hoặc chỉnh trò chơi để thử thẻ mới, sau đó thử lại một lon nhôm. Kể điều em quan sát được.",
+   "selfCheck": "Em đã tự thử hộp mới và lon nhôm rồi giải thích hai kết quả.",
    "criterion": "Hộp nhiều chất liệu vào chưa rõ, lon vẫn vào kim loại; em giải thích độc lập bằng quy tắc.",
    "materials": "Bộ sáu vật thử có giấy, kim loại và vật pha; phiếu đầu vào – nhánh – phản hồi.",
    "support": "Thu bản làm đầu tiên và lời giải thích của từng em trước khi chữa bài. Ghi riêng phần tự làm và phần cần gợi ý."

@@ -197,10 +197,55 @@ window.courses[7] = {
   "Độ tin cậy",
   "Đồ án và đánh giá cá nhân"
  ],
+ "topicPractice": [
+   {
+     "question": "Hàm nhận mã S02, trả về bản ghi đúng nhưng chưa in chữ nào. Màn hình có thể dùng kết quả không?",
+     "correct": "Có, lấy bản ghi mà hàm trả về",
+     "other": "Không, phải in trong hàm trước",
+     "hint": "Nơi gọi có nhận giá trị qua return không?",
+     "why": "Khi có giá trị trả về, phần gọi có thể chọn in tên, hiển thị trạng thái hoặc lập phiếu."
+   },
+   {
+     "question": "S01 và S03 cùng tên Gió, chỉ S03 đang rảnh. Tìm tên Gió rồi lọc rảnh sẽ còn gì?",
+     "correct": "S03",
+     "other": "Cả S01 và S03",
+     "hint": "Mỗi cuốn phải thỏa bao nhiêu điều kiện?",
+     "why": "Cả hai khớp tên nhưng chỉ S03 khớp thêm trạng thái rảnh."
+   },
+   {
+     "question": "Tên sách có dấu phẩy, như Gió, mùa hạ. Dòng CSV nào giữ tên trong một cột?",
+     "correct": "S04,\"Gió, mùa hạ\",B08",
+     "other": "S04,Gió, mùa hạ,B08",
+     "hint": "Dấu nào bao trọn tên để dấu phẩy bên trong thuộc về tên?",
+     "why": "Bộ đọc CSV hiểu cặp dấu nháy kép bao quanh cả tên sách. Cắt máy móc ở mọi dấu phẩy sẽ tách sai trường."
+   },
+   {
+     "question": "Duyệt từ đầu [S04, S02, S03, S01] tìm S02. Có phải đọc S01 không?",
+     "correct": "Không, đã gặp mã cần tìm",
+     "other": "Có, luôn phải tới mã nhỏ nhất",
+     "hint": "Em đang tìm đúng một mã duy nhất.",
+     "why": "Mã thứ hai đã khớp. Với mã duy nhất, dừng tại đó vẫn tìm đủ kết quả."
+   },
+   {
+     "question": "Sổ hiển thị “đã trả” nhưng mở lại thấy B07 vẫn đang mượn. Cần lưu bằng chứng nào?",
+     "correct": "Hàng cùng mã trước và sau khi mở lại",
+     "other": "Ảnh bìa của một sách khác",
+     "hint": "Điều em cần so là trạng thái của cuốn nào?",
+     "why": "Hai bản ghi cùng mã cho biết lúc nào trạng thái khác mong đợi và giúp lặp lại ca thử."
+   },
+   {
+     "question": "Bạn sửa tên hiển thị từ Gió thành Gió mùa. Lượt mượn vẫn gắn đúng S01. Điều này hợp lý không?",
+     "correct": "Có, mã cuốn vẫn giữ nguyên",
+     "other": "Không, phải tạo lại lượt mượn",
+     "hint": "Tra cứu theo mã hay theo dòng chữ trên bìa?",
+     "why": "Liên kết theo mã vẫn đúng khi sửa tên, nên lịch sử của S01 được giữ nguyên."
+   }
+ ],
  "lessons": [
   {
    "title": "Tách thao tác tra sách",
    "question": "S01 là mã của một cuốn sách. Nếu cả màn tra cứu và phiếu mượn đều cần tìm sách theo mã, em có thể dùng chung phần nào?",
+   "example": "Tách việc tìm sách thành hàm tra_sach(ds, ma). Cả hai nơi đưa vào danh sách ds và mã ma, nhận lại cùng một kết quả để dùng theo cách riêng.",
    "demo": "Tách hàm tra_sach(ds, ma) nhận danh sách và trả bản ghi khớp mã.",
    "task": "Mở phần Python và chạy mẫu. So kết quả khi tìm S01 và khi tìm mã chưa có. Chỉ ra dòng trả kết quả và dòng hiển thị.",
    "criterion": "Đổi giao diện hiển thị vẫn dùng được cùng hàm tra.",
@@ -210,7 +255,9 @@ window.courses[7] = {
   },
   {
    "title": "Đặt tham số mã",
-   "question": "Nếu hàm viết cứng S01, gọi với S02 sẽ ra gì?",
+   "question": "Nếu bên trong hàm luôn so với \"S01\", gọi tra_sach(ds, \"S02\") có tìm đúng S02 không?",
+   "example": "Hàm vẫn tìm S01 vì đã viết cố định mã ấy. So từng mã với tham số ma để mỗi lần gọi có thể tìm một cuốn khác.",
+   "choiceHints": ["Tên bạn đọc thuộc thông tin mượn sách. Nhìn vào phần nằm sau dấu phẩy khi gọi hàm.","ds chứa cả danh sách. Tham số ma nhận riêng giá trị ở vị trí thứ hai."],
    "demo": "Thay mã cố định bằng tham số ma và chỉ nơi đối số truyền vào.",
    "task": "Chạy cùng hàm với hai mã, giữ nguyên danh sách sách giả.",
    "criterion": "Hai mã trả đúng hai bản ghi khác nhau.",
@@ -220,6 +267,8 @@ window.courses[7] = {
   {
    "title": "Trả kết quả",
    "question": "Hàm in tên sách nhưng biến ket_qua lại là None. Thiếu gì?",
+   "example": "print đưa tên lên màn hình, còn return chuyển kết quả cho nơi gọi. Hàm kết thúc mà thiếu return sẽ trả về None, nghĩa là không có giá trị để dùng ở đây.",
+   "choiceHints": ["In xong thì biến nhận kết quả có giữ được bản ghi để làm phiếu mượn không?","Tên rõ hơn giúp đọc mã. Dòng lệnh nào chuyển dữ liệu ra khỏi hàm?"],
    "demo": "So print để quan sát và return để đưa kết quả về nơi gọi.",
    "task": "Gán k = tra_sach(ds,\"S01\"), rồi lấy tên từ k; đối chiếu bản chỉ in.",
    "criterion": "Bản dùng return cho phép đọc trường tên bên ngoài hàm.",
@@ -229,6 +278,8 @@ window.courses[7] = {
   {
    "title": "Gọi với mã lạ",
    "question": "Mã S99 không tồn tại. Có lấy cuốn cuối danh sách được không?",
+   "example": "S99 không khớp mã nào nên hàm có thể trả None. Lấy cuốn cuối sẽ trả nhầm sách, dù danh sách vẫn có sách.",
+   "choiceHints": ["Mã của cuốn đầu khác S99. Hãy báo kết quả đúng với mã cần tìm.","Tra cứu để đọc thông tin. Em chưa có cuốn hợp lệ để ghi lượt mượn."],
    "demo": "Quy ước trả None sau khi duyệt hết, bên gọi hiển thị “Không tìm thấy”.",
    "task": "Thử S01, S99 và danh sách rỗng; kiểm việc tra không đổi dữ liệu.",
    "criterion": "Mã lạ và danh sách rỗng trả None, không tạo sách mới.",
@@ -237,7 +288,9 @@ window.courses[7] = {
   },
   {
    "title": "Viết ca thử riêng",
-   "question": "Một test của hàm tra cần chuẩn bị gì?",
+   "question": "Muốn thử riêng hàm tra sách, em chuẩn bị gì?",
+   "example": "Dùng danh sách nhỏ có S01 là Gió. Viết trước “tìm S01 sẽ thấy Gió”, gọi hàm rồi so kết quả. Đó là một ca thử.",
+   "choiceHints": ["Mở ứng dụng chưa gọi tìm mã nào. Em cần dữ liệu, mã tìm và điều dự kiến nhận lại.","Số dòng không cho biết hàm có trả đúng cuốn hay không. Hãy chọn một mã để tra."],
    "demo": "Tạo danh sách hai sách mã khác nhau, xác định kết quả trước khi gọi.",
    "task": "Viết kiểm tra mã có thật và mã không có; cho bạn chạy riêng.",
    "criterion": "Hai test khẳng định đúng mã trả về và None cho mã lạ.",
@@ -247,6 +300,8 @@ window.courses[7] = {
   {
    "title": "Tạo ba bản ghi",
    "question": "Ba cuốn sách cần lưu thuộc tính nào để còn cho mượn được?",
+   "example": "Một bản ghi là một nhóm thông tin về cùng một cuốn. Ghi mã, tên và tình trạng mượn, chẳng hạn S01, Gió, rảnh.",
+   "choiceHints": ["Chỉ tên sách chưa cho biết đó là cuốn nào và có thể mượn chưa.","S01 lặp hai lần vẫn chỉ là mã. Còn thiếu tên và tình trạng của sách."],
    "demo": "Tạo ba bản ghi gồm ma, ten, nguoi_muon; ô rỗng biểu thị còn trên kệ.",
    "task": "Nhập S01 Gió, S02 Mưa, S03 Gió; để S02 có người mượn B07.",
    "criterion": "Có ba mã riêng và đúng một bản đang mượn.",
@@ -256,6 +311,8 @@ window.courses[7] = {
   {
    "title": "Duyệt danh sách",
    "question": "Khi duyệt ba sách, làm sao biết không bỏ quên cuốn cuối?",
+   "example": "Ghi mã mỗi khi vòng lặp ghé một bản ghi. Với [S01, S02, S03], dòng cuối phải có S03 và mỗi mã chỉ xuất hiện một lần.",
+   "retryHint": "Mỗi cuốn tương ứng một bản ghi. Đánh một vạch cho mỗi cuốn khi đi hết danh sách.",
    "demo": "Ghi nhật ký mỗi lần lặp bằng mã đang xét.",
    "task": "In tất cả mã, đổi thứ tự danh sách rồi in lần hai.",
    "criterion": "Hai lượt đều thấy đủ ba mã theo đúng thứ tự đầu vào.",
@@ -264,7 +321,9 @@ window.courses[7] = {
   },
   {
    "title": "Lọc sách chưa mượn",
-   "question": "Chỉ cần sách còn trên kệ thì kiểm trường nào?",
+   "question": "Muốn liệt kê sách có thể mượn ngay, em nhìn trường nào?",
+   "example": "Nếu dùng cột trạng thái, giữ hàng ghi “rảnh”. Nếu sổ ghi mã người mượn, quy ước ô ấy trống là sách đang rảnh.",
+   "choiceHints": ["S02 có người đang mượn. Hãy đọc trạng thái bên cạnh mã còn lại.","Lọc là chỉ giữ hàng thỏa điều kiện. Một trong hai cuốn đang có người mượn."],
    "demo": "So bản ghi có nguoi_muon rỗng với bản ghi mang B07.",
    "task": "Lọc dữ liệu mẫu rồi cho B05 mượn S01 và lọc lần nữa.",
    "criterion": "Đầu tiên trả S01,S03; sau lượt mượn chỉ còn S03.",
@@ -274,6 +333,8 @@ window.courses[7] = {
   {
    "title": "Tìm hai tên giống nhau",
    "question": "Hai sách tên Gió có thể là hai cuốn thật khác nhau không?",
+   "example": "Hai bản in của Gió có thể mang mã S01 và S03. Bạn mượn S01 thì S03 vẫn có thể ở trên kệ.",
+   "choiceHints": ["Gộp hai cuốn sẽ làm em mất khả năng ghi riêng người mượn mỗi cuốn.","Cả hai bản in đều còn trong thư viện. Dùng mã để giữ được thông tin của từng cuốn."],
    "demo": "Xếp hai thẻ Gió cạnh nhau, chỉ mã S01 và S03.",
    "task": "Tìm theo tên rồi theo mã, liệt kê số kết quả từng cách.",
    "criterion": "Tên trả hai ứng viên; mã S03 chỉ một bản.",
@@ -283,6 +344,8 @@ window.courses[7] = {
   {
    "title": "Chọn mã định danh",
    "question": "Đổi tên sách có làm mất liên kết với lượt mượn không?",
+   "example": "Nếu lượt mượn gắn với mã S01, sửa lỗi chính tả trong tên không đổi liên kết. Mã là dấu hiệu ổn định để tìm lại đúng cuốn.",
+   "choiceHints": ["Hai bản in có thể cùng tên. Cần giá trị khác nhau trên từng cuốn.","Nhiều cuốn cùng màu và bìa có thể đổi. Nhìn mã riêng in trên nhãn sách."],
    "demo": "Mã bản sách ổn định trong khi tên hiển thị có thể sửa.",
    "task": "Thiết kế thẻ mượn có mã sách và mã bạn đọc giả, thử sửa tên sách.",
    "criterion": "Sau đổi tên vẫn tra đúng người mượn bằng mã sách.",
@@ -292,6 +355,8 @@ window.courses[7] = {
   {
    "title": "Đọc tiêu đề CSV",
    "question": "Dòng ma,ten,nguoi_muon có phải là một cuốn sách không?",
+   "example": "Đó là dòng tiêu đề. Trong tệp CSV, dấu phẩy thường ngăn các cột, còn các dòng bên dưới mới chứa dữ liệu từng cuốn.",
+   "choiceHints": ["“ma” là tên cột, chưa phải mã của một cuốn cụ thể. Đọc tiếp những chữ cùng hàng.","Dòng này không có số lượng. Xem các từ ở đây tương ứng với phần nào của mỗi dòng dữ liệu."],
    "demo": "Mở CSV UTF-8, dùng csv.DictReader lấy các tên trường từ tiêu đề.",
    "task": "Đọc hàng S01,Gió, rồi ghi ý nghĩa trường trống.",
    "criterion": "Không đếm tiêu đề thành sách; S01 còn trên kệ.",
@@ -300,7 +365,9 @@ window.courses[7] = {
   },
   {
    "title": "Chuyển dòng thành bản ghi",
-   "question": "Dòng S02,Mưa,B07 sẽ thành bản ghi nào?",
+   "question": "Với thứ tự ma, ten, nguoi_muon, em đọc dòng S02,Mưa,B07 thế nào?",
+   "example": "Tách ở hai dấu phẩy. Mã sách là S02, tên là Mưa, người đang mượn có mã B07. Giữ đúng thứ tự ba cột.",
+   "choiceHints": ["S03 đứng ở vị trí mã. Tên nằm sau dấu phẩy đầu và trước dấu phẩy tiếp theo.","“rảnh” mô tả trạng thái ở cuối dòng. Tên sách nằm ở ô giữa."],
    "demo": "Nối từng ô với tiêu đề, dùng trình đọc CSV để xử lý cả tên có dấu phẩy.",
    "task": "Chuyển hai hàng sang từ điển, thêm tên sách có dấu phẩy đặt trong nháy kép.",
    "criterion": "Mã, tên và bạn đọc vẫn giữ đúng ba cột.",
@@ -310,6 +377,8 @@ window.courses[7] = {
   {
    "title": "Thêm lượt mượn",
    "question": "Nếu S02 do B07 mượn, B08 có mượn cùng bản không?",
+   "example": "B07 vẫn đang giữ bản S02. Muốn cho B08 mượn đúng bản ấy, sổ cần ghi nhận B07 đã trả trước.",
+   "choiceHints": ["Bạn đã nhận sách nên cuốn ấy không còn sẵn cho lượt mượn kế tiếp. Hãy cập nhật trạng thái.","Khi mượn, cuốn sách vẫn thuộc danh mục. Chỉ thông tin mượn thay đổi."],
    "demo": "Dò theo mã rồi kiểm trường người mượn trống trước khi ghi.",
    "task": "Thử B08 mượn S01 rồi B09 mượn lại S01.",
    "criterion": "Lượt đầu cập nhật thành B08, lượt sau bị từ chối và giữ B08.",
@@ -319,6 +388,8 @@ window.courses[7] = {
   {
    "title": "Lưu và mở lại",
    "question": "Nếu chỉ sửa trong bộ nhớ, đóng rồi mở lại thấy gì?",
+   "example": "Sau khi đóng chương trình, thay đổi chỉ ở bộ nhớ sẽ mất. Khi mở lại, em thấy bản cũ đã lưu trong tệp.",
+   "choiceHints": ["Lời báo có thể hiện trước lúc dữ liệu được ghi xong. Thử đọc lại từ một lần mở mới.","Màu nút cho biết cách hiển thị. Em cần bằng chứng trong sổ sau khi mở lại."],
    "demo": "Ghi CSV có tiêu đề sau thay đổi, mở tiến trình mới đọc lại.",
    "task": "Cho B07 mượn S03, lưu rồi đọc tệp từ đầu.",
    "criterion": "S03 vẫn có B07; hai sách còn lại giữ dữ liệu cũ.",
@@ -327,7 +398,9 @@ window.courses[7] = {
   },
   {
    "title": "Thử dòng thiếu cột",
-   "question": "Dòng S04,Gió khác S04,Gió, thế nào?",
+   "question": "Trong sổ ba cột, dòng “S04,Gió” khác “S04,Gió,” thế nào?",
+   "example": "Dòng đầu chỉ có hai cột. Dấu phẩy cuối ở dòng sau tạo cột thứ ba để trống, theo quy ước là chưa có người mượn.",
+   "choiceHints": ["Thiếu cột chưa cho biết ai giữ sách. Ghi rõ hàng cần kiểm để tránh tự bịa trạng thái.","Mỗi dòng thuộc một cuốn. Lấy dữ liệu của dòng kế sẽ làm sai thêm một cuốn nữa."],
    "demo": "Quy ước đủ ba cột; ô rỗng có nghĩa còn sách, thiếu cột là lỗi định dạng.",
    "task": "Trộn hàng thiếu vào bản sao, ghi số dòng và lý do yêu cầu sửa.",
    "criterion": "Phân biệt trường rỗng với trường không có; giữ nguyên dữ liệu gốc.",
@@ -337,6 +410,8 @@ window.courses[7] = {
   {
    "title": "Viết tìm tuần tự",
    "question": "Muốn tìm S03 theo thứ tự S01,S02,S03 thì bắt đầu từ đâu?",
+   "example": "Duyệt tuần tự nghĩa là xét lần lượt. Bắt đầu từ S01, so với S03, đi tiếp qua S02 rồi mới gặp S03 và dừng.",
+   "retryHint": "Bắt đầu từ phần tử đầu. Gặp đúng mã cần tìm thì dừng ngay tại đó.",
    "demo": "Mô phỏng tìm tuần tự, dừng ngay khi mã khớp.",
    "task": "Lần bằng bút rồi viết vòng lặp trả bản khớp; thử thêm S99.",
    "criterion": "Tìm S03 ở lượt ba; S99 duyệt hết rồi báo không thấy.",
@@ -345,7 +420,9 @@ window.courses[7] = {
   },
   {
    "title": "Đếm lần so sánh",
-   "question": "Một lần so sánh được đếm vào lúc nào?",
+   "question": "Khi so một mã trong sổ với mã cần tìm, em đếm một lần. Có tính lần khớp không?",
+   "example": "Có. Tìm S02 trong [S01, S02] phải so với S01 rồi với S02. Cả lần sai và lần khớp đều là phép so sánh.",
+   "retryHint": "Đặt một vạch cho mỗi mã từ đầu đến lúc gặp S03, tính cả mã vừa khớp.",
    "demo": "Đặt bộ đếm ngay trước phép so mã, khởi tạo lại mỗi lần gọi.",
    "task": "Đo S01, S02, S99 trên ba hàng rồi điền bảng.",
    "criterion": "Số so sánh lần lượt 1, 2, 3.",
@@ -355,6 +432,8 @@ window.courses[7] = {
   {
    "title": "Thử ở đầu và cuối",
    "question": "Chuyển S03 từ cuối lên đầu có làm mọi phép tìm nhanh hơn không?",
+   "example": "S03 sẽ được tìm thấy ngay, nhưng S01 ở đầu trước đây phải lùi xuống một vị trí. Tốc độ còn phụ thuộc cuốn người dùng tìm.",
+   "choiceHints": ["Muốn đến cuối, em phải đi qua những mã đứng trước. Trường hợp nào dừng ngay lần đầu?","Muốn kết luận không có, em phải xem hết. Tìm trường hợp khớp sớm nhất."],
    "demo": "So vết S03 và S01 ở hai thứ tự dữ liệu.",
    "task": "Chọn mã đầu, cuối; ghi riêng số lần rồi đổi cách sắp.",
    "criterion": "Lợi cho mã chuyển lên đầu nhưng có thể tăng số so cho mã khác.",
@@ -364,6 +443,8 @@ window.courses[7] = {
   {
    "title": "Tìm theo tên gần giống",
    "question": "Tìm từ “gió” có nên hiển thị cả “Gió mùa” để chọn không?",
+   "example": "Nếu cho tìm theo một phần tên, có thể hiện cả Gió mùa để người đọc chọn. Khi mượn, cần xác nhận đúng mã của cuốn đã chọn.",
+   "choiceHints": ["Kết quả đầu chưa chắc là cuốn bạn đang cầm. Hãy xem mã trên nhãn.","Tên gần giống vẫn có thể chỉ những cuốn khác nhau. Cần chốt một cuốn cụ thể."],
    "demo": "Chuyển về cùng kiểu chữ rồi kiểm chuỗi con để tìm ứng viên.",
    "task": "Thử “GIÓ” trên Gió, Gió mùa, Mưa; hiển thị mã kèm tên.",
    "criterion": "Có hai ứng viên; chỉ giao dịch sau khi đã chọn một mã.",
@@ -373,6 +454,8 @@ window.courses[7] = {
   {
    "title": "Giải thích nhầm lẫn khi trùng tên",
    "question": "Một bạn bấm trả “Gió”. Nếu chọn cuốn đầu sẽ sai khi nào?",
+   "example": "S01 và S03 đều tên Gió. Bạn cầm S03 đến trả mà sổ chọn ngay S01 thì trạng thái cả hai sẽ sai. Hãy so mã trên sách.",
+   "choiceHints": ["Tên có thể là chữ như “Gió”. Hãy thử nghĩ tới hai bản của cùng một truyện.","Tên vẫn in được. Vấn đề là hai cuốn khác nhau có thể cùng in một tên."],
    "demo": "Đặt S01 cho B01 mượn, S03 cho B02, cùng tên Gió.",
    "task": "Chọn mã S03 để trả rồi kiểm trạng thái cả hai.",
    "criterion": "S03 về rỗng, S01 vẫn của B01. Mã giải quyết tên trùng.",
@@ -382,6 +465,8 @@ window.courses[7] = {
   {
    "title": "Mô phỏng trả hai lần",
    "question": "Bấm trả cùng một mã hai lần có tạo hai lần trả hợp lệ không?",
+   "example": "Lần đầu chuyển sách từ đang mượn sang rảnh. Lần sau sách đã rảnh nên chỉ cần báo trạng thái, giữ số lượt trả hợp lệ là một.",
+   "choiceHints": ["Một lượt mượn đã kết thúc ở lần trả đầu. Lần sau còn lượt nào để kết thúc không?","Trả xong, sách vẫn nằm trong thư viện. Em cần giữ nó trong sổ."],
    "demo": "Chỉ cho phép trả khi đang có người mượn, lưu trạng thái trước và sau.",
    "task": "Mượn S01 rồi trả hai lần, đọc từng thông báo.",
    "criterion": "Lần trả thứ hai bị từ chối, kho còn một bản S01 trống.",
@@ -391,6 +476,8 @@ window.courses[7] = {
   {
    "title": "Tái hiện lỗi nhỏ nhất",
    "question": "Có cần tệp một trăm cuốn để tái hiện lỗi trả lặp không?",
+   "example": "Dùng một cuốn đang được mượn, trả đúng mã ấy hai lần liên tiếp. Bộ nhỏ giúp em thấy ngay thời điểm chương trình ghi thừa.",
+   "choiceHints": ["Nhiều cuốn làm việc quan sát khó hơn. Lỗi phụ thuộc chuỗi thao tác nào trên một cuốn?","Không thao tác thì lỗi trả lặp chưa xảy ra. Em phải lặp lại việc gì?"],
    "demo": "Giữ một cuốn đang mượn và hai thao tác trả, bỏ dữ liệu thừa.",
    "task": "Rút ca lỗi xuống ít bước nhất vẫn thấy hiện tượng.",
    "criterion": "Phiếu có trạng thái đầu, hai thao tác và kết quả sai cụ thể.",
@@ -399,7 +486,9 @@ window.courses[7] = {
   },
   {
    "title": "Nhờ AI nêu giả thuyết",
-   "question": "Lỗi do chưa lưu tệp hay thiếu kiểm tra trạng thái mượn?",
+   "question": "AI nói “chưa lưu tệp sau khi trả”. Em kiểm nhận xét này thế nào?",
+   "example": "Đọc lại tệp ngay sau lần trả thứ nhất. Nếu tệp đã ghi rảnh mà vẫn cho trả tiếp, hãy kiểm cách chương trình xét trạng thái trước khi ghi.",
+   "choiceHints": ["Một lời đoán chưa phải kết quả đo. Cần xem giá trị thật sau lượt đầu.","Tệp đang chứa bằng chứng em cần đọc. Giữ lại bản thử để so trước và sau."],
    "demo": "GV đưa hai giả thuyết AI mô phỏng. Thử trong cùng phiên rồi mới mở lại.",
    "task": "Dự đoán tình huống phân biệt hai giả thuyết, lưu dấu vết.",
    "criterion": "Trả lặp được ngay cùng phiên là dấu hiệu cần xét kiểm tra trạng thái.",
@@ -408,7 +497,9 @@ window.courses[7] = {
   },
   {
    "title": "Đối chiếu với dữ liệu",
-   "question": "Tệp và bộ nhớ có thống nhất ngay sau khi mượn không?",
+   "question": "Vừa trả S01, tệp đã ghi rảnh nhưng màn hình vẫn báo đang mượn. Em xem lại phần nào?",
+   "example": "Đọc lại đúng hàng S01 từ bản vừa lưu và so với dữ liệu màn hình đang dùng. Màn hình có thể còn giữ bản cũ.",
+   "choiceHints": ["Tệp đã có giá trị rảnh. Cần đối chiếu xem màn hình đang đọc bản nào trước khi kết luận.","Đổi mã sẽ làm khó đối chiếu. Hãy theo dõi cùng một mã từ tệp tới màn hình."],
    "demo": "Chụp bản ghi trước, sau thao tác và sau khi đọc lại từ đĩa.",
    "task": "Tìm điểm đầu tiên B07 biến mất trong ca mẫu quên lưu.",
    "criterion": "Bộ nhớ đúng nhưng mở lại trống thì kiểm khâu lưu, đọc và đường dẫn.",
@@ -418,6 +509,8 @@ window.courses[7] = {
   {
    "title": "Viết test ngăn tái phát",
    "question": "Test nào sẽ báo khi lỗi trả lặp quay lại?",
+   "example": "Sau khi sửa, chạy lại ca từng làm lộ lỗi. Đây là kiểm thử hồi quy. Trả lần hai xong, em kiểm cả trạng thái lẫn số lượt trả trong lịch sử.",
+   "choiceHints": ["Mở được chương trình chưa chạm đến lỗi trả lặp. Hãy chạy đúng chuỗi từng gây lỗi.","Tên sách không cần thay đổi khi trả. Điều gì phải giữ nguyên sau lần trả thứ hai?"],
    "demo": "Đặt S01 do B07 mượn, chạy hai lần trả trên dữ liệu mới của từng test.",
    "task": "Khẳng định lần đầu thành công, lần hai không hợp lệ, trường người mượn rỗng.",
    "criterion": "Bộ thử kiểm cả thông báo và trạng thái cuối; chạy lại cho cùng kết quả.",
@@ -425,91 +518,110 @@ window.courses[7] = {
    "support": "Giữ một bản dữ liệu sạch cho mỗi ca thử."
   },
   {
-   "title": "Chốt người dùng và tiêu chí thành công",
-   "question": "Người dùng cần nhìn thấy điều gì để biết sản phẩm đã làm đúng việc?",
+   "title": "Sổ mượn sách của thủ thư",
+   "question": "Đóng sổ rồi mở lại, thủ thư nhìn vào đâu để biết S01 đã được mượn?",
+   "starter": "Vẽ hàng S01 trước và sau khi mượn. Dùng mã bạn đọc giả để đối chiếu khi mở lại.",
    "demo": "GV đóng vai người dùng, đưa một trường hợp thành công và một trường hợp dễ nhầm. Cả lớp chuyển mong muốn thành dấu hiệu quan sát được.",
    "task": "Cho thủ thư giả thử tra S01, mượn và mở lại sổ. Hỏi dấu hiệu nào xác nhận giao dịch đã lưu.",
+   "selfCheck": "Em đã mở lại sổ và chỉ bằng chứng lượt mượn vừa được lưu.",
    "criterion": "Có tiêu chí tra đúng mã, từ chối mượn/trả sai và đọc lại được sau mở tệp.",
    "materials": "Tệp sách giả, bản sao ban đầu và các phiếu mượn/trả có mã bản sách.",
    "support": "Mở lại từ đĩa để phân biệt lỗi bộ nhớ và lỗi lưu."
   },
   {
-   "title": "Phác thảo cá nhân và đọc thử",
-   "question": "Nếu chỉ đưa bản phác cho bạn, chỗ nào bạn sẽ phải đoán?",
+   "title": "Vẽ hai trạng thái của sách",
+   "question": "Sổ cần ghi gì để giải thích vì sao một cuốn chưa cho mượn tiếp được?",
+   "starter": "Vẽ hai ô “rảnh” và “đang mượn”. Ghi tên thao tác trên mũi tên giữa hai ô.",
    "demo": "Mỗi em phác riêng trước khi trao đổi. Người đọc chỉ theo dấu trên bản, tác giả ghi lại điểm người đọc cần hỏi.",
    "task": "Phác trường mã sách, tên, người mượn và hai chuyển trạng thái. Cho bạn giải thích một lượt mượn bị từ chối.",
+   "selfCheck": "Em đã vẽ cả hai chiều mượn, trả và ghi điều kiện cho từng chiều.",
    "criterion": "Sơ đồ cho thấy còn → đang mượn → còn, kèm điều kiện từng chiều.",
    "materials": "Tệp sách giả, bản sao ban đầu và các phiếu mượn/trả có mã bản sách.",
    "support": "Mở lại từ đĩa để phân biệt lỗi bộ nhớ và lỗi lưu."
   },
   {
-   "title": "Làm bản đầu cho một trường hợp",
-   "question": "Trường hợp nhỏ nhất nào cho thấy ý tưởng có thể hoạt động?",
+   "title": "Tra hai mã trong sổ một cuốn",
+   "question": "Tra S01 và S99 trong sổ một cuốn, kết quả sẽ khác nhau ở đâu?",
+   "starter": "Ghi hai dòng mã cần tìm và thông báo dự kiến trước khi viết phần tra.",
    "demo": "Chốt đầu vào và kết quả dự kiến trước khi tạo bản đầu. Chạy một lượt rồi đối chiếu từng bước.",
    "task": "Làm phiên bản một hàng S01,Gió,. Tra S01 và S99, báo kết quả trước khi thêm chức năng ghi.",
+   "selfCheck": "Em đã so kết quả tra một mã có trong sổ và một mã chưa có.",
    "criterion": "Tìm thấy đúng S01 và không tạo cuốn sách cho S99.",
    "materials": "Tệp sách giả, bản sao ban đầu và các phiếu mượn/trả có mã bản sách.",
    "support": "Mở lại từ đĩa để phân biệt lỗi bộ nhớ và lỗi lưu."
   },
   {
-   "title": "Hoàn thiện luồng chính",
-   "question": "Hai phần làm riêng đã nối thành một lượt dùng trọn vẹn chưa?",
+   "title": "Mượn, lưu và trả sách",
+   "question": "Ở bước nào tên người mượn sẽ xuất hiện rồi biến mất khỏi hàng S01?",
+   "starter": "Ghi lại cùng một hàng sau khi mượn, sau khi mở lại và sau khi trả. Giữ một bản sổ ban đầu để so.",
    "demo": "GV cho một em làm người dùng, một em theo dấu dữ liệu hoặc động tác. Sau lượt đầu, đổi vai để cả hai giải thích được phần mình làm.",
    "task": "Hoàn thiện mượn, lưu, mở lại và trả S01 cho B07. So CSV đầu/cuối ở từng bước.",
+   "selfCheck": "Em đã kiểm tra dòng S01 sau khi mượn, mở lại tệp và trả sách.",
    "criterion": "S01 giữ B07 sau mở lại và về trống sau trả; không thêm một bản sách trùng.",
    "materials": "Tệp sách giả, bản sao ban đầu và các phiếu mượn/trả có mã bản sách.",
    "support": "Mở lại từ đĩa để phân biệt lỗi bộ nhớ và lỗi lưu."
   },
   {
-   "title": "Thử một tình huống khác mẫu",
-   "question": "Nếu đổi một điều kiện của ca mẫu, dự đoán nào phải đổi theo?",
+   "title": "Thử mượn và trả lặp",
+   "question": "Nếu S01 đã do B07 mượn, yêu cầu tiếp theo của B08 có làm thay đổi hàng ấy không?",
+   "starter": "Chép mã người mượn trước và sau từng thao tác. Đếm riêng số lượt trả được chấp nhận.",
    "demo": "Giữ bản đang chạy. Thay đúng một yếu tố trong ca thử, ghi dự đoán trước rồi khoanh vị trí đầu tiên có khác biệt.",
    "task": "Cho B08 mượn S01 đang thuộc B07, rồi thử trả hai lần sau một lượt trả hợp lệ.",
+   "selfCheck": "Em đã so dòng S01 trước và sau mỗi lần mượn hoặc trả lặp.",
    "criterion": "Lượt mượn bị từ chối giữ B07; lượt trả thứ hai bị từ chối và vẫn chỉ một S01.",
    "materials": "Tệp sách giả, bản sao ban đầu và các phiếu mượn/trả có mã bản sách.",
    "support": "Mở lại từ đĩa để phân biệt lỗi bộ nhớ và lỗi lưu."
   },
   {
-   "title": "Quan sát người dùng thử",
-   "question": "Bạn ngoài nhóm sẽ sử dụng sản phẩm thế nào nếu tác giả không chỉ tay?",
+   "title": "Mời bạn tìm cuốn Gió",
+   "question": "Nhìn hai kết quả cùng tên Gió, bạn sẽ dựa vào đâu để chọn cuốn đang cầm?",
+   "starter": "Phát một thẻ có mã và tên cho bạn. Quan sát bạn đối chiếu thông tin nào với màn hình.",
    "demo": "Giao bạn thẻ nhiệm vụ và quan sát. Ghi nguyên thao tác cùng kết quả, rồi để tác giả tự tái hiện nhận xét trên chính phiên bản vừa dùng.",
    "task": "Bạn ngoài nhóm chọn sách theo tên Gió khi có S01 và S03. Quan sát cách bạn xác nhận mã rồi tái hiện.",
+   "selfCheck": "Em đã ghi mã bạn chọn và mã thật sự thay đổi trong sổ.",
    "criterion": "Phiếu thử nêu mã người dùng thực sự chọn và bản ghi đã thay đổi.",
    "materials": "Tệp sách giả, bản sao ban đầu và các phiếu mượn/trả có mã bản sách.",
    "support": "Mở lại từ đĩa để phân biệt lỗi bộ nhớ và lỗi lưu."
   },
   {
-   "title": "Sửa lỗi và kiểm tra lại",
-   "question": "Sau khi sửa một điểm, bằng chứng nào cho thấy phần cũ vẫn hoạt động?",
+   "title": "Sửa lỗi chọn nhầm cuốn",
+   "question": "Khi bạn chọn cuốn Gió thứ hai, cuốn đầu sẽ thế nào?",
+   "starter": "Đánh dấu cả hai mã trước khi thử. Kiểm riêng hàng được chọn và hàng còn lại.",
    "demo": "Đặt tên hai phiên bản trước/sau. Dùng lại ca đã đạt và ca cần sửa, giữ cùng điều kiện xuất phát.",
    "task": "Sửa phần giao dịch đang chọn phần tử đầu theo tên. Thử sách tên duy nhất và hai sách cùng tên.",
+   "selfCheck": "Em đã thử lại cả trường hợp sách trùng tên và không trùng tên.",
    "criterion": "Ca tên duy nhất vẫn đúng; khi cùng tên chỉ cập nhật mã được chọn.",
    "materials": "Tệp sách giả, bản sao ban đầu và các phiếu mượn/trả có mã bản sách.",
    "support": "Mở lại từ đĩa để phân biệt lỗi bộ nhớ và lỗi lưu."
   },
   {
-   "title": "Nghiệm thu theo tiêu chí của lớp",
-   "question": "Ai khác có thể nghiệm thu sản phẩm bằng cùng bộ tiêu chí?",
+   "title": "Đối chiếu thông báo với sổ",
+   "question": "Một thông báo đúng có đủ chứng minh sổ đã đổi đúng không?",
+   "starter": "Mỗi lượt ghi hai kết quả cạnh nhau, lời hiện trên màn hình và nội dung hàng vừa đọc lại.",
    "demo": "Trao bộ ca và sản phẩm cho người kiểm. Với từng tiêu chí, yêu cầu chỉ đúng dòng dữ liệu, hành động hoặc kết quả nhìn thấy.",
    "task": "Nghiệm thu bằng tra mã lạ, mượn, mượn lặp, đóng/mở, trả và trả lặp. So cả thông báo lẫn bảng lưu.",
+   "selfCheck": "Em đã so từng thông báo mượn, trả với tệp mở lại.",
    "criterion": "Mượn/trả đúng đổi trạng thái đúng một bản, hai ca lặp bị từ chối, tệp mở lại đúng.",
    "materials": "Tệp sách giả, bản sao ban đầu và các phiếu mượn/trả có mã bản sách.",
    "support": "Mở lại từ đĩa để phân biệt lỗi bộ nhớ và lỗi lưu."
   },
   {
-   "title": "Trình diễn và giải thích cá nhân",
-   "question": "Nếu bỏ một quyết định của em, phần nào của sản phẩm sẽ thay đổi?",
+   "title": "Giải thích dòng lệnh xử lý sách",
+   "question": "Nếu hàm chỉ in ra tên sách, phần làm phiếu mượn còn nhận được gì?",
+   "starter": "Chọn một dòng return hoặc một lệnh ghi. Vẽ mũi tên từ dòng đó tới bước dùng kết quả.",
    "demo": "GV gọi từng em trình diễn ngắn. Bạn cùng nhóm giữ vai người xem; GV hỏi thêm một câu về nguyên nhân và bằng chứng.",
    "task": "Từng em chỉ vào lệnh trả kết quả tra cứu hoặc dòng lưu tệp, rồi trả lời nếu bỏ bước đó thì sao.",
+   "selfCheck": "Em đã giải thích việc gì thay đổi nếu bỏ dòng lệnh vừa chọn.",
    "criterion": "Em tái hiện một kết quả đúng hoặc lỗi bằng trạng thái đầu xác định.",
    "materials": "Tệp sách giả, bản sao ban đầu và các phiếu mượn/trả có mã bản sách.",
    "support": "Mở lại từ đĩa để phân biệt lỗi bộ nhớ và lỗi lưu."
   },
   {
-   "title": "Thử thách thay đổi độc lập",
-   "question": "Yêu cầu mới làm thay đổi phần nào và phần nào vẫn phải đúng?",
+   "title": "Tự xử lý hai cuốn cùng tên",
+   "question": "Sau chuỗi thao tác mới, em dự đoán sổ sẽ hiện thế nào?",
    "demo": "GV giao bản đầu giống nhau và phiếu yêu cầu cho từng em. Học sinh tự dự đoán, thực hiện và kiểm tra trước khi nhận phản hồi. Không dùng AI trong lượt đánh giá độc lập.",
-   "task": "Độc lập thêm S11 và S12 cùng tên Mưa, lần lượt cho hai bạn giả mượn, chỉ trả S12 rồi mở tệp lại.",
+   "task": "Tự thêm S11 và S12 cùng tên Mưa. Cho hai bạn đọc giả khác nhau lần lượt mượn từng cuốn, chỉ trả S12 rồi mở lại tệp. Ghi kết quả và giải thích.",
+   "selfCheck": "Em đã tự thực hiện các lượt mượn, trả và kiểm tra lại cả hai mã.",
    "criterion": "S11 vẫn có người mượn, S12 trống và hai mã cùng tồn tại; giữ minh chứng sau mở lại.",
    "materials": "Tệp sách giả, bản sao ban đầu và các phiếu mượn/trả có mã bản sách.",
    "support": "Thu bản làm đầu tiên và lời giải thích của từng em trước khi chữa bài. Ghi riêng phần tự làm và phần cần gợi ý."

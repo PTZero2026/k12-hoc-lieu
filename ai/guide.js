@@ -28,6 +28,18 @@
         group.append(section);
         return section;
       }
+      function coaching(article, n) {
+        const key = g + "." + n, support = aiPractice[key], more = support.extra;
+        const notes = el("details","","task-guide no-print");
+        const open = el("a","Mở bài thực hành của học sinh →");
+        open.href = "index.html#lop/" + g + "/bai/" + n;
+        notes.append(el("summary","Gợi ý, học liệu và câu luyện thêm"),el("p",support.hint));
+        if (aiPracticeMaterials[key]) notes.append(el("p",aiPracticeMaterials[key]));
+        notes.append(el("p",support.start), el("p",support.check),
+          el("h4","Thử thêm"),el("p",more.question),el("p","Gợi ý · " + more.hint),
+          el("p","Đáp án · " + more.correct + " — " + more.why),open);
+        article.append(notes);
+      }
       let page = sheet(course.theme);
       page.id = "khoi-" + g;
       page.append(el("p","Mục tiêu · " + course.goal));
@@ -39,12 +51,14 @@
         for (let j=0;j<3;j++) list.append(el("li",lesson.options[(g+i+1+j)%3]));
         article.append(list,el("p","Đáp án · " + lesson.options[0].replace(/[.!?]$/, "") + ". " + lesson.reason),
           el("h4","Đến lượt em"),el("p",lesson.task));
+        coaching(article, i+1);
         page.append(article);
       });
       const project = el("article"), checks = el("ol");
       course.project.steps.forEach(step => checks.append(el("li",step)));
       project.append(el("h3","Dự án · " + course.project.title),el("p",course.project.brief),
         el("h4","Bằng chứng cần quan sát"),checks);
+      coaching(project, course.lessons.length + 1);
       page.append(project);
       sheets.append(group);
     });

@@ -9,6 +9,7 @@
     <meta name="theme-color" content="#f7f6ed" />
     <title>English Studio · Nghe và nói</title>
     <link rel="stylesheet" href="../assets/photo-input.css">
+    <link rel="stylesheet" href="../assets/extra-practice.css">
     <style>
       :root {
         color-scheme: light;
@@ -321,6 +322,13 @@
       .line-card .actions { margin: 0 0 8px; }
       .line-card [aria-pressed="true"] { background: #daedcf; border-color: #587943; }
       .clue { background:#f3ecd5; border-radius: 8px; padding: 10px 12px; margin: 12px 0; }
+      .cue-words { margin: 10px 0; line-height: 1.5; }
+      .cue-words [lang="en"] { font-weight: 750; color: var(--deep); }
+      .cue-words button { margin-top: 8px; }
+      .cue-words p, .translation { margin: 4px 0; }
+      .guide [lang="en"] { font-size: 1.12em; }
+      .practice mark { color: inherit; background: #ffe9a8; }
+      .extra-practice { background: var(--paper); }
       .ai-answer { display:block; width:100%; min-height:4.5em; margin:6px 0 10px; padding:8px; font:inherit; }
       .ai-box { margin:14px 0; }
       .ai-box summary { cursor:pointer; padding:8px 0; font-weight:700; }
@@ -919,6 +927,7 @@
       <div id="modalBody"></div>
     </dialog>
     <script src="curriculum.js"></script>
+    <script src="../assets/extra-practice.js"></script>
     <script src="../assets/family.js"></script>
     <script src="../assets/assessment.js"></script>
     <script src="../assets/photo-input.js"></script>
@@ -1203,7 +1212,7 @@
           const j = parseInt(token.slice(2 * n, 2 * n + 2), 16) % (n + 1);
           [order[n], order[j]] = [order[j], order[n]];
         }
-        return { id: token, phase: "listen", answers: [], order, rating: "" };
+        return { id: token, phase: "listen", answers: [], order, rating: "", replyCheck: true };
       }
       function ensureDraft(p, g, i) {
         const draft = (p.drafts[lessonKey(g, i)] ||= freshDraft(g, i));
@@ -1684,9 +1693,9 @@
       }
       function adultNotes(g, i) {
         return (
-          '<details class="adult"><summary>Dành cho người lớn</summary><p><b>Mục tiêu gốc</b> · ' +
+          '<details class="adult"><summary>Dành cho người hướng dẫn</summary><p><b>Mục tiêu khi luyện cùng nhau</b> · ' +
           esc(lessons[g][i][2]) +
-          "</p><p><b>Hoạt động mở rộng cùng trẻ</b> · " +
+          "</p><p><b>Gợi ý luyện cùng nhau</b> · " +
           esc(lessons[g][i][1]) +
           '</p><button id="manualFinish">Ghi nhận đã luyện cùng người lớn</button></details>'
         );
@@ -1722,10 +1731,10 @@
       function selfCheck(g, i) {
         if (g === 0 && i === 0) return "Con đã gọi em bé bằng tiếng Anh chưa?";
         if (g === 0 && i === 1) return "Con đã chào bố bằng tiếng Anh chưa?";
-        if (g < 3) return "Con đã thử nói theo lời mời trong bài chưa?";
+        if (g < 3) return "Con đã nói thử bằng tiếng Anh chưa?";
         if (g < 6) return "Em đã trả lời đủ ý và dùng từ của bài chưa?";
         return i % 2
-          ? "Em tự kiểm tra theo mục tiêu: " + lessons[g][i][2]
+          ? "Em đã làm được việc này chưa? " + lessons[g][i][2]
           : "Em đã kể đúng hai chi tiết trong đoạn nghe chưa?";
       }
       // Only these speaking tasks request specific words. Free responses use the lesson prompt.
@@ -2161,21 +2170,12 @@
       function spokenMarkup(a, g, i, d) {
         const right = a.options[0];
         const cue = a.englishPrompt ? ' lang="en"' : "";
-        const wordHint = a.model
-          ? '<details class="guide"><summary>' +
-            (g < 3 ? "Nghe một cách nói mẫu" : "Mở gợi ý câu nói") +
-            '</summary><p lang="en">' +
-            esc(a.model) +
-            '</p><button id="model" data-sound>' +
-            icon("hear") +
-            "Nghe câu mẫu</button></details>"
-          : '<details class="guide"><summary>Gợi ý triển khai</summary><p>' +
-            esc(
-              i % 2
-                ? lessons[g][i][2]
-                : "Chọn hai dữ kiện trong đoạn nghe. Dùng “First…” và “Another detail is…” để nối ý.",
-            ) +
-            "</p></details>";
+        const wordHint = '<details class="guide"><summary>' +
+          (g < 3 ? "Nghe một cách nói mẫu" : "Gợi ý và câu nói mẫu") +
+          '</summary>' + (g >= 6 ? '<p>' + esc(lessons[g][i][2]) + '</p>' : '') +
+          '<p lang="en">' + esc(a.model) +
+          '</p><button id="model" data-sound>' + icon("hear") +
+          "Nghe câu mẫu</button></details>";
         return (
           '<div class="lesson-cue"><div class="chosen">' +
           pictos(right) +
@@ -2185,11 +2185,14 @@
           cue +
           ">" +
           esc(a.speak) +
-          '</p><div class="actions"><button class="primary" id="mic">' +
+          '</p>' +
+          (a.translation ? '<p class="translation">' + esc(a.translation) + '</p>' : '') +
+          '<div class="actions"><button class="primary" id="mic">' +
           icon("mic") +
           'Thu giọng</button><button id="speakGuide" data-sound>' +
           icon("hear") +
-          'Nghe hướng dẫn</button></div><p id="micStatus" class="muted" aria-live="polite">Em có thể nói trực tiếp hoặc thu để nghe lại.</p><button id="noMic" hidden>Nói trực tiếp</button></div><div class="lesson-response"><div id="recordReview" hidden><audio id="player" controls aria-label="Bản thu của em"></audio><button id="listenTake">' +
+          (a.englishPrompt ? "Nghe câu hỏi" : "Nghe hướng dẫn") +
+          '</button></div><p id="micStatus" class="muted" aria-live="polite">Nói thành tiếng rồi tự kiểm bên dưới. Em chỉ cần thu nếu muốn nghe lại.</p><button id="noMic" hidden>Nói trực tiếp</button></div><div class="lesson-response"><div id="recordReview" hidden><audio id="player" controls aria-label="Bản thu của em"></audio><button id="listenTake">' +
           icon("hear") +
           'Nghe lại bản thu</button><div id="takeCheck"></div><label class="check"><input id="keepTake" type="checkbox">Lưu bản thu và lời máy nghe (nếu có) trên thiết bị khi hoàn thành</label></div>' +
           wordHint +
@@ -2224,8 +2227,22 @@
           : audio.split(/(?<=[.!?])\s+(?=[A-Z“"])/);
         return parts.map(part => part.trim()).filter(Boolean);
       }
+      function markedClue(line, phrase) {
+        if (!phrase) return esc(line);
+        const at = line.indexOf(phrase);
+        if (at < 0) return esc(line);
+        return esc(line.slice(0, at)) + "<mark>" + esc(phrase) + "</mark>" + esc(line.slice(at + phrase.length));
+      }
+      function clueMarkup(a, open) {
+        return '<div class="cue-words hint"><p lang="en">' + esc(a.clue[0]) +
+          '</p><button id="playClue" data-sound>Nghe chậm đoạn này</button>' +
+          (open ? '<p>' + esc(a.clue[1]) + '</p>' :
+            '<details><summary>Xem nghĩa tiếng Việt</summary><p>' + esc(a.clue[1]) + '</p></details>') +
+          '</div>';
+      }
       function mountListeningPractice(a, d) {
         const lines = listeningLines(a.audio);
+        const fragments = listeningFragments(a.audio, lines, a.clue[0]);
         const pane = document.createElement("details");
         pane.className = "line-practice";
         pane.id = "linePractice";
@@ -2245,7 +2262,7 @@
         function update() {
           const i = currentLine(), marked = currentDraft().clueLine === i;
           $("lineCount").textContent = "Câu " + (i + 1) + " / " + lines.length;
-          $("lineText").textContent = lines[i];
+          $("lineText").innerHTML = d.answers.length ? markedClue(lines[i], fragments[i]) : esc(lines[i]);
           $("linePrev").hidden = $("lineNext").hidden = lines.length < 2;
           $("linePrev").disabled = i === 0;
           $("lineNext").disabled = i === lines.length - 1;
@@ -2255,12 +2272,12 @@
           const [grade, lesson] = profile.cursor;
           const selected = a.options[currentDraft().answers.at(-1)]?.label;
           if (currentDraft().phase === "pick" && selected) {
-            const museum = grade === 7 && lesson === 0 && /museum/i.test(selected) && /closed then/i.test(clue || "");
+            const museum = grade === 7 && lesson === 0 && /museum/i.test(selected);
             $("pickFeedback").textContent = museum
               ? "“Closed then” nghĩa là đóng cửa vào lúc đó. Dì rảnh ngày nào? Em tìm địa điểm mở cửa vào ngày ấy."
               : grade < 3
-                ? "Con vừa chọn “" + selected + "”. Con nghe lại và thử thẻ khác nhé."
-                : "Em vừa chọn “" + selected + "”. Mở “Luyện nghe từng câu” để tìm chi tiết trả lời câu hỏi.";
+                ? "Con nghe chậm đoạn này rồi chạm một thẻ khác nhé."
+                : "Em vừa chọn “" + selected + "”. So với đoạn dưới đây rồi thử lại nhé.";
           }
           $("clueForSpeaking")?.remove();
           if (clue && currentDraft().phase === "speak") {
@@ -2299,12 +2316,18 @@
         }
         $("playLine").onclick = e => perform(() => playLine(false), e.currentTarget);
         $("slowLine").onclick = e => perform(() => playLine(true), e.currentTarget);
+        if ($("findClue")) $("findClue").onclick = e => perform(async () => {
+          const lineIndex = fragments.findIndex(Boolean);
+          await editLine({lineOpen: true, lineIndex: Math.max(0, lineIndex)});
+          pane.open = true;
+          $("playLine").focus();
+        }, e.currentTarget);
         update();
       }
       function drawLesson() {
         const [g, i] = profile.cursor,
-          a = activity(g, i),
           d = currentDraft(),
+          a = activity(g, i, d),
           speaking = d.phase === "speak";
         const options = d.order
           .map((n) => {
@@ -2341,7 +2364,8 @@
           (d.answers.length
             ? "Mình thử lại nhé. Em có thể nghe chậm hoặc mở lời nghe."
             : "") +
-          "</p>" + (d.answers.length ? '<button id="findClue">Tìm manh mối trong lời nghe</button>' : "") + "</div>";
+          "</p>" + (d.answers.length ? clueMarkup(a, d.answers.length > 1) +
+            '<button id="findClue">Tìm manh mối trong lời nghe</button>' : "") + "</div>";
         $("app").innerHTML =
           '<nav class="row spread topline" aria-label="Điều hướng bài"><button id="back" class="subtle">← Trang học</button><button id="choose">' +
           icon("grid") +
@@ -2355,11 +2379,13 @@
           esc(lessons[g][i][0]) +
           "</h1>" +
           steps(d.phase) +
+          (!speaking && a.englishPrompt && d.replyCheck
+            ? '<p class="small">Đoạn nghe quen thuộc, câu hỏi mới. Em lắng nghe một chi tiết khác nhé.</p>' : '') +
           '<div class="lesson-layout">' +
           (speaking ? spokenMarkup(a, g, i, d) : listen) +
           "</div>" +
           '<details id="transcript" class="transcript"><summary>Xem lời nghe</summary><p lang="en">' +
-          esc(a.audio) +
+          (d.answers.length ? markedClue(a.audio, a.clue[0]) : esc(a.audio)) +
           "</p>" +
           (speaking
             ? '<button id="replayPrompt" data-sound>' +
@@ -2370,6 +2396,13 @@
           adultNotes(g, i) +
           "</section>";
         mountListeningPractice(a, d);
+        if (speaking) {
+          const help = document.createElement("details");
+          help.className = "guide";
+          help.innerHTML = "<summary>Nghe lại chi tiết quan trọng</summary>" + clueMarkup(a, true);
+          $("linePractice").before(help);
+        }
+        if ($("playClue")) $("playClue").onclick = () => say(a.clue[0], "en-US", 0.7);
         if (speaking) mountEnglishAssessment(g, i, d, a);
         if (speaking && takeUrl) {
           $("takeCheck").innerHTML = reviewPanel(g, i, takeReview);
@@ -2451,19 +2484,22 @@
       }
       async function answer(n) {
         const [g, i] = profile.cursor,
-          a = activity(g, i);
+          a = activity(g, i, currentDraft());
         if (currentDraft().phase === "speak") return;
         const correct = n === 0;
         const selected = a.options[n].label;
         stopSpeech();
         await change((p) => {
           const d = ensureDraft(p,g,i);
+          if (!d.answers.length) d.replyCheck = true;
           d.answers.push(n);
           d.phase = correct ? "speak" : "pick";
+          if (correct) d.lineOpen = false;
         });
         clearNotice();
         drawLesson();
         if (correct) {
+          document.querySelector(".stepbar").scrollIntoView({ block: "nearest" });
           moveFocus("prompt");
           $("live").textContent = "Đúng rồi! Đến lượt em nói.";
           if (g < 3) say("Yes! " + selected + "!", "en-US", 0.89);
@@ -2471,12 +2507,7 @@
           document
             .querySelector('[data-option="' + n + '"]')
             .focus({ preventScroll: true });
-          if (g < 3)
-            say(
-              (g === 0 && i === 0
-                ? "That’s " + selected + ". "
-                : selected + ". ") + a.audio,
-            );
+          if (g < 3) say(a.clue[0], "en-US", 0.7);
         }
       }
       async function finish(manual = false) {
@@ -2515,7 +2546,7 @@
         });
         lastRun = { g, i, run };
         clearMedia();
-        showComplete();
+        showComplete(activity(g, i, d));
       }
       function ratingText(r) {
         return r === "ok"
@@ -2538,7 +2569,7 @@
           ratingText(r.rating)
         );
       }
-      function showComplete() {
+      function showComplete({ clue, contrast }) {
         screen = "done";
         clearNotice();
         const { g, i, run } = lastRun,
@@ -2562,6 +2593,16 @@
           '</button><button id="repeat">Luyện lại</button><button id="results">Xem kết quả</button></div></div><div class="artbox" aria-hidden="true">' +
           pic("🌱") +
           "</div></section>";
+        const meaning = text => text[0].toLocaleUpperCase("vi") + text.slice(1).replace(/\.$/, "");
+        $("app").append(extraPractice({
+          question: contrast[0], correct: meaning(contrast[1]), other: meaning(clue[1]),
+          hint: "Trong bài, “" + clue[0] + "” có nghĩa là “" + meaning(clue[1]) + "”. Tìm từ vừa thay đổi nhé.",
+          why: "“" + contrast[0] + "” nghĩa là “" + meaning(contrast[1]) + "”. Thử nói lại cả hai cách nhé.",
+        }, {
+          title: "Thử thêm · Nghe và phân biệt", english: true,
+          listen: text => say(text, "en-US", 0.72),
+          listenChoices: g < 3 ? text => say(text, "vi-VN", 0.82) : null,
+        }));
         window.scrollTo(0, 0);
         moveFocus("completeTitle");
       }
@@ -2665,14 +2706,10 @@
         results,
         hear: () => listen(false),
         slow: () => listen(true),
-        findClue: () => {
-          $("linePractice").open = true;
-          $("playLine").focus();
-        },
         guide: () => {
           const [g, i] = profile.cursor;
           say(
-            activity(g, i).question +
+            activity(g, i, currentDraft()).question +
               " " +
               (g <= 2
                 ? "Con nghe rồi chạm vào một bức tranh nhé."

@@ -1,56 +1,116 @@
 "use strict";
 
+function drawTemperaturePlot(plot, readings, includeB = true) {
+  const ctx = plot.getContext("2d");
+  if (!ctx) return;
+  ctx.clearRect(0, 0, plot.width, plot.height);
+  if (!readings.length) return;
+  const start = readings[0].minute, end = readings.at(-1).minute;
+  const x = row => start === end ? 320 : 66 + 500 * (row.minute - start) / (end - start);
+  const y = value => plot.height - 52 - value * 5;
+  ctx.font = "25px system-ui";
+  ctx.setLineDash([]);
+  ctx.fillStyle = "#43554a";
+  ctx.fillText("°C", 7, 24);
+  for (const t of [0, 10, 20, 30, 40, 50]) {
+    ctx.fillText(String(t), 7, y(t) + 7);
+    ctx.fillStyle = "#d4ddd2";
+    ctx.fillRect(46, y(t), 565, 1);
+    ctx.fillStyle = "#43554a";
+  }
+  let lastLabel = -Infinity;
+  for (const row of readings) {
+    const px = x(row);
+    if (row.minute === end || (px - lastLabel >= 84 && px <= 482)) {
+      ctx.fillText(row.hour, px - 33, plot.height - 12);
+      lastLabel = px;
+    }
+  }
+  for (const day of includeB ? ["a", "b"] : ["a"]) {
+    ctx.strokeStyle = ctx.fillStyle = day === "a" ? "#386d50" : "#83649b";
+    ctx.lineWidth = 4;
+    ctx.setLineDash(day === "a" ? [] : [8, 5]);
+    ctx.beginPath();
+    let connected = false;
+    for (const row of readings) {
+      const value = row[day];
+      if (value !== null) {
+        if (connected) ctx.lineTo(x(row), y(value));
+        else ctx.moveTo(x(row), y(value));
+      }
+      connected = value !== null;
+    }
+    ctx.stroke();
+    for (const row of readings) {
+      if (row[day] === null) continue;
+      if (day === "b") ctx.fillRect(x(row) - 4, y(row[day]) - 4, 8, 8);
+      else {
+        ctx.beginPath();
+        ctx.arc(x(row), y(row[day]), 8, 0, 2 * Math.PI);
+        ctx.fill();
+      }
+    }
+  }
+}
+
+// Keep the original student table as the only saved copy. Blank cells break the line.
+function temperatureReadings(rows, includeB = true) {
+  const readings = [];
+  function temperature(cell = "") {
+    const text = cell.trim().replace(",", ".").replace(/\s*°\s*C$/i, "");
+    if (!text || /^N\/?A$/i.test(text)) return null;
+    return /^\d+(?:\.\d+)?$/.test(text) && Number(text) <= 50 ? Number(text) : NaN;
+  }
+  for (const [i, row] of rows.entries()) {
+    if (!row.some(cell => cell.trim())) continue;
+    const label = "Hàng " + (i + 1) + " · ";
+    const match = /^(\d{1,2})(?:\s*(?:h|giờ|:)\s*(\d{1,2})?)?$/i.exec(row[0]?.trim());
+    if (!match || +match[1] > 23 || +(match[2] || 0) > 59)
+      return { error: label + "Điền giờ đo, ví dụ 08:00." };
+    const minute = Number(match[1]) * 60 + Number(match[2] || 0);
+    if (readings.length && minute <= readings.at(-1).minute)
+      return { error: label + "Xếp giờ đo từ sớm đến muộn, mỗi giờ chỉ ghi một hàng." };
+    const a = temperature(row[1]), b = includeB ? temperature(row[2]) : null;
+    if (Number.isNaN(a) || Number.isNaN(b))
+      return { error: label + "Ngày " + (Number.isNaN(a) ? "A" : "B") +
+        " cần một số từ 0 đến 50 °C. Nếu thiếu số đo, em để trống hoặc viết NA." };
+    const hour = match[1].padStart(2,"0") + ":" + (match[2] || "0").padStart(2,"0");
+    readings.push({ minute, hour, a, b });
+  }
+  return { readings };
+}
+
+function updateTemperatureProject(area, rows) {
+  const includeB = $("#compare-day", area).checked;
+  const { error, readings } = temperatureReadings(rows, includeB);
+  const status = $(".plot-status", area);
+  const plot = $(".weather-plot", area);
+  plot.hidden = !!error || !readings.length;
+  if (plot.hidden) {
+    status.textContent = error || "Điền giờ và số đo vào bảng để vẽ biểu đồ.";
+    return;
+  }
+  drawTemperaturePlot(plot, readings, includeB);
+  const count = day => readings.filter(row => row[day] !== null).length;
+  status.textContent = "● Ngày A có " + count("a") + " điểm." +
+    (includeB ? " ■ Ngày B có " + count("b") + " điểm." : "");
+}
+
 function temperatureLab(area, saved, commit) {
   const hours = ["08:00", "10:00", "12:00"];
   const dayB = [25, 29, 29];
   const dayA = [...(saved?.dayA || [26, 28, 30])];
   area.innerHTML = `<p>Đổi nhiệt độ ngày A rồi so với ngày B. Xóa một số để biểu diễn lần đo bị thiếu.</p>
     <div class="measure-controls"></div>
-    <canvas width="640" height="235" class="weather-plot" aria-hidden="true"></canvas>
+    <canvas width="640" height="352" class="weather-plot" aria-hidden="true"></canvas>
     <div class="measure-chart" aria-label="So sánh nhiệt độ theo giờ"></div>
     <p class="small" role="status"></p>`;
   const controls = $(".measure-controls", area);
   const chart = $(".measure-chart", area);
   const status = $("[role=status]", area);
   function show() {
-    const plot = $("canvas", area),
-      ctx = plot.getContext("2d");
-    if (ctx) {
-      const x = (i) => 66 + i * 250,
-        y = (v) => 188 - v * 3;
-      ctx.clearRect(0, 0, plot.width, plot.height);
-      ctx.font = "18px system-ui";
-      ctx.fillStyle = "#43554a";
-      ctx.fillText("°C", 7, 22);
-      [0, 10, 20, 30, 40, 50].forEach((t) => {
-        ctx.fillText(String(t), 12, y(t) + 5);
-        ctx.fillStyle = "#d4ddd2";
-        ctx.fillRect(46, y(t), 565, 1);
-        ctx.fillStyle = "#43554a";
-      });
-      hours.forEach((hour, i) => ctx.fillText(hour, x(i) - 22, 222));
-      [dayA, dayB].forEach((values, d) => {
-        ctx.strokeStyle = ctx.fillStyle = d ? "#83649b" : "#386d50";
-        ctx.lineWidth = 4;
-        ctx.setLineDash(d ? [8, 5] : []);
-        ctx.beginPath();
-        values.forEach((v, i) => {
-          if (v === null) return;
-          if (i === 0 || values[i - 1] === null) ctx.moveTo(x(i), y(v));
-          else ctx.lineTo(x(i), y(v));
-        });
-        ctx.stroke();
-        values.forEach((v, i) => {
-          if (v === null) return;
-          if (d) ctx.fillRect(x(i) - 4, y(v) - 4, 8, 8);
-          else {
-            ctx.beginPath();
-            ctx.arc(x(i), y(v), 5, 0, 2 * Math.PI);
-            ctx.fill();
-          }
-        });
-      });
-    }
+    drawTemperaturePlot($("canvas", area), hours.map((hour, i) =>
+      ({ hour, minute: Number(hour.slice(0, 2)) * 60, a: dayA[i], b: dayB[i] })));
     chart.innerHTML = `<table><thead><tr><th scope="col">Giờ</th>
       <th scope="col">● Ngày A</th><th scope="col">■ Ngày B</th></tr></thead>
       <tbody>${hours

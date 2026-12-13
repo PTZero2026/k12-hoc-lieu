@@ -53,6 +53,22 @@ test("unfinished English AI answers survive backup and have the same limit as th
   }
 });
 
+test("old and new English reply drafts keep their question, clue and work in other subjects", () => {
+  const input = saved();
+  const reply = { id:"older", phase:"pick", order:[1,0,2], answers:[2], lineOpen:true, lineIndex:0 };
+  input.english.drafts["6-1"] = reply;
+  input.english.drafts["7-1"] = { ...reply, id:"newer", replyCheck:true, clueLine:0 };
+  input.science["lesson.7.14"] = {
+    stage:1, prediction:"Tra lại sau khi lưu", note:"Em đã đọc tệp",
+    code:{program:"print(17)", stdin:"", output:"17", csv:"ma,ten,nguoi_muon\nS03,Gió,B07\n"}
+  };
+  input.science["lesson.2.28"] = { experiment:{ commands:[3,0], loops:2, result:"4 phách" } };
+  input.ai = { "7.5":{ opened:123, checks:5, practiceNote:"So ngày trên hai thông báo" } };
+  const {data} = backup.parse(JSON.stringify(input));
+  assert.deepEqual(JSON.parse(JSON.stringify(data)),input);
+  assert.equal(Object.hasOwn(data.english.drafts["6-1"],"replyCheck"),false);
+});
+
 test("AI lessons and project drafts round-trip without accepting other profiles or invalid completion",() => {
   const input = saved();
   input.ai = {"0.1":{opened:123,passed:true,done:124},"12.5":{opened:130,checks:3,practiceNote:"Phiếu thử của em"}};

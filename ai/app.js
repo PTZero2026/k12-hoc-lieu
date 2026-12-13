@@ -18,6 +18,19 @@
   function button(label, action, css = "ai-button") {
     const el = node("button", label, css); el.type = "button"; el.onclick = action; return el;
   }
+  const canRead = !!(window.speechSynthesis && window.SpeechSynthesisUtterance);
+  function readAloud(text) {
+    speechSynthesis.cancel();
+    const voice = new SpeechSynthesisUtterance(text);
+    voice.lang = "vi-VN";
+    voice.rate = 0.85;
+    voice.onerror = event => {
+      if (!["canceled","interrupted"].includes(event.error))
+        byId("read-status").textContent = "Máy chưa phát được tiếng Việt. Người lớn có thể đọc cùng con.";
+    };
+    byId("read-status").textContent = "";
+    speechSynthesis.speak(voice);
+  }
 
   let child, records = {}, persist = false, defaultGrade = 0;
   try {
@@ -33,7 +46,7 @@
   } catch { byId("storage-note").textContent = "Trình duyệt chưa mở được kho lưu. Em vẫn có thể học trong lượt này."; }
   const owner = byId("owner");
   if (child) owner.textContent = "Hồ sơ · " + child.name;
-  else owner.append("Học thử: tiến trình trong lượt này sẽ mất khi tải lại hoặc đóng trang. ", link("Chọn hồ sơ để lưu trên máy", "../index.html#mon-hoc"));
+  else owner.append("Học thử · Tải lại hoặc đóng trang sẽ mất bài làm. ", link("Chọn hồ sơ để lưu", "../index.html#mon-hoc"));
   aiCourse.forEach((_, g) => gradeSelect.add(new Option(gradeName(g), g)));
   gradeSelect.onchange = () => { location.hash = route(Number(gradeSelect.value)); };
   byId("skip").onclick = e => { e.preventDefault(); view.focus(); };
@@ -64,19 +77,21 @@
   function overview(g, course) {
     const panel = node("div", "", "unit");
     const title = node("h2", course.theme); title.id = "view-title";
-    const complete = [1,2,3,4,5].filter(n => records[g+"."+n]?.done).length;
+    const items = [...course.lessons, course.project];
+    const keys = items.map((_, i) => g + "." + (i+1));
+    const complete = keys.filter(key => records[key]?.done).length;
     panel.append(node("p", gradeName(g), "kicker"), title, node("p", course.goal));
     if (g <= 2) panel.append(node("p","Người lớn đọc tình huống và lựa chọn cho bé. Bé có thể chỉ tay, trả lời miệng hoặc đóng vai.","directions"));
-    panel.append(node("p", complete + "/5 bài đã hoàn thành · 4 bài tình huống và 1 dự án", "progress"));
+    panel.append(node("p", complete + "/" + items.length + " bài đã hoàn thành · " + course.lessons.length + " bài tình huống và 1 dự án", "progress"));
     const plan = node("ol", "", "plan");
-    [...course.lessons,course.project].forEach((item, i) => {
+    items.forEach((item, i) => {
       const n = i+1, rec = records[g+"."+n], row = node("li"), a = link("",route(g,n));
-      a.append(node("strong", (n === 5 ? "Dự án · " : "Bài " + n + " · ") + item.title),
+      a.append(node("strong", (item === course.project ? "Dự án · " : "Bài " + n + " · ") + item.title),
         node("span", rec?.done ? "✓ Đã xong" : rec ? "Học tiếp →" : "Vào bài →", "progress"));
       row.append(a); plan.append(row);
     });
     panel.append(plan);
-    addReset(panel, gradeName(g), [1,2,3,4,5].map(n => g+"."+n));
+    addReset(panel, gradeName(g), keys);
     view.append(panel);
   }
 
@@ -108,12 +123,12 @@
 
   function workshopGuide(item) {
     const guide = node("section","","workshop-guide"), steps = node("ol");
-    guide.append(node("h3","Chuẩn bị"),node("p",item.access),node("p",item.material,"material"));
+    guide.append(node("h3","Dữ liệu mẫu"),node("p",item.material,"material"));
     if (item.file) {
       const [label,href] = item.file, download = link(label,href,"ai-button");
       download.download = "";
       if (href.endsWith(".png")) {
-        const img = node("img","","sample-chart"); img.src = href; img.alt = "Biểu đồ số cây. Các giá trị được ghi trong phần Chuẩn bị.";
+        const img = node("img","","sample-chart"); img.src = href; img.alt = "Biểu đồ số cây. Các giá trị được ghi trong phần Dữ liệu mẫu.";
         img.width = 920; img.height = 620; guide.append(img);
       } else if (href.endsWith(".wav")) {
         const audio = node("audio");
@@ -125,8 +140,10 @@
       }
       guide.append(download);
     }
+    const tools = node("details","","tool-instructions");
     item.steps.forEach(step => steps.append(node("li",step)));
-    guide.append(node("h3","Thao tác trên " + item.tool),steps);
+    tools.append(node("summary","Thử trên " + item.tool + " · Điều kiện và cách làm"),
+      node("p",item.access,"directions"),steps);
     if (item.prompt) {
       const prompt = node("blockquote",item.prompt), status = node("span");
       status.setAttribute("role","status");
@@ -142,7 +159,7 @@
         }
       });
       const controls = node("div","","card-actions"); controls.append(copy,status);
-      guide.append(node("h3",item.promptTitle || "Lời nhờ mẫu"),prompt,controls);
+      tools.append(node("h3",item.promptTitle || "Lời nhờ mẫu"),prompt,controls);
     }
     const access = node("details"), sources = node("div","","references");
     access.append(node("summary","Mở công cụ và xem hướng dẫn chính thức"));
@@ -150,7 +167,9 @@
       const a = link(label,href);
       a.target = "_blank"; a.rel = "noopener noreferrer"; sources.append(a);
     }
-    access.append(sources); guide.append(access,node("h3","Thử ngay trên K12"),node("p",item.sample));
+    access.append(sources); tools.append(access);
+    guide.append(node("p","Em có thể làm ngay trên K12 hoặc trên giấy. " + item.preparation,"directions"),
+      tools,node("h3","Tình huống trên K12"),node("p",item.sample));
     return guide;
   }
 
@@ -245,6 +264,8 @@
   }
 
   function lessonView({key,item,section,backTitle,backHref,nextTitle,nextHref,shift,young,isProject}) {
+    const help = aiPractice[key];
+    document.body.classList.add("in-lesson");
     const panel = node("article", "", "unit"), title = node("h2", item.title); title.id = "view-title";
     const info = node("p", "", "feedback"); info.setAttribute("role","status");
     const actions = node("div","","card-actions");
@@ -252,9 +273,21 @@
     view.append(link("← " + backTitle,backHref,"back"),panel);
     panel.append(node("p",section,"kicker"), title,
       node("p",isProject ? item.brief : item.idea));
-    if (young) panel.append(node("p","Người lớn đọc cùng bé.","directions"));
+    if (young) {
+      panel.classList.add("young");
+      panel.append(node("p","Con có thể chỉ tay hoặc nói. Người lớn đọc cùng con.","directions"));
+    }
     if (item.tool) panel.append(workshopGuide(item));
-    const ready = r => isProject ? r.checks === 7 : r.passed;
+    const starting = node("details","","task-guide");
+    starting.append(node("summary",young ? "Cùng làm thử" : "Gợi ý cách bắt đầu"),node("p",help.start));
+    if (young && canRead)
+      starting.append(button("Nghe cách làm", () => readAloud([item.task, help.start, help.check].filter(Boolean).join(" "))));
+    const check = node("p",help.check,"self-check");
+    check.prepend(node("strong","Tự kiểm · "));
+    let retry = false;
+    const ready = r => isProject ? item.steps.every((_,i) => r.checks & (1 << i)) : r.passed && !retry;
+    const remaining = node("p","","remaining");
+    remaining.setAttribute("role","status");
     const finish = button(isProject ? "Hoàn thành dự án" : "Em đã làm phần thực hành", async () => {
       await update(key, r => ready(r) && !r.done ? {...r,done:Date.now()} : r);
       refresh();
@@ -292,10 +325,17 @@
       finish.disabled = !ready(r);
       next.hidden = !r.done;
       boxes.forEach((box,i) => { box.checked = !!(r.checks & (1 << i)); box.disabled = !!r.done; });
+      remaining.textContent = r.done ? "" : isProject
+        ? "Đã tự kiểm " + boxes.filter(box => box.checked).length + "/" + boxes.length + " việc."
+        : ready(r) ? "Làm xong trên giấy, bằng lời hoặc ngay tại đây, em bấm xác nhận bên dưới."
+          : "Chọn đúng câu trả lời ở trên rồi làm phần thực hành để hoàn thành.";
       worksheet?.sync();
       if (note && !saving && note.value !== (r.practiceNote || "")) note.value = r.practiceNote || "";
     }
     if (isProject) {
+      panel.append(node("p",help.hint,"directions"));
+      if (young && canRead) panel.append(button("Nghe nhiệm vụ", () =>
+        readAloud([item.brief,help.hint,...item.steps].join(" "))));
       const checks = node("fieldset","","checks"); checks.append(node("legend","Tự kiểm sản phẩm · đánh dấu từng việc em đã làm"));
       item.steps.forEach((step, i) => {
         const label = node("label"), input = node("input"); input.type = "checkbox"; boxes.push(input);
@@ -306,36 +346,53 @@
         };
         label.append(input,step); checks.append(label);
       });
-      panel.append(practice,checks,info);
+      panel.append(starting,checks,practice,check,info);
     } else {
       const question = node("h3",item.question), choices = node("div","","choices");
       question.id = "question"; choices.setAttribute("role","group"); choices.setAttribute("aria-labelledby","question");
-      [0,1,2].forEach(i => {
-        const index = (i + shift) % 3;
+      let misses = 0;
+      item.options.forEach((_,i) => {
+        const index = (i + shift) % item.options.length;
         const answer = button(item.options[index], async () => {
+          if (canRead) speechSynthesis.cancel();
           for (const el of choices.children) el.setAttribute("aria-pressed", String(el === answer));
+          retry = index !== 0;
           if (index === 0) {
             await update(key, r => ({...r,passed:true}));
-            refresh(); info.textContent = "Đúng rồi. " + item.reason;
+            if (!retry) info.textContent = "Đúng rồi. " + item.reason;
           } else {
-            info.textContent = "Em thử chọn lại nhé. " + item.reason;
+            misses++;
+            info.textContent = (young ? "Con" : "Em") + " thử lại nhé. " + (misses === 1 ? help.hint : item.reason);
           }
+          choices.dataset.result = retry ? "retry" : "right";
+          refresh();
         },"answer");
+        if (young && /^\p{Extended_Pictographic}/u.test(answer.textContent)) {
+          const [icon, ...words] = answer.textContent.split(" ");
+          answer.replaceChildren(node("span",icon,"picture-choice"), " " + words.join(" "));
+        }
         answer.setAttribute("aria-pressed","false"); choices.append(answer);
       });
       const task = node("div","","task");
-      task.append(node("h3","Đến lượt em"),node("p",item.task));
-      panel.append(question, choices, info, task);
-      panel.append(worksheet ? worksheet.section : practice);
+      task.append(node("h3","Đến lượt em"),node("p",item.task), starting);
+      panel.append(question);
+      if (young && canRead) panel.append(button("Nghe câu hỏi và các lựa chọn", () =>
+        readAloud([item.idea, item.question, ...Array.from(choices.children, el => el.textContent),info.textContent].join(". "))));
+      panel.append(choices, info, task, worksheet ? worksheet.section : practice, check);
     }
     if (record().done) info.textContent = completion;
     else if (record().passed) info.textContent = "Em đã trả lời đúng. Hãy làm tiếp phần thực hành.";
     refreshOpenLesson = refresh;
-    actions.append(finish,next); panel.append(actions); refresh();
+    actions.append(finish,next);
+    panel.append(remaining,actions,extraPractice(help.extra, {listen: young && canRead ? readAloud : null}));
+    refresh();
     update(key, r => ({...r,opened:Date.now()}));
   }
 
   function render() {
+    document.body.classList.remove("in-lesson");
+    if (canRead) speechSynthesis.cancel();
+    byId("read-status").textContent = "";
     const extra = /^#ngoai-khoa(?:\/([^/]*))?$/.exec(location.hash);
     byId("grade-field").hidden = !!extra;
     for (const [id,active] of [["grade-track",!extra],["workshop-track",!!extra]]) {

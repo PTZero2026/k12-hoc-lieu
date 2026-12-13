@@ -197,10 +197,56 @@ window.courses[6] = {
   "Gỡ lỗi cùng AI",
   "Đồ án và đánh giá cá nhân"
  ],
+ "topicPractice": [
+   {
+     "question": "Python chạy print(\"4\" + \"2\"). Em thấy gì?",
+     "correct": "42",
+     "other": "6",
+     "hint": "Hai vế nằm trong dấu nháy hay là số?",
+     "why": "Hai chuỗi được nối lại thành “42”. Đổi cả hai sang số trước khi cộng mới được 6."
+   },
+   {
+     "question": "Vé gốc 50.000 đồng. Một đơn gồm một vé nguyên giá và hai vé nửa giá. Tổng là bao nhiêu?",
+     "correct": "100.000 đồng",
+     "other": "75.000 đồng",
+     "hint": "Gộp hai nửa vé trước.",
+     "why": "Hai nửa giá tạo thành một giá đầy đủ. Cộng thêm vé nguyên giá được 100.000 đồng."
+   },
+   {
+     "question": "Hai vé cho khách 6 và 11 tuổi có cùng mức giảm theo bảng ban đầu không?",
+     "correct": "Có, đều nửa giá",
+     "other": "Không, tuổi 6 miễn",
+     "hint": "Đọc kỹ chữ “dưới 6”.",
+     "why": "Từ đúng 6 tới hết 11 là một khoảng duy nhất nên hai khách cùng nhận vé nửa giá."
+   },
+   {
+     "question": "Vòng lặp cộng tiền đúng nhưng in tổng trong từng lượt của đoàn ba người. Muốn chỉ in một tổng cuối thì đặt print ở đâu?",
+     "correct": "Ngoài vòng, sau khi lặp",
+     "other": "Ngay trước phép cộng trong vòng",
+     "hint": "Một lệnh trong thân vòng sẽ chạy mấy lần?",
+     "why": "Đặt print sau vòng và lùi phần thụt dòng để chỉ in một lần khi đã cộng xong."
+   },
+   {
+     "question": "AI nói mọi vé nguyên giá đều bị sai. Em thử tuổi 15 và thấy đúng 40.000 đồng. Kết quả này cho biết gì?",
+     "correct": "Có ít nhất một vé nguyên giá đúng",
+     "other": "Mọi vé đều đúng",
+     "hint": "Một phép thử cho biết bao nhiêu trường hợp?",
+     "why": "Ca tuổi 15 bác bỏ chữ “mọi” trong nhận xét lỗi. Vẫn cần thử các tuổi khác."
+   },
+   {
+     "question": "Hai đoàn [6, 12] và [12, 6] dùng cùng bảng giá. Tổng nào đúng?",
+     "correct": "Hai tổng bằng nhau",
+     "other": "Đoàn có tuổi 12 ở cuối đắt hơn",
+     "hint": "Giá của từng người có phụ thuộc thứ tự không?",
+     "why": "Đổi thứ tự hai số hạng giữ nguyên tổng. Nếu chương trình in khác nhau, em cần xem cách cộng dồn."
+   }
+ ],
  "lessons": [
   {
    "title": "Ghép khối với câu lệnh",
-   "question": "Khối “nói Xin chào” tương ứng lệnh Python nào?",
+   "question": "Trong Scratch, nhân vật nói “Chào An”. Sang Python, làm cách nào hiện cùng lời ấy?",
+   "example": "Viết print(\"Chào An\"). Tên print yêu cầu in ra, hai dấu nháy giới hạn phần chữ cần hiện. Màn hình sẽ chỉ hiện Chào An.",
+   "choiceHints": ["input cũng có thể hiện lời nhắc, nhưng còn dừng để chờ em nhập. Ở đây em chỉ cần in.","int dùng để chuyển dữ liệu phù hợp thành số nguyên. Tìm lệnh xuất chữ ra màn hình."],
    "demo": "Chạy print(\"Xin chào\") và chỉ phần xuất hiện trên màn hình. Đối chiếu một khối với một dòng lệnh.",
    "task": "Ghép thẻ nhập tuổi, lưu giá, in tiền với input, phép gán và print. Chạy dòng in trước.",
    "criterion": "Em ghép đúng ba chức năng và chỉ được dữ liệu do người dùng cung cấp.",
@@ -209,7 +255,9 @@ window.courses[6] = {
   },
   {
    "title": "In thông báo",
-   "question": "Hai lệnh print liên tiếp sẽ xuất hiện trên mấy dòng?",
+   "question": "Chạy print(\"Vé\") rồi print(2) ở dòng kế tiếp. Kết quả nằm trên mấy dòng?",
+   "example": "Mỗi lệnh print mặc định xuống dòng khi in xong. Vì vậy “Vé” đứng ở dòng đầu, 2 ở dòng thứ hai.",
+   "choiceHints": ["Trong cùng một print, dấu phẩy phân tách hai phần cần in. Mặc định Python chèn một khoảng trắng giữa chúng.","Đối số đầu “Vé” cũng được in. Đọc từ trái sang phải cả hai phần trong ngoặc."],
    "demo": "Chạy print(\"Quầy vé\") rồi print(\"Mời nhập tuổi\"). Chỉ vai trò dấu nháy.",
    "task": "Đổi thông báo thứ hai rồi bỏ một dấu nháy trên bản nháp để đọc lỗi.",
    "criterion": "Màn hình có hai dòng đúng thứ tự; em phục hồi cặp nháy để chạy được.",
@@ -218,7 +266,9 @@ window.courses[6] = {
   },
   {
    "title": "Đọc dữ liệu nhập",
-   "question": "Nhập 12 vào input thì chương trình nhận chữ hay số?",
+   "question": "Gõ 12 vào input(). Nếu nối thêm chữ “ tuổi”, máy sẽ hiện gì?",
+   "example": "input() nhận các ký tự “1” và “2” thành chuỗi \"12\". Nối với \" tuổi\" được \"12 tuổi\". Để tính toán bằng số, em cần đổi kiểu.",
+   "choiceHints": ["Hai ký tự trông giống số nhưng input() vẫn giữ như văn bản cho đến khi em chuyển kiểu.","Danh sách chứa các phần tử riêng. input() trả về cả dòng em gõ dưới dạng văn bản."],
    "demo": "Lưu vào tuoi_nhap và in repr(tuoi_nhap) để thấy chuỗi '12'.",
    "task": "Hai bạn thử nhập 7 và 07, đối chiếu cách hiển thị khi chưa đổi kiểu.",
    "criterion": "Hai chuỗi khác nhau; em xác định cần chuyển kiểu trước khi so tuổi.",
@@ -228,6 +278,8 @@ window.courses[6] = {
   {
    "title": "Đổi kiểu số nguyên",
    "question": "int(\"07\") và int(\"bảy\") khác nhau thế nào?",
+   "example": "\"07\" gồm chữ số nên int đổi được thành số 7. \"bảy\" là từ viết bằng chữ, khiến int báo ValueError, tức giá trị không chuyển được.",
+   "retryHint": "Bỏ dấu nháy sau khi đổi kiểu. Số 0 đứng đầu có làm thay đổi giá trị hàng đơn vị không?",
    "demo": "Chuyển chuỗi hợp lệ ra 7. Cho khung try/except ValueError để báo nhập lại.",
    "task": "Thử \"12\", \"07\", \"mười\"; ghi giá trị hoặc thông báo từng ca.",
    "criterion": "Hai giá trị số là 12 và 7; chữ bị báo không hợp lệ, không sinh vé.",
@@ -237,6 +289,8 @@ window.courses[6] = {
   {
    "title": "Giải thích một lỗi kiểu",
    "question": "Vì sao \"12\" + \"1\" không ra 13?",
+   "example": "Với chuỗi, dấu + nối phần chữ nên \"12\" + \"1\" được \"121\". Với số nguyên, 12 + 1 mới cho 13. Nhìn dấu nháy để phân biệt.",
+   "choiceHints": ["Đổi tên age thành tuoi vẫn giữ nguyên dữ liệu từ input(). Kiểm tra kiểu hai vế.","6 là mốc tính giá vé. Nếu thay bằng 0, phép so sánh có còn một vế là chữ không?"],
    "demo": "Đặt biểu thức nối chuỗi bên cạnh phép cộng hai số, kiểm kiểu bằng type.",
    "task": "Tìm lỗi khi so chuỗi tuổi với số 12. Sửa một dòng và thử lại với đầu vào 11.",
    "criterion": "Em giải thích nơi cần chuyển kiểu và đưa một kết quả trước/sau khi sửa.",
@@ -245,7 +299,9 @@ window.courses[6] = {
   },
   {
    "title": "Tính giá một vé",
-   "question": "Vé chuẩn 40.000 đồng. Khi mua một vé nguyên giá, biến nào là đầu ra?",
+   "question": "Một vé nguyên giá 40.000 đồng. Biến gia cần giữ giá trị nào để tính tiếp?",
+   "example": "Viết gia = 40000. Biến gia giữ số tiền, còn chữ “đồng” có thể thêm lúc in bằng print(gia, \"đồng\").",
+   "retryHint": "Theo bảng giá, từ 12 tuổi trả trọn giá. Nhập số tiền bằng chữ số, bỏ dấu tách hàng nghìn.",
    "demo": "Gán gia = 40000, chỉ thêm đơn vị ở phần hiển thị để còn tính được.",
    "task": "Em tính hai giao dịch một vé với hai giá gốc trên giấy rồi chạy.",
    "criterion": "Với giá 40.000 và 50.000, một vé nguyên giá nhận đúng hai số tương ứng.",
@@ -255,6 +311,8 @@ window.courses[6] = {
   {
    "title": "Đặt biến giá gốc",
    "question": "Nếu giá tăng, sửa ở mấy chỗ mới an toàn?",
+   "example": "Nếu cả vé chuẩn lẫn vé nửa giá đều dùng biến gia_goc, em chỉ cần sửa giá trị của biến đó ở một nơi. Thử đổi 40000 thành 50000 rồi xem cả hai vé.",
+   "choiceHints": ["Ba số đặt rời buộc em tìm ba chỗ để sửa. Cần một tên để mọi phép tính cùng dùng.","Tên tệp dùng để tìm chương trình. Muốn tính toán, em phải lưu giá trong chương trình."],
    "demo": "Đặt GIA_GOC = 40000 rồi dùng tên đó trong biểu thức tính.",
    "task": "Thay giá thành 50000, tìm các kết quả vẫn dùng số cũ và sửa tham chiếu.",
    "criterion": "Thay một giá trị gốc làm cả vé chuẩn và vé nửa giá đổi theo.",
@@ -264,6 +322,8 @@ window.courses[6] = {
   {
    "title": "Áp dụng giảm giá",
    "question": "Vé nửa giá của vé 40.000 thì khách trả bao nhiêu?",
+   "example": "Chia đều 40.000 đồng thành hai phần, mỗi phần 20.000 đồng. Trong Python có thể viết 40000 // 2 vì số tiền này chia hết cho 2.",
+   "retryHint": "8 tuổi thuộc nhóm nửa giá. Lấy giá gốc chia hai và nhập liền các chữ số.",
    "demo": "Tách số tiền giảm và số phải trả; với giá gốc chẵn dùng gia_goc // 2.",
    "task": "Thử hai giá gốc 40.000 và 50.000, tính tay trước khi chạy.",
    "criterion": "Vé nửa giá lần lượt 20.000 và 25.000 đồng.",
@@ -272,7 +332,9 @@ window.courses[6] = {
   },
   {
    "title": "So kết quả với tính tay",
-   "question": "Một khách vé chuẩn và một khách vé nửa giá, máy in 40.000. Kiểm thế nào?",
+   "question": "Một vé chuẩn 40.000 và một vé nửa giá, máy in tổng 40.000. Kiểm thế nào?",
+   "example": "Tính tay 40.000 + 20.000 = 60.000 đồng. In riêng từng vé để biết chương trình tính sai giá vé hay bỏ sót một khoản khi cộng.",
+   "retryHint": "Viết hai khoản phải trả. Vé miễn phí đóng góp bao nhiêu vào tổng?",
    "demo": "Lập cột đơn giá, số vé, thành tiền rồi cộng độc lập.",
    "task": "Ghi dự kiến trước khi chạy hai lượt: hai vé nửa giá và một vé mỗi loại.",
    "criterion": "Kết quả là 40.000 và 60.000; chỉ hàng đầu tiên lệch nếu có.",
@@ -281,7 +343,9 @@ window.courses[6] = {
   },
   {
    "title": "Sửa lỗi thứ tự phép tính",
-   "question": "Hai vé chuẩn cùng giảm chung 10.000 đồng tính thế nào?",
+   "question": "Hai vé 40.000 đồng được giảm chung 10.000 đồng cho cả đơn. Tính ra sao?",
+   "example": "Cộng hai vé rồi trừ ưu đãi một lần. (40000 + 40000) - 10000 cho 70.000 đồng. Đặt ngoặc để người đọc thấy rõ khoản nào được giảm.",
+   "choiceHints": ["Phép chia được tính trước phép cộng nên ở đây chỉ b giảm nửa. Em muốn chia cả tổng.","Trong biểu thức này b vẫn giữ nguyên. Hãy nhóm hai khoản lại trước khi chia."],
    "demo": "So (40000 + 40000) - 10000 với 2 * (40000 - 10000). Xác định giảm cho hóa đơn hay từng vé.",
    "task": "Đặt ngoặc cho đơn hai vé được giảm tổng cộng một lần, đổi sang ba vé.",
    "criterion": "Hai vé trả 70.000; ba vé trả 110.000. Em giải thích phạm vi phép trừ.",
@@ -291,6 +355,8 @@ window.courses[6] = {
   {
    "title": "Vẽ các khoảng tuổi",
    "question": "Dưới 6 miễn phí, từ 6 đến dưới 12 nửa giá, từ 12 nguyên giá. Tuổi 6 ở đâu?",
+   "example": "6 không nhỏ hơn 6 nhưng vẫn nhỏ hơn 12. Vì vậy khách vừa tròn 6 tuổi chuyển sang vé nửa giá.",
+   "choiceHints": ["11 lớn hơn 6. Hãy xem khoảng nào kết thúc ở ngay trước 12.","11 còn thiếu một tuổi mới chạm 12. Tìm nhóm đứng trước mức nguyên giá."],
    "demo": "Tô trục số nguyên không âm và đánh dấu 0, 5, 6, 11, 12.",
    "task": "Đặt năm thẻ tuổi lên ba vùng, tách tuổi âm ra khỏi trục hợp lệ.",
    "criterion": "0 và 5 miễn phí; 6 và 11 nửa giá; 12 nguyên giá.",
@@ -299,7 +365,9 @@ window.courses[6] = {
   },
   {
    "title": "Viết if và else",
-   "question": "Trong bản thử hai nhóm dưới 12 và từ 12, điều gì xảy ra tại 12?",
+   "question": "Nếu chương trình viết if age < 12 rồi đến else, tuổi 12 đi đâu?",
+   "example": "Thay age bằng 12. Vì 12 < 12 sai, Python bỏ nhánh if (nếu đúng) và vào else (trường hợp còn lại).",
+   "choiceHints": ["else chỉ chạy khi điều kiện sai. Thử đọc “5 nhỏ hơn 6” xem đúng hay sai.","Với một cặp if và else, mỗi lần chỉ một nhánh chạy. Kiểm điều kiện với tuổi 5 trước."],
    "demo": "Viết if tuoi < 12 trả nửa giá, else trả nguyên giá. Đây là bản thử trước khi thêm miễn phí.",
    "task": "Chạy 11,12,13 rồi đánh dấu nhánh thực thi.",
    "criterion": "Lần lượt 20.000, 40.000, 40.000; em chỉ được vì sao 12 vào else.",
@@ -308,7 +376,9 @@ window.courses[6] = {
   },
   {
    "title": "Thêm nhóm tuổi giữa",
-   "question": "Thêm miễn phí dưới 6 vào trước hay sau điều kiện dưới 12?",
+   "question": "Trong một chuỗi if, elif, em xét dưới 6 trước hay dưới 12 trước để trẻ nhỏ được miễn?",
+   "example": "Xét dưới 6 trước. Nếu đặt dưới 12 ở đầu, tuổi 5 cũng khớp và bị tính nửa giá. Python dừng ở nhánh đúng đầu tiên.",
+   "choiceHints": ["Những tuổi nhỏ hơn 6 đã được xử lý. Cần chọn khoảng còn lại đến ngay trước 12.","Dấu > sẽ chọn người lớn hơn 12. Thử điều kiện với một người được nửa giá như 8 tuổi."],
    "demo": "Xét tuổi âm trước, rồi dưới 6, dưới 12, cuối cùng nguyên giá.",
    "task": "Viết if/elif/else, thử tuổi 4, 8, 16 và giải thích thứ tự.",
    "criterion": "4 miễn phí, 8 trả 20.000, 16 trả 40.000.",
@@ -317,7 +387,9 @@ window.courses[6] = {
   },
   {
    "title": "Chạy đúng tại ngưỡng",
-   "question": "Đổi 11 thành 12 làm giá thay đổi ra sao?",
+   "question": "Tuổi đổi từ 11 thành 12 thì giá vé gốc 40.000 đồng thay đổi ra sao?",
+   "example": "11 còn dưới 12 nên trả 20.000 đồng. 12 là tuổi đầu tiên trả đủ 40.000 đồng. Đó là một mốc đổi cách tính.",
+   "retryHint": "“Từ 12” có tính cả ngày tròn 12 tuổi. Chọn giá theo đúng mốc ấy.",
    "demo": "Lập bảng tuổi – dự kiến – thực tế quanh từng ngưỡng.",
    "task": "Chạy 5,6,11,12 và giữ lại kết quả từng dòng.",
    "criterion": "Dãy đúng 0; 20.000; 20.000; 40.000 đồng.",
@@ -327,6 +399,8 @@ window.courses[6] = {
   {
    "title": "Tìm một khoảng bị bỏ sót",
    "question": "Hai nhánh dùng “tuổi < 6” và “6 < tuổi < 12”. Số nào bị hở?",
+   "example": "Thử tuổi 6. Cả 6 < 6 lẫn 6 < 6 < 12 đều sai. Viết 6 <= tuổi < 12 để nhận cả tuổi vừa tròn 6.",
+   "choiceHints": ["5 nhỏ hơn 6 nên đã có nhánh nhận. Số nào bằng mốc nên không nhỏ hơn cũng không lớn hơn?","7 lớn hơn 6 nên đã có nhánh nhận. Hãy thử chính số mà hai nhánh đem ra so."],
    "demo": "Tô các khoảng đã xử lý trên trục rồi tìm ô chưa tô.",
    "task": "Sửa điều kiện nhận cả 6, thử thêm -1 và 12.",
    "criterion": "Tuổi 6 nửa giá, -1 báo lỗi, 12 nguyên giá.",
@@ -336,6 +410,8 @@ window.courses[6] = {
   {
    "title": "Tính tiền cho ba khách",
    "question": "Đoàn gồm 5, 6 và 12 tuổi có ba vé cùng giá không?",
+   "example": "5 tuổi miễn, 6 tuổi nửa giá và 12 tuổi nguyên giá. Cùng một quy tắc cho ba số tiền khác nhau vì tuổi nằm ở ba khoảng.",
+   "retryHint": "Cộng tiền vé theo thứ tự, bắt đầu từ 0. Đừng cộng các tuổi của khách.",
    "demo": "Tính từng vé trong ba hàng, thêm cột tổng sau từng người.",
    "task": "Hai bạn luân phiên tra và cộng, đổi vai với đoàn 6,11,12.",
    "criterion": "Đoàn đầu 60.000; đoàn sau 80.000 đồng.",
@@ -345,6 +421,8 @@ window.courses[6] = {
   {
    "title": "Dùng vòng lặp",
    "question": "Nếu đoàn có 30 người, lặp phần việc nào?",
+   "example": "Với mỗi người, đọc tuổi, tìm giá một vé rồi cộng vào tổng. Vòng lặp for lần lượt lấy từng tuổi trong danh sách để làm lại các bước ấy.",
+   "choiceHints": ["for đọc từ trái sang phải theo thứ tự có sẵn. Chưa có lệnh đảo danh sách.","5 chỉ là lượt đầu. Sau mỗi lượt, for còn lấy giá trị kế tiếp nếu danh sách chưa hết."],
    "demo": "Thay ba lệnh riêng bằng for tuoi in danh_sach, giữ hàm tính một vé.",
    "task": "Chạy [5,6,12] rồi [12], đếm số vòng bằng dấu in.",
    "criterion": "Số vòng bằng số người; một khách có đúng một lượt.",
@@ -354,6 +432,8 @@ window.courses[6] = {
   {
    "title": "Cộng dồn vào tổng",
    "question": "Vì sao đặt tổng bằng 0 trước vòng lặp?",
+   "example": "Trước khách đầu tiên, chưa có tiền vé nào nên tổng là 0. Viết total = 0 một lần trước vòng để mỗi lượt có thể cộng tiếp vào số cũ.",
+   "retryHint": "total += gia là cách viết gọn của total = total + gia. Thay hai số tiền vào hai vế bên phải.",
    "demo": "Lần vết ba giá 0, 20000, 40000 và viết tong += gia.",
    "task": "Dự đoán tổng ngay sau mỗi vòng rồi đối chiếu với bản chạy.",
    "criterion": "Vết tổng 0, 20.000, 60.000; mỗi người chỉ cộng một lần.",
@@ -363,6 +443,8 @@ window.courses[6] = {
   {
    "title": "Tìm lỗi đặt tổng trong vòng lặp",
    "question": "Đoàn có hai vé 20.000 nhưng kết quả bằng 20.000. Tổng bị đặt lại ở đâu?",
+   "example": "Nếu total = 0 nằm trong vòng lặp, khi sang khách thứ hai, tiền khách thứ nhất bị xóa. Đưa lệnh đặt tổng về 0 ra trước vòng lặp.",
+   "choiceHints": ["Gán 0 là ghi đè số cũ. Lần sau có còn số cũ để nhân đôi không?","total giữ tiền vé. Đổi số trong biến này không đổi thứ tự khách. Hãy xem khoản tiền trước đó."],
    "demo": "Cho xem tong = 0 nằm trong thân lặp và lần vết lượt hai.",
    "task": "Di chuyển dòng khởi tạo, giữ nguyên các dòng khác rồi chạy lại.",
    "criterion": "Hai vé cho 40.000 sau sửa; em chỉ lần giá cũ bị xóa.",
@@ -372,6 +454,8 @@ window.courses[6] = {
   {
    "title": "Thử nhóm rỗng",
    "question": "Đoàn rỗng có cần gọi hàm tính một vé không?",
+   "example": "Danh sách rỗng không có tuổi nào để vòng lặp lấy ra. Hàm tính vé không được gọi và tổng giữ giá trị ban đầu.",
+   "retryHint": "Với 0 lượt lặp, không có lệnh cộng nào chạy. Đọc số được gán lúc khởi tạo.",
    "demo": "Quy ước danh sách rỗng cho tổng 0 và thông báo chưa có khách.",
    "task": "Thử [] rồi [12], kiểm tổng và số lần gọi hàm.",
    "criterion": "Không gọi với đoàn rỗng; một khách 12 tuổi cho 40.000.",
@@ -380,7 +464,9 @@ window.courses[6] = {
   },
   {
    "title": "Đọc dòng lỗi",
-   "question": "Nhập chữ “mười” gây lỗi ở đâu trong thông báo Python?",
+   "question": "Khi int(\"mười\") báo lỗi, em tìm dòng nào trong thông báo Python?",
+   "example": "Tìm dòng chứa int, đọc tên lỗi ValueError và xem lại giá trị \"mười\". Thử \"10\" để nhận ra khác biệt giữa chữ viết và chữ số.",
+   "choiceHints": ["Đổi cách tô màu không làm “mười” chuyển thành số. Hãy xem giá trị được đưa vào int.","Chương trình đã chạy tới bước đổi kiểu. Tìm ngay phép chuyển và dữ liệu trên dòng đó."],
    "demo": "Đọc dòng cuối ValueError rồi tìm dòng int(gia_tri) trong đoạn của mình.",
    "task": "Tái hiện bằng chuỗi chữ, thử lại bằng \"10\" để phân biệt.",
    "criterion": "Em ghi loại lỗi, dữ liệu tạo lỗi và một đầu vào hợp lệ làm đối chứng.",
@@ -389,7 +475,9 @@ window.courses[6] = {
   },
   {
    "title": "Dự đoán biến gây lỗi",
-   "question": "Nếu tổng bị nối thành “020000”, cần xem kiểu biến nào?",
+   "question": "Nếu cộng hai khoản lại thấy \"020000\" thay vì số 20000, em kiểm gì?",
+   "example": "Thử in type(total) và type(gia). Nếu cả hai là str, tức chuỗi, thì \"0\" + \"20000\" sẽ nối chữ. Kiểm kiểu trước khi cộng.",
+   "choiceHints": ["print chỉ hiển thị. Giá trị nào đã đi vào int ngay trước khi lỗi xuất hiện?","Lỗi xảy ra ở bước đổi kiểu. Xem lại dữ liệu “6a” được giữ trong biến nào."],
    "demo": "So giả thuyết giá còn là chuỗi với tổng bắt đầu bằng chuỗi. In kiểu ngay trước phép cộng.",
    "task": "Chọn dữ liệu thử và ghi kiểu từng toán hạng trong bản ví dụ.",
    "criterion": "Giải thích dựa trên giá trị và kiểu quan sát được trước khi sửa.",
@@ -398,7 +486,9 @@ window.courses[6] = {
   },
   {
    "title": "Xin một gợi ý sau lần tự thử",
-   "question": "Sau khi thử 11 và 12, em hỏi AI điều gì về lỗi tại ngưỡng?",
+   "question": "Thử 11 và 12 đều ra 20.000 đồng. Em hỏi AI thế nào để tự tìm lỗi?",
+   "example": "Nêu điều mong đợi rồi hỏi một bước, chẳng hạn “Tuổi 11 đúng giá, 12 vẫn bị nửa giá thay vì 40.000. Em nên dò dấu so sánh nào?”",
+   "choiceHints": ["Có đáp án để chép chưa giúp em biết mình đi nhầm nhánh nào. Hãy hỏi cách kiểm một bước.","Kết quả đã thử cho biết lỗi xảy ra lúc nào. Giữ nó trong câu hỏi để nhận gợi ý sát hơn."],
    "demo": "Đưa gợi ý mẫu “hãy xem dấu bằng”. Chỉ dùng đoạn mã và ca thử giả.",
    "task": "Ghi giả thuyết riêng, đối chiếu gợi ý với bảng giá trước khi chọn sửa.",
    "criterion": "Nhật ký có ca tự thử, gợi ý và kết quả kiểm chứng.",
@@ -407,7 +497,9 @@ window.courses[6] = {
   },
   {
    "title": "Chạy ca phân biệt hai giả thuyết",
-   "question": "Máy sai ở 12 tuổi do dùng ≤ 12 hay do mọi vé đều nửa giá?",
+   "question": "Cả hai lỗi “dùng <= 12” và “ai cũng nửa giá” đều có thể làm vé tuổi 12 sai. Thử thêm tuổi nào để phân biệt?",
+   "example": "Thử 13 tuổi. Nếu chỉ sai dấu ở 12, tuổi 13 vẫn trả đủ. Nếu 13 cũng trả nửa, cần xem lại giả thuyết thứ hai.",
+   "choiceHints": ["2 và 3 cùng ở vùng miễn phí. Tìm đúng hai mốc đổi giá đang được hỏi.","18 và 19 đều nguyên giá, ở xa hai mốc. Thử ngay tại tuổi bắt đầu từng mức mới."],
    "demo": "Cả hai giả thuyết cùng sai ở 12; chọn tuổi 13 để phân biệt.",
    "task": "Viết dự đoán cho hai giả thuyết rồi chạy 13 trên bản lỗi.",
    "criterion": "13 nguyên giá phù hợp lỗi dấu bằng; nếu 13 cũng nửa giá phải tìm đường tính khác.",
@@ -417,6 +509,8 @@ window.courses[6] = {
   {
    "title": "Ghi gợi ý nào bị bác bỏ",
    "question": "Gợi ý tăng giá gốc có giải thích được lỗi chỉ ở tuổi 6 không?",
+   "example": "Nếu chỉ sai ở tuổi 6, đổi giá gốc sẽ ảnh hưởng cả vé khác. Giữ giá cũ, so tuổi 5, 6 và 7 để kiểm tra điều kiện quanh mốc.",
+   "choiceHints": ["Kết quả đúng cũng là bằng chứng. Hãy giữ ca vừa thử và so với lời dự đoán của AI.","Gợi ý chỉ là giả thuyết. Ghi điều thực sự xảy ra ở 12 trước khi kết luận."],
    "demo": "So 5,6,7,12 với bảng chuẩn trước khi sửa giá.",
    "task": "Ghi một gợi ý đã bác, một bằng chứng và sửa điều kiện thích hợp.",
    "criterion": "7 và 12 đã đúng; đổi giá sẽ làm sai các ca đó. Em kiểm lại tuổi 6.",
@@ -424,91 +518,110 @@ window.courses[6] = {
    "support": "Yêu cầu một ca làm hai giả thuyết cho kết quả khác nhau."
   },
   {
-   "title": "Chốt người dùng và tiêu chí thành công",
-   "question": "Người dùng cần nhìn thấy điều gì để biết sản phẩm đã làm đúng việc?",
+   "title": "Hóa đơn của một đoàn khách",
+   "question": "Với ba khách 5, 6, 12 tuổi, người bán cần thấy gì để biết tổng được tính đúng?",
+   "starter": "Vẽ hóa đơn ba dòng, mỗi dòng có tuổi và tiền vé. Thêm một ô cho lời nhắc nếu tuổi không hợp lệ.",
    "demo": "GV đóng vai người dùng, đưa một trường hợp thành công và một trường hợp dễ nhầm. Cả lớp chuyển mong muốn thành dấu hiệu quan sát được.",
    "task": "Đóng vai người bán vé, hỏi phải nhìn thấy gì với đoàn gồm 5,6,12 tuổi và với tuổi nhập sai.",
+   "selfCheck": "Em đã ghi điều người bán vé cần thấy khi nhập đúng và khi nhập sai tuổi.",
    "criterion": "Có bảng quy tắc và tiêu chí: ca hợp lệ trả 60.000 đồng, ca sai được báo rõ.",
    "materials": "Python 3; bảng giá 0/20.000/40.000 đồng; ca biên 5,6,11,12 và dữ liệu sai.",
    "support": "Tách hàm tính một vé khỏi phép cộng cả đoàn."
   },
   {
-   "title": "Phác thảo cá nhân và đọc thử",
-   "question": "Nếu chỉ đưa bản phác cho bạn, chỗ nào bạn sẽ phải đoán?",
+   "title": "Vẽ các nhánh tính giá",
+   "question": "Trên sơ đồ, đường nào nhận người vừa đủ 6 tuổi?",
+   "starter": "Thay số 6 vào từng điều kiện và ghi đúng hoặc sai trên đường đi. Dùng màu khác cho tuổi 12.",
    "demo": "Mỗi em phác riêng trước khi trao đổi. Người đọc chỉ theo dấu trên bản, tác giả ghi lại điểm người đọc cần hỏi.",
    "task": "Mỗi em vẽ sơ đồ kiểm tuổi, tính một vé và cộng dồn. Bạn lần qua tuổi 6 và 12, chỉ chỗ có thể bỏ biên.",
+   "selfCheck": "Em đã thử đi theo sơ đồ với hai tuổi ở mốc đổi giá.",
    "criterion": "Sơ đồ nối cả nhánh miễn, nửa, nguyên giá và nhánh đầu vào sai.",
    "materials": "Python 3; bảng giá 0/20.000/40.000 đồng; ca biên 5,6,11,12 và dữ liệu sai.",
    "support": "Tách hàm tính một vé khỏi phép cộng cả đoàn."
   },
   {
-   "title": "Làm bản đầu cho một trường hợp",
-   "question": "Trường hợp nhỏ nhất nào cho thấy ý tưởng có thể hoạt động?",
+   "title": "Tính thử một vé",
+   "question": "Với tuổi 6, hàm tính một vé cần trả ra giá trị nào?",
+   "starter": "Viết trước “tuổi → nhóm vé → tiền”. Thử gọi hàm một lần và so với số em đã ghi.",
    "demo": "Chốt đầu vào và kết quả dự kiến trước khi tạo bản đầu. Chạy một lượt rồi đối chiếu từng bước.",
    "task": "Dựng hàm tính một vé, thử tuổi 6 trước. Ghi ca dự kiến vào phiếu trước khi chạy.",
+   "selfCheck": "Em đã so giá vé tuổi 6 với dự đoán ghi trước khi chạy.",
    "criterion": "Giá 20.000 đồng ở tuổi 6 và có thể chạy lại riêng hàm.",
    "materials": "Python 3; bảng giá 0/20.000/40.000 đồng; ca biên 5,6,11,12 và dữ liệu sai.",
    "support": "Tách hàm tính một vé khỏi phép cộng cả đoàn."
   },
   {
-   "title": "Hoàn thiện luồng chính",
-   "question": "Hai phần làm riêng đã nối thành một lượt dùng trọn vẹn chưa?",
+   "title": "Cộng tiền cho cả đoàn",
+   "question": "Sau từng lượt của [5, 6, 12], tổng tạm thời là bao nhiêu?",
+   "starter": "Kẻ bảng tuổi, giá vé, tổng trước và tổng sau. Điền từng hàng bằng tay rồi so với màn hình.",
    "demo": "GV cho một em làm người dùng, một em theo dấu dữ liệu hoặc động tác. Sau lượt đầu, đổi vai để cả hai giải thích được phần mình làm.",
    "task": "Mở rộng cho danh sách [5,6,12], hiển thị từng vé và tổng. Một bạn kiểm đầu vào, một bạn kiểm tổng rồi đổi vai.",
+   "selfCheck": "Em đã cộng tay từng vé và đối chiếu tổng với chương trình.",
    "criterion": "Có ba dòng 0,20.000,40.000 và tổng 60.000.",
    "materials": "Python 3; bảng giá 0/20.000/40.000 đồng; ca biên 5,6,11,12 và dữ liệu sai.",
    "support": "Tách hàm tính một vé khỏi phép cộng cả đoàn."
   },
   {
-   "title": "Thử một tình huống khác mẫu",
-   "question": "Nếu đổi một điều kiện của ca mẫu, dự đoán nào phải đổi theo?",
+   "title": "Đoàn rỗng và tuổi nhập sai",
+   "question": "Không có khách khác gì có một khách nhập tuổi sai?",
+   "starter": "Đặt ba đầu vào cạnh nhau, [], [-1] và [\"mười\"]. Ghi trường hợp nào có thể in tổng, trường hợp nào cần sửa.",
    "demo": "Giữ bản đang chạy. Thay đúng một yếu tố trong ca thử, ghi dự đoán trước rồi khoanh vị trí đầu tiên có khác biệt.",
    "task": "Thử nhóm rỗng, tuổi âm và chuỗi không đổi được thành số. Nhóm thống nhất nếu có đầu vào sai thì hủy phép tính tổng và yêu cầu sửa.",
+   "selfCheck": "Em đã thử danh sách rỗng, tuổi âm và tuổi nhập bằng chữ.",
    "criterion": "Rỗng cho 0 theo quy ước; sai được báo rõ và không xuất hóa đơn hoàn tất.",
    "materials": "Python 3; bảng giá 0/20.000/40.000 đồng; ca biên 5,6,11,12 và dữ liệu sai.",
    "support": "Tách hàm tính một vé khỏi phép cộng cả đoàn."
   },
   {
-   "title": "Quan sát người dùng thử",
-   "question": "Bạn ngoài nhóm sẽ sử dụng sản phẩm thế nào nếu tác giả không chỉ tay?",
+   "title": "Mời bạn thử nhập tuổi",
+   "question": "Một người gõ “mười” sẽ biết phải nhập lại như thế nào không?",
+   "starter": "Để bạn tự đọc lời nhắc rồi thử lại. Chép nguyên lời nhắc và mô tả chỗ bạn dừng.",
    "demo": "Giao bạn thẻ nhiệm vụ và quan sát. Ghi nguyên thao tác cùng kết quả, rồi để tác giả tự tái hiện nhận xét trên chính phiên bản vừa dùng.",
    "task": "Bạn ngoài nhóm thử 11 và 12, sau đó nhập “mười”. Tái hiện nhận xét về ngưỡng hoặc thông báo.",
+   "selfCheck": "Em đã ghi tuổi nhập, thông báo hiện ra và điều người thử mong đợi.",
    "criterion": "Có phiếu ghi giá trị nhập, thông báo thật và điều người dùng mong đợi.",
    "materials": "Python 3; bảng giá 0/20.000/40.000 đồng; ca biên 5,6,11,12 và dữ liệu sai.",
    "support": "Tách hàm tính một vé khỏi phép cộng cả đoàn."
   },
   {
-   "title": "Sửa lỗi và kiểm tra lại",
-   "question": "Sau khi sửa một điểm, bằng chứng nào cho thấy phần cũ vẫn hoạt động?",
+   "title": "Sửa lỗi mất tiền vé trước",
+   "question": "Vì sao một vé có thể tính đúng dù tổng của hai vé bị sai?",
+   "starter": "Chạy [12] rồi [12, 12]. Khoanh giá trị tổng ngay trước khi cộng vé thứ hai.",
    "demo": "Đặt tên hai phiên bản trước/sau. Dùng lại ca đã đạt và ca cần sửa, giữ cùng điều kiện xuất phát.",
    "task": "Sửa bản đã đặt tong = 0 bên trong vòng. Dùng cả đoàn một người và đoàn có hai vé trả tiền.",
+   "selfCheck": "Em đã chạy lại cả đoàn một người và đoàn hai người sau khi sửa.",
    "criterion": "Một khách 12 vẫn 40.000, hai khách 11 là 40.000; bản cũ sai ở ca thứ hai.",
    "materials": "Python 3; bảng giá 0/20.000/40.000 đồng; ca biên 5,6,11,12 và dữ liệu sai.",
    "support": "Tách hàm tính một vé khỏi phép cộng cả đoàn."
   },
   {
-   "title": "Nghiệm thu theo tiêu chí của lớp",
-   "question": "Ai khác có thể nghiệm thu sản phẩm bằng cùng bộ tiêu chí?",
+   "title": "Kiểm hóa đơn bằng phép tính tay",
+   "question": "Cần so những kết quả nào khi thử cả đoàn hợp lệ lẫn tuổi sai?",
+   "starter": "Lập một dòng cho mỗi đầu vào. Ghi giá dự kiến hoặc lời nhắc dự kiến trước khi chạy.",
    "demo": "Trao bộ ca và sản phẩm cho người kiểm. Với từng tiêu chí, yêu cầu chỉ đúng dòng dữ liệu, hành động hoặc kết quả nhìn thấy.",
    "task": "Nghiệm thu bằng [5,6,11,12], [], [-1] và một giá trị chữ. Đối chiếu sổ tính tay trước khi chấm.",
+   "selfCheck": "Em đã so các hóa đơn với phép tính tay và kiểm tra khi nhập sai.",
    "criterion": "Đoàn đầu 80.000; đủ ca dưới/bằng ngưỡng và phản hồi đầu vào sai.",
    "materials": "Python 3; bảng giá 0/20.000/40.000 đồng; ca biên 5,6,11,12 và dữ liệu sai.",
    "support": "Tách hàm tính một vé khỏi phép cộng cả đoàn."
   },
   {
-   "title": "Trình diễn và giải thích cá nhân",
-   "question": "Nếu bỏ một quyết định của em, phần nào của sản phẩm sẽ thay đổi?",
+   "title": "Giải thích mốc đổi giá",
+   "question": "Với dấu < và <=, tuổi nào khiến hai phép so cho kết quả khác nhau?",
+   "starter": "Chọn một mốc, viết hai biểu thức cạnh nhau rồi thay số bằng đúng mốc vào cả hai.",
    "demo": "GV gọi từng em trình diễn ngắn. Bạn cùng nhóm giữ vai người xem; GV hỏi thêm một câu về nguyên nhân và bằng chứng.",
    "task": "Từng em chọn một ca mà sai dấu < thành ≤ sẽ đổi kết quả. Trình diễn và lần vết tới nhánh trả tiền.",
+   "selfCheck": "Em đã chỉ một tuổi mà đổi dấu so sánh sẽ làm đổi giá vé.",
    "criterion": "Chỉ được điều kiện, đầu vào sát mốc và giá bị thay đổi.",
    "materials": "Python 3; bảng giá 0/20.000/40.000 đồng; ca biên 5,6,11,12 và dữ liệu sai.",
    "support": "Tách hàm tính một vé khỏi phép cộng cả đoàn."
   },
   {
-   "title": "Thử thách thay đổi độc lập",
-   "question": "Yêu cầu mới làm thay đổi phần nào và phần nào vẫn phải đúng?",
+   "title": "Tự áp dụng bảng giá mới",
+   "question": "Em dự đoán giá vé của những tuổi nào sẽ đổi theo bảng mới?",
    "demo": "GV giao bản đầu giống nhau và phiếu yêu cầu cho từng em. Học sinh tự dự đoán, thực hiện và kiểm tra trước khi nhận phản hồi. Không dùng AI trong lượt đánh giá độc lập.",
-   "task": "Nhận bảng mới: tuổi bắt đầu hưởng vé nửa giá là 7 thay vì 6, dưới 7 miễn, từ 12 vẫn nguyên giá. Sửa và thêm ca sát mốc.",
+   "task": "Tự sửa chương trình bán vé 40.000 đồng. Theo bảng mới, dưới 7 tuổi miễn, từ 7 đến dưới 12 nửa giá, từ 12 nguyên giá. Thêm ca sát mốc, ghi dự đoán và kết quả chạy.",
+   "selfCheck": "Em đã tự áp dụng bảng giá mới và thử các tuổi sát mốc.",
    "criterion": "Tuổi 6 cho 0, 7 cho 20.000 và 12 vẫn 40.000; nộp mã, dự đoán và kết quả chạy cá nhân.",
    "materials": "Python 3; bảng giá 0/20.000/40.000 đồng; ca biên 5,6,11,12 và dữ liệu sai.",
    "support": "Thu bản làm đầu tiên và lời giải thích của từng em trước khi chữa bài. Ghi riêng phần tự làm và phần cần gợi ý."

@@ -1,0 +1,48 @@
+.extra-practice {
+  margin-top: 1rem;
+  border: 1px solid var(--line, var(--edge));
+  border-radius: 12px;
+  background: #f6f7ee;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.extra-practice summary {
+  cursor: pointer;
+  font-weight: 700;
+  padding: .75rem 1rem;
+  min-height: 44px;
+}
+.extra-practice > div { padding: 0 1rem 1rem; }
+.extra-practice small { color: var(--muted); }
+.extra-practice fieldset {
+  border: 0;
+  padding: 0;
+  margin: .5rem 0 0;
+  min-width: 0;
+}
+.extra-practice legend {
+  font-weight: 700;
+  padding: 0;
+  max-width: 100%;
+}
+.extra-practice button {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin-top: .6rem;
+  padding: .55rem .8rem;
+  text-align: left;
+  background: white;
+  border: 1px solid #859488;
+  border-radius: 8px;
+  font: inherit;
+  color: inherit;
+  overflow-wrap: anywhere;
+}
+.extra-practice .extra-read { width: fit-content; font-weight: 650; }
+.extra-practice button:hover { border-color: #305844; }
+.extra-practice [aria-pressed="true"] { background: #fff0d8; border: 2px solid #96632a; }
+.extra-practice [data-result="right"] [aria-pressed="true"] { background: #dff2df; border-color: #35704a; }
+.extra-practice p { margin: .75rem 0 0; }
+.extra-practice p:empty { display: none; }

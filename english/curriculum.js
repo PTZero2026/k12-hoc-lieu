@@ -1462,6 +1462,8 @@ const lessons = [
     ],
   ],
 ];
+// After the speaking model, each pair contains [English, Vietnamese].
+// The first is a verbatim listening clue, the second changes a detail for practice.
 const practice = [
   [
     [
@@ -1472,6 +1474,7 @@ const practice = [
       "👩 Mum",
       "Con gọi em bé bằng tiếng Anh nhé.",
       "Baby!",
+      ["Baby", "em bé"], ["Mum", "mẹ"],
     ],
     [
       "Hello! I’m Dad. Who is at the door?",
@@ -1481,6 +1484,7 @@ const practice = [
       "👶 Baby",
       "Con chào bố nhé.",
       "Hi, Dad!",
+      ["I’m Dad", "Bố đây."], ["I’m Mum.", "Mẹ đây."],
     ],
     [
       "Find the book.",
@@ -1490,6 +1494,7 @@ const practice = [
       "🎒 Bag",
       "Con gọi tên quyển sách nhé.",
       "A book!",
+      ["the book", "quyển sách"], ["the bag", "chiếc túi"],
     ],
     [
       "A pen, please.",
@@ -1499,6 +1504,7 @@ const practice = [
       "🎒 Bag",
       "Đến lượt con hỏi mượn bút.",
       "A pen, please.",
+      ["A pen", "một chiếc bút mực"], ["A pencil", "một chiếc bút chì"],
     ],
     [
       "I’m sad.",
@@ -1508,6 +1514,7 @@ const practice = [
       "😴 Sleepy",
       "Con nói bạn đang cảm thấy thế nào nhé.",
       "Sad.",
+      ["I’m sad", "Mình buồn."], ["I’m happy.", "Mình vui."],
     ],
     [
       "Play with me! Let’s play ball.",
@@ -1517,6 +1524,7 @@ const practice = [
       "🚂 Train",
       "Con mời một bạn cùng chơi nhé.",
       "Come play with me!",
+      ["play ball", "chơi bóng"], ["play with a train", "chơi với tàu hỏa"],
     ],
     [
       "An apple, please.",
@@ -1526,6 +1534,7 @@ const practice = [
       "🍐 Pear",
       "Con gọi tên quả vừa chọn.",
       "An apple!",
+      ["An apple", "một quả táo"], ["A banana", "một quả chuối"],
     ],
     [
       "Milk or water? I’d like milk, please.",
@@ -1535,6 +1544,7 @@ const practice = [
       "🧃 Juice",
       "Đến lượt con gọi đồ uống mình thích.",
       "Water, please.",
+      ["I’d like milk", "Mình muốn uống sữa."], ["I’d like water.", "Mình muốn uống nước."],
     ],
     [
       "Find the red hat.",
@@ -1544,6 +1554,7 @@ const practice = [
       "🔴👕 Red shirt",
       "Con nói màu của chiếc mũ nhé.",
       "Red!",
+      ["red hat", "mũ đỏ"], ["blue hat", "mũ xanh dương"],
     ],
     [
       "It’s rainy. Please find my boots.",
@@ -1553,6 +1564,7 @@ const practice = [
       "🧢 Cap",
       "Con gọi tên món đồ cho thỏ.",
       "Boots!",
+      ["boots", "đôi ủng"], ["shoes", "đôi giày"],
     ],
     [
       "Meow, meow! Find the cat.",
@@ -1562,6 +1574,7 @@ const practice = [
       "🦆 Duck",
       "Con gọi tên con vật nhé.",
       "Cat!",
+      ["the cat", "con mèo"], ["the duck", "con vịt"],
     ],
     [
       "Woof, woof! Am I a dog?",
@@ -1571,6 +1584,7 @@ const practice = [
       "🐮 Cow",
       "Con trả lời câu hỏi của bạn.",
       "Yes, a dog!",
+      ["a dog", "một chú chó"], ["a cow", "một con bò"],
     ],
     [
       "Go to the kitchen.",
@@ -1580,6 +1594,7 @@ const practice = [
       "🛁 Bathroom",
       "Con nói tên căn phòng.",
       "Kitchen!",
+      ["the kitchen", "nhà bếp"], ["the bedroom", "phòng ngủ"],
     ],
     [
       "My toy is under the table. Where is it?",
@@ -1589,6 +1604,7 @@ const practice = [
       "📦 In the box",
       "Con nói chỗ giấu đồ chơi nhé.",
       "Under the table.",
+      ["under the table", "dưới bàn"], ["on the table", "trên bàn"],
     ],
     [
       "Bread, please.",
@@ -1598,6 +1614,7 @@ const practice = [
       "🍌 Banana",
       "Con gọi món cho gấu nhé.",
       "Bread, please!",
+      ["Bread", "bánh mì"], ["Milk", "sữa"],
     ],
     [
       "The light is red. Stop!",
@@ -1607,6 +1624,7 @@ const practice = [
       "🟡 Yellow",
       "Con ra hiệu cho xe dừng nhé.",
       "Stop!",
+      ["red", "màu đỏ"], ["green", "màu xanh lá"],
     ],
     [
       "It’s rainy today.",
@@ -1616,6 +1634,7 @@ const practice = [
       "❄️ Snowy",
       "Con nói thời tiết hôm nay.",
       "It’s rainy.",
+      ["rainy", "có mưa"], ["snowy", "có tuyết rơi"],
     ],
     [
       "What’s the weather? I can see the sun!",
@@ -1625,6 +1644,7 @@ const practice = [
       "🌨️ Snowy",
       "Con trả lời bạn bằng tiếng Anh nhé.",
       "It’s sunny!",
+      ["the sun", "mặt trời"], ["the rain", "cơn mưa"],
     ],
     [
       "Clap your hands!",
@@ -1634,6 +1654,7 @@ const practice = [
       "🦘 Jump",
       "Con vỗ tay rồi nói tên động tác.",
       "Clap!",
+      ["Clap your hands", "Vỗ tay nào!"], ["Jump!", "Nhảy lên nào!"],
     ],
     [
       "What now? Let’s run!",
@@ -1643,6 +1664,7 @@ const practice = [
       "🧍 Stand",
       "Con hô một lệnh cho bạn làm theo.",
       "Run!",
+      ["Let’s run", "Cùng chạy nào!"], ["Let’s clap!", "Cùng vỗ tay nào!"],
     ],
     [
       "Ding, ding! Get on the bus.",
@@ -1652,6 +1674,7 @@ const practice = [
       "🚲 Bike",
       "Con gọi tên chiếc xe.",
       "Bus!",
+      ["the bus", "xe buýt"], ["the train", "tàu hỏa"],
     ],
     [
       "Beach or zoo? One ticket to the zoo, please.",
@@ -1661,6 +1684,7 @@ const practice = [
       "🏫 School",
       "Con tự gọi một vé đến nơi mình thích.",
       "Zoo, please.",
+      ["to the zoo", "đến sở thú"], ["to the beach", "đến bãi biển"],
     ],
     [
       "The dragon wants a banana.",
@@ -1670,6 +1694,7 @@ const practice = [
       "🥕 Carrot",
       "Con nói tên món vừa chọn.",
       "A banana.",
+      ["a banana", "một quả chuối"], ["a carrot", "một củ cà rốt"],
     ],
     [
       "Sleep or play? The dragon is sleepy.",
@@ -1679,6 +1704,7 @@ const practice = [
       "🪁 Kite",
       "Con chọn kết thúc cho rồng. Con muốn rồng ngủ hay chơi?",
       "Sleep, little dragon!",
+      ["sleepy", "buồn ngủ"], ["hungry", "đói bụng"],
     ],
   ],
   [
@@ -1690,6 +1716,7 @@ const practice = [
       "👦🪁 Brother with a kite",
       "Con giới thiệu người cầm diều.",
       "This is my sister.",
+      ["This is my sister. She has a kite", "Chị hoặc em gái của mình có diều."], ["My sister has a ball.", "Chị hoặc em gái của mình có bóng."],
     ],
     [
       "Who’s this? He’s my brother.",
@@ -1699,6 +1726,7 @@ const practice = [
       "👵 Grandma",
       "Con giới thiệu anh hoặc em trai trong tranh.",
       "This is my brother.",
+      ["my brother", "anh hoặc em trai của mình"], ["my sister", "chị hoặc em gái của mình"],
     ],
     [
       "Find the blue pencil.",
@@ -1708,6 +1736,7 @@ const practice = [
       "🔵🖊️ Blue pen",
       "Con nói tên món đồ.",
       "A blue pencil.",
+      ["blue pencil", "bút chì xanh dương"], ["blue pen", "bút mực xanh dương"],
     ],
     [
       "What do you need? A red pencil, please.",
@@ -1717,6 +1746,7 @@ const practice = [
       "🔴📕 Red book",
       "Giờ con hỏi mượn một chiếc bút màu khác.",
       "A blue pencil, please.",
+      ["A red pencil", "một chiếc bút chì đỏ"], ["a red book", "một quyển sách đỏ"],
     ],
     [
       "I’m Ben. I have a ball.",
@@ -1726,6 +1756,7 @@ const practice = [
       "🧸 Bear",
       "Con chào Ben nhé.",
       "Hi, Ben!",
+      ["a ball", "một quả bóng"], ["a bear", "một chú gấu"],
     ],
     [
       "What’s your name? My name is Lily.",
@@ -1735,6 +1766,7 @@ const practice = [
       "🌟 Tom",
       "Con tự giới thiệu rồi hỏi lại bạn.",
       "I’m Mai. What’s your name?",
+      ["My name is Lily", "Mình tên là Lily."], ["My name is Tom.", "Mình tên là Tom."],
     ],
     [
       "I have rice and an egg.",
@@ -1744,6 +1776,7 @@ const practice = [
       "🍞🥚 Bread and egg",
       "Con nói hai món trong khay.",
       "Rice and an egg.",
+      ["rice and an egg", "cơm và một quả trứng"], ["rice and fish", "cơm và cá"],
     ],
     [
       "What would you like? An egg for me, please.",
@@ -1753,6 +1786,7 @@ const practice = [
       "🥛 Milk",
       "Con tự gọi món ăn sáng mình thích.",
       "Bread, please.",
+      ["An egg for me", "Cho mình một quả trứng."], ["Bread for me, please.", "Cho mình bánh mì nhé."],
     ],
     [
       "Take the yellow socks.",
@@ -1762,6 +1796,7 @@ const practice = [
       "🟡👕 Yellow shirt",
       "Con nói tên món vừa lấy.",
       "Yellow socks.",
+      ["yellow socks", "tất vàng"], ["a yellow shirt", "áo vàng"],
     ],
     [
       "What’s in the bag? I packed a hat and a shirt.",
@@ -1771,6 +1806,7 @@ const practice = [
       "🧢🧦 Hat and socks",
       "Con kể hai món trong túi.",
       "A hat and a shirt.",
+      ["a hat and a shirt", "một chiếc mũ và một chiếc áo"], ["a hat and socks", "một chiếc mũ và tất"],
     ],
     [
       "It can swim. It says quack.",
@@ -1780,6 +1816,7 @@ const practice = [
       "🐔 Hen",
       "Con gọi tên rồi bắt chước tiếng con vật.",
       "A duck. Quack!",
+      ["It says quack", "Nó kêu cạp cạp."], ["It says meow.", "Nó kêu meo meo."],
     ],
     [
       "It has wings. It can fly.",
@@ -1789,6 +1826,7 @@ const practice = [
       "🐢 Turtle",
       "Con cho bạn một gợi ý về con vật.",
       "It can fly.",
+      ["It has wings", "Nó có cánh."], ["It has fins.", "Nó có vây."],
     ],
     [
       "The ball is on the bed.",
@@ -1798,6 +1836,7 @@ const practice = [
       "⚽🪑 Under the chair",
       "Con nói vị trí của bóng.",
       "On the bed.",
+      ["on the bed", "trên giường"], ["under the bed", "dưới gầm giường"],
     ],
     [
       "Where should the ball go? Put it in the box.",
@@ -1807,6 +1846,7 @@ const practice = [
       "🛏️ Bed",
       "Con chỉ chỗ cho gấu giấu bóng.",
       "In the box.",
+      ["in the box", "trong hộp"], ["on the box", "trên hộp"],
     ],
     [
       "Let’s go to the park. I want to play.",
@@ -1816,15 +1856,17 @@ const practice = [
       "🏫 School",
       "Con rủ bạn đi cùng.",
       "Let’s go to the park.",
+      ["to the park", "đến công viên"], ["to the shop", "đến cửa hàng"],
     ],
     [
       "Park or shop? I need to buy bread.",
-      "Con chọn nơi bán bánh mì.",
+      "Mua bánh mì thì đến đâu nhỉ?",
       "🏪 Shop",
       "🌳 Park",
       "🏖️ Beach",
       "Con rủ bạn đến nơi mình chọn.",
       "Let’s go to the shop.",
+      ["buy bread", "mua bánh mì"], ["eat bread", "ăn bánh mì"],
     ],
     [
       "Two red flowers.",
@@ -1834,6 +1876,7 @@ const practice = [
       "🌻🌻 Two yellow flowers",
       "Con đếm hoa bằng tiếng Anh.",
       "One, two!",
+      ["Two red flowers", "hai bông hoa đỏ"], ["Two yellow flowers", "hai bông hoa vàng"],
     ],
     [
       "Three flowers, please.",
@@ -1843,6 +1886,7 @@ const practice = [
       "🌷 One flower",
       "Đến lượt con hỏi xin số hoa mình muốn.",
       "Three flowers, please.",
+      ["Three flowers", "ba bông hoa"], ["Four flowers", "bốn bông hoa"],
     ],
     [
       "Kick the ball with your foot.",
@@ -1852,6 +1896,7 @@ const practice = [
       "👂 Ear",
       "Con hô động tác rồi làm thử.",
       "Kick the ball!",
+      ["with your foot", "bằng bàn chân"], ["with your hand", "bằng bàn tay"],
     ],
     [
       "What next? Jump, please!",
@@ -1861,6 +1906,7 @@ const practice = [
       "🏃 Run",
       "Con hô một động tác khác cho rối.",
       "Run!",
+      ["Jump", "nhảy lên"], ["Run", "chạy"],
     ],
     [
       "The bus is blue.",
@@ -1870,6 +1916,7 @@ const practice = [
       "🔵🚂 Blue train",
       "Con nói màu của xe.",
       "It’s blue.",
+      ["The bus is blue", "Xe buýt màu xanh dương."], ["The train is blue.", "Tàu hỏa màu xanh dương."],
     ],
     [
       "One ticket or two? Two friends are going.",
@@ -1879,6 +1926,7 @@ const practice = [
       "🎟️🎟️🎟️ Three tickets",
       "Con gọi đủ vé cho hai bạn.",
       "Two tickets, please.",
+      ["Two friends", "hai bạn"], ["Three friends", "ba bạn"],
     ],
     [
       "The egg is in the box.",
@@ -1888,6 +1936,7 @@ const practice = [
       "🎒 Bag",
       "Con nói mình vừa tìm thấy gì.",
       "An egg!",
+      ["in the box", "trong hộp"], ["in the basket", "trong giỏ"],
     ],
     [
       "What is it? It has feathers and can fly.",
@@ -1897,6 +1946,7 @@ const practice = [
       "🐢 Turtle",
       "Con gọi tên con vật và nói điều nó làm được.",
       "It’s a bird. It can fly.",
+      ["It has feathers", "Nó có lông vũ."], ["It has a shell.", "Nó có mai."],
     ],
   ],
   [
@@ -1908,6 +1958,7 @@ const practice = [
       "👵🔴 Grandma, red",
       "Con nói bánh dành cho ai.",
       "For Grandma.",
+      ["It’s Grandma’s birthday. She likes yellow", "Sinh nhật bà. Bà thích màu vàng."], ["Grandpa likes yellow.", "Ông thích màu vàng."],
     ],
     [
       "This card is for Dad. He likes football.",
@@ -1917,6 +1968,7 @@ const practice = [
       "👩⚽ Mum, football",
       "Con nói người nhận và điều người ấy thích.",
       "For Dad. He likes football.",
+      ["This card is for Dad. He likes football", "Dành cho bố. Bố thích bóng đá."], ["Dad likes music.", "Bố thích âm nhạc."],
     ],
     [
       "Close the door. Then clean the board.",
@@ -1926,6 +1978,7 @@ const practice = [
       "🪑 Chair",
       "Con nói việc cần làm sau.",
       "Clean the board.",
+      ["Close the door", "Đóng cửa lại."], ["Clean the board.", "Lau bảng."],
     ],
     [
       "Please pick up the pencils.",
@@ -1935,6 +1988,7 @@ const practice = [
       "🖊️ Pens",
       "Con nhờ bạn giúp một việc.",
       "Can you pick up the pencils?",
+      ["pick up the pencils", "nhặt những chiếc bút chì"], ["pick up the pens", "nhặt những chiếc bút mực"],
     ],
     [
       "May likes drawing. Tom likes dancing.",
@@ -1944,6 +1998,7 @@ const practice = [
       "🎵 Music",
       "Con nói về sở thích của Tom.",
       "Tom likes dancing.",
+      ["May likes drawing", "May thích vẽ."], ["May likes dancing.", "May thích nhảy múa."],
     ],
     [
       "Do you like drawing? No, I like music.",
@@ -1953,6 +2008,7 @@ const practice = [
       "⚽ Football",
       "Con rủ bạn cùng hát.",
       "Let’s sing!",
+      ["I like music", "Mình thích âm nhạc."], ["I like drawing.", "Mình thích vẽ."],
     ],
     [
       "Two bananas and one apple, please.",
@@ -1962,6 +2018,7 @@ const practice = [
       "🍐🍐🍎 Two pears, one apple",
       "Con nhắc lại đơn hàng.",
       "Two bananas and one apple.",
+      ["Two bananas and one apple", "hai quả chuối và một quả táo"], ["One banana and two apples", "một quả chuối và hai quả táo"],
     ],
     [
       "Sorry, no apples. We have pears and bananas.",
@@ -1971,6 +2028,7 @@ const practice = [
       "🍌 Bananas",
       "Con chọn một món còn bán và nói số lượng.",
       "Two pears, please.",
+      ["no apples", "không còn táo"], ["no pears", "không còn lê"],
     ],
     [
       "My jacket is green. It has two pockets.",
@@ -1980,6 +2038,7 @@ const practice = [
       "🔵② Blue, two pockets",
       "Con nói một dấu hiệu nhận ra áo.",
       "It has two pockets.",
+      ["My jacket is green. It has two pockets", "Áo khoác của mình màu xanh lá và có hai túi."], ["It has one pocket.", "Nó có một túi."],
     ],
     [
       "What colour is it? My bag is blue.",
@@ -1989,6 +2048,7 @@ const practice = [
       "🔴🎒 Red bag",
       "Con hỏi xem túi có đúng của bạn không.",
       "Is this yours?",
+      ["My bag is blue", "Túi của mình màu xanh dương."], ["My bag is green.", "Túi của mình màu xanh lá."],
     ],
     [
       "It has long ears and a short tail.",
@@ -1998,6 +2058,7 @@ const practice = [
       "🐘 Elephant",
       "Con nói một đặc điểm của thỏ.",
       "It has long ears.",
+      ["long ears and a short tail", "tai dài và đuôi ngắn"], ["short ears and a long tail", "tai ngắn và đuôi dài"],
     ],
     [
       "It’s small and green. It jumps into the pond.",
@@ -2007,15 +2068,17 @@ const practice = [
       "🐶 Dog",
       "Con cho bạn hai gợi ý để đoán con vật.",
       "It’s green. It can jump.",
+      ["jumps into the pond", "nhảy vào ao"], ["runs around the pond", "chạy quanh ao"],
     ],
     [
       "The lamp is next to the bed. The book is under the chair.",
-      "Quyển sách ở cạnh đồ vật nào, phía dưới?",
+      "Quyển sách nằm dưới vật nào?",
       "🪑 Chair",
       "🛏️ Bed",
       "🚪 Door",
       "Con nói vị trí của chiếc đèn.",
       "The lamp is next to the bed.",
+      ["under the chair", "dưới ghế"], ["next to the chair", "bên cạnh ghế"],
     ],
     [
       "Is it under the bed? No. It’s next to the door.",
@@ -2025,6 +2088,7 @@ const practice = [
       "🪑 Chair",
       "Con báo chỗ tìm thấy kho báu.",
       "It’s next to the door.",
+      ["next to the door", "bên cạnh cửa"], ["next to the bed", "bên cạnh giường"],
     ],
     [
       "Go straight. Turn left at the tree.",
@@ -2034,6 +2098,7 @@ const practice = [
       "⬆️ Straight",
       "Con chỉ đường bằng hai lệnh.",
       "Go straight. Turn left at the tree.",
+      ["Turn left", "Rẽ trái."], ["Turn right.", "Rẽ phải."],
     ],
     [
       "Walk straight to the shop. Then turn right.",
@@ -2043,6 +2108,7 @@ const practice = [
       "⬇️ Back",
       "Con chỉ đường cho bạn đưa thư.",
       "Go straight. Turn right.",
+      ["turn right", "rẽ phải"], ["go straight", "đi thẳng"],
     ],
     [
       "It’s windy and rainy. Wear something to stay dry.",
@@ -2052,6 +2118,7 @@ const practice = [
       "👒 Sun hat",
       "Con nói món mình chọn.",
       "A raincoat, please.",
+      ["stay dry", "giữ cho người khô ráo"], ["stay warm", "giữ ấm"],
     ],
     [
       "It’s sunny today. Tomorrow it will rain.",
@@ -2061,6 +2128,7 @@ const practice = [
       "🌨️ Snowy",
       "Con kể thời tiết cả hai ngày.",
       "It’s sunny today and rainy tomorrow.",
+      ["Tomorrow it will rain", "Ngày mai trời sẽ mưa."], ["It’s raining now.", "Bây giờ trời đang mưa."],
     ],
     [
       "I swim on Monday. I play ball on Friday.",
@@ -2070,6 +2138,7 @@ const practice = [
       "🎨 Draw",
       "Con nói lịch tập của Ben vào thứ Hai.",
       "He swims on Monday.",
+      ["I play ball on Friday", "Mình chơi bóng vào thứ Sáu."], ["I swim on Friday.", "Mình bơi vào thứ Sáu."],
     ],
     [
       "Can you play on Tuesday? I’m busy then. I’m free on Friday.",
@@ -2079,6 +2148,7 @@ const practice = [
       "🗓️ Monday",
       "Con từ chối lịch bận và đề nghị ngày khác.",
       "No. How about Friday?",
+      ["I’m free on Friday", "Mình rảnh vào thứ Sáu."], ["I’m busy on Friday.", "Mình bận vào thứ Sáu."],
     ],
     [
       "Pack a hat and a towel. Leave the boots.",
@@ -2088,6 +2158,7 @@ const practice = [
       "🧣 Towel",
       "Con nhắc lại hai món cần mang.",
       "A hat and a towel.",
+      ["Leave the boots", "Để đôi ủng ở nhà."], ["Pack the boots.", "Xếp đôi ủng vào hành lý."],
     ],
     [
       "We have a towel, but we forgot the hat.",
@@ -2097,6 +2168,7 @@ const practice = [
       "👟 Shoes",
       "Con nhờ bạn lấy món còn thiếu.",
       "A hat, please.",
+      ["we forgot the hat", "chúng mình quên mũ"], ["we forgot the towel", "chúng mình quên khăn"],
     ],
     [
       "First, cross the bridge. Then find the fox.",
@@ -2106,15 +2178,17 @@ const practice = [
       "🐻 Bear",
       "Con kể lại hai việc theo thứ tự.",
       "Cross the bridge. Then find the fox.",
+      ["Then find the fox", "Sau đó tìm cáo."], ["First find the fox.", "Tìm cáo trước."],
     ],
     [
       "The river is wide. Let’s make a bridge across it.",
-      "Con chọn phép thuật vừa nghe.",
+      "Các bạn định làm gì để qua sông?",
       "🌉 Bridge",
       "⛵ Boat",
       "🏰 Castle",
       "Con đề nghị cách giúp rối qua suối.",
       "Let’s make a bridge!",
+      ["make a bridge", "làm một cây cầu"], ["make a boat", "làm một con thuyền"],
     ],
   ],
   [
@@ -2126,6 +2200,7 @@ const practice = [
       "Mum",
       "Em sửa câu “Dad feeds the cat” như thế nào?",
       "Mai feeds the cat. Dad makes breakfast.",
+      ["Mai feeds the cat", "Mai cho mèo ăn."], ["Dad feeds the cat.", "Bố cho mèo ăn."],
     ],
     [
       "My aunt cooks at home. She makes vegetable soup.",
@@ -2135,6 +2210,7 @@ const practice = [
       "My cousin",
       "Em giới thiệu người nấu và món ăn rồi hỏi bạn một câu.",
       "My aunt makes soup. Who cooks at your home?",
+      ["My aunt cooks", "Cô, dì hoặc bác gái của mình nấu ăn."], ["My uncle cooks.", "Chú, cậu hoặc bác trai của mình nấu ăn."],
     ],
     [
       "Art club meets in Room Four after lunch. Bring a pencil.",
@@ -2144,15 +2220,17 @@ const practice = [
       "A ball",
       "Nhắn lại phòng, thời điểm và đồ cần mang.",
       "Meet in Room Four after lunch. Bring a pencil.",
+      ["Bring a pencil", "Mang theo một chiếc bút chì."], ["Bring a brush.", "Mang theo một cây cọ."],
     ],
     [
       "What’s inside? A ruler and two pens.",
-      "Chọn hộp bút vừa nghe.",
+      "Hộp bút có những đồ dùng nào?",
       "One ruler and two pens",
       "Two rulers and one pen",
       "One ruler and two pencils",
       "Em nói dấu hiệu giúp mình chọn đúng hộp.",
       "This one has two pens and a ruler.",
+      ["A ruler and two pens", "một cái thước và hai bút mực"], ["A ruler and two pencils", "một cái thước và hai bút chì"],
     ],
     [
       "Meet me at the gate. Oh, the gate is closed. Meet me by the tree.",
@@ -2162,6 +2240,7 @@ const practice = [
       "By the pool",
       "Em nhắn lại điểm hẹn và lý do đổi.",
       "Meet me by the tree because the gate is closed.",
+      ["Meet me by the tree", "Gặp mình bên cái cây nhé."], ["Meet me at the gate.", "Gặp mình ở cổng nhé."],
     ],
     [
       "Would you like to play tag? I don’t know how.",
@@ -2171,6 +2250,7 @@ const practice = [
       "Choose a team",
       "Em giải thích cách chơi đuổi bắt cho bạn mới.",
       "Run and gently touch a friend.",
+      ["I don’t know how", "Mình chưa biết cách chơi."], ["I know how to play.", "Mình biết cách chơi rồi."],
     ],
     [
       "Put yogurt in the bowl. Add the banana. Mix.",
@@ -2180,6 +2260,7 @@ const practice = [
       "Put yogurt in the bowl",
       "Em hướng dẫn bạn theo đúng thứ tự.",
       "First add yogurt, then banana. Finally, mix.",
+      ["Add the banana", "Cho chuối vào."], ["Add the yogurt.", "Cho sữa chua vào."],
     ],
     [
       "I ordered a sandwich and water. Did you say a sandwich and milk?",
@@ -2189,6 +2270,7 @@ const practice = [
       "Tea",
       "Em sửa đơn hàng cho đúng.",
       "Water, please. A sandwich and water.",
+      ["a sandwich and milk", "một bánh mì kẹp và sữa"], ["a sandwich and water", "một bánh mì kẹp và nước"],
     ],
     [
       "It’s cold in the morning, but warm after lunch.",
@@ -2198,6 +2280,7 @@ const practice = [
       "At dinner",
       "Em đề xuất một món đồ có thể cởi ra khi trời ấm.",
       "Take a jacket for the morning.",
+      ["cold in the morning", "lạnh vào buổi sáng"], ["warm in the morning", "ấm vào buổi sáng"],
     ],
     [
       "This shirt is too small. We have a larger one in blue.",
@@ -2207,6 +2290,7 @@ const practice = [
       "Just right",
       "Em hỏi đổi sang chiếc áo vừa hơn.",
       "Do you have a bigger shirt?",
+      ["too small", "quá nhỏ"], ["too large", "quá rộng"],
     ],
     [
       "The owl sleeps in the day and hunts at night.",
@@ -2216,6 +2300,7 @@ const practice = [
       "In the morning",
       "Em nói hai hoạt động khác nhau của cú.",
       "It sleeps in the day and hunts at night.",
+      ["hunts at night", "săn mồi vào ban đêm"], ["sleeps at night", "ngủ vào ban đêm"],
     ],
     [
       "The fruit bat eats fruit. It sleeps in the daytime.",
@@ -2225,6 +2310,7 @@ const practice = [
       "Fish",
       "Em làm phóng viên và giới thiệu hai điều về dơi.",
       "The bat eats fruit and sleeps in the day.",
+      ["eats fruit", "ăn trái cây"], ["eats fish", "ăn cá"],
     ],
     [
       "In my room, the clock is above the desk. In Ben’s room it is above the bed.",
@@ -2234,15 +2320,17 @@ const practice = [
       "Under the bed",
       "Em so sánh vị trí hai chiếc đồng hồ.",
       "Mine is above the desk. Ben’s is above the bed.",
+      ["above the bed", "phía trên giường"], ["above the desk", "phía trên bàn học"],
     ],
     [
       "Put the chair between the desk and the door. Under the desk? Is that right?",
-      "Bạn đã nghe sai vị trí nào?",
+      "Bạn hỏi lại vị trí nào vì nghe nhầm?",
       "Under the desk",
       "Near the door",
       "Between the desk and the door",
       "Em sửa lời bạn và nhắc đúng vị trí.",
       "Not under the desk. Put it between the desk and the door.",
+      ["Under the desk?", "Dưới bàn học à?"], ["Between the desks?", "Giữa các bàn học à?"],
     ],
     [
       "I’m turning the pages of a book. Please speak quietly. People are reading.",
@@ -2252,6 +2340,7 @@ const practice = [
       "Football pitch",
       "Em nêu nơi chốn và một manh mối.",
       "I think it’s a library because people are reading.",
+      ["People are reading", "Mọi người đang đọc sách."], ["People are running.", "Mọi người đang chạy."],
     ],
     [
       "The park is next to the school. Turn left at the shop.",
@@ -2261,6 +2350,7 @@ const practice = [
       "Cross the bridge",
       "Em hướng dẫn đường tới công viên.",
       "Turn left at the shop. The park is next to the school.",
+      ["Turn left at the shop", "Rẽ trái ở cửa hàng."], ["Turn right at the shop.", "Rẽ phải ở cửa hàng."],
     ],
     [
       "It was sunny. Now it’s windy and the sky is dark.",
@@ -2270,6 +2360,7 @@ const practice = [
       "Snowy",
       "Em kể thời tiết trước và bây giờ.",
       "It was sunny, but now it’s windy.",
+      ["Now it’s windy", "Bây giờ trời có gió."], ["It was windy.", "Trước đó trời có gió."],
     ],
     [
       "We planned to eat outside. It’s raining now. The hall is open.",
@@ -2279,6 +2370,7 @@ const practice = [
       "The playground",
       "Em đề xuất địa điểm ăn và giải thích.",
       "Let’s eat in the hall because it’s raining.",
+      ["The hall is open", "Hội trường đang mở cửa."], ["The hall is closed.", "Hội trường đang đóng cửa."],
     ],
     [
       "Red scored two. Blue scored one.",
@@ -2288,6 +2380,7 @@ const practice = [
       "Neither team",
       "Em thông báo tỉ số của hai đội.",
       "Red is ahead, two to one.",
+      ["Red scored two", "Đội đỏ ghi hai điểm."], ["Blue scored two.", "Đội xanh ghi hai điểm."],
     ],
     [
       "Stand behind the line. Throw the ball into the basket.",
@@ -2297,6 +2390,7 @@ const practice = [
       "On the bench",
       "Em làm trọng tài và nhắc hai luật.",
       "Stand behind the line. Throw the ball into the basket.",
+      ["behind the line", "phía sau vạch"], ["in front of the line", "phía trước vạch"],
     ],
     [
       "The train to the zoo leaves at ten. The train to the beach leaves at eleven.",
@@ -2306,6 +2400,7 @@ const practice = [
       "Twelve",
       "Em nói chuyến mình sẽ đi và giờ khởi hành.",
       "The train to the zoo leaves at ten.",
+      ["The train to the zoo leaves at ten", "Tàu đi sở thú khởi hành lúc 10 giờ."], ["The train to the zoo leaves at eleven.", "Tàu đi sở thú khởi hành lúc 11 giờ."],
     ],
     [
       "The bus leaves at nine. Wait at stop three.",
@@ -2315,6 +2410,7 @@ const practice = [
       "Stop two",
       "Em hỏi giờ rồi báo lại hai thông tin.",
       "What time does it leave? Nine, from stop three.",
+      ["stop three", "bến số ba"], ["at three", "lúc ba giờ"],
     ],
     [
       "First we saw wet footprints. Then we heard a splash. A frog jumped out.",
@@ -2324,6 +2420,7 @@ const practice = [
       "A frog jumping",
       "Em kể lại theo thứ tự.",
       "First we saw footprints, then we heard a splash.",
+      ["First we saw wet footprints", "Đầu tiên chúng mình thấy dấu chân ướt."], ["First we heard a splash.", "Đầu tiên chúng mình nghe tiếng nước bắn."],
     ],
     [
       "The dragon lost a key. The cat found it by the gate. Is this yours?",
@@ -2333,6 +2430,7 @@ const practice = [
       "The dog",
       "Em lồng tiếng cho mèo và rồng.",
       "Is this yours? Yes, thank you for finding my key!",
+      ["The cat found it", "Mèo tìm thấy nó."], ["The cat lost it.", "Mèo làm mất nó."],
     ],
   ],
   [
@@ -2344,6 +2442,7 @@ const practice = [
       "Neither parent",
       "Em giải thích bằng hai mốc giờ.",
       "Mum is free at four, but Dad can only come at five.",
+      ["Mum is free at four", "Mẹ rảnh lúc bốn giờ."], ["Mum is free at five.", "Mẹ rảnh lúc năm giờ."],
     ],
     [
       "I can wash the vegetables, but I can’t reach the plates.",
@@ -2353,6 +2452,7 @@ const practice = [
       "Cook the rice",
       "Em chia hai việc phù hợp cho hai người.",
       "You can wash the vegetables. I can get the plates.",
+      ["I can’t reach the plates", "Mình không với tới đĩa."], ["I can reach the plates.", "Mình với tới đĩa."],
     ],
     [
       "The science show was in Room Six. It’s now in the hall. The time is still two o’clock.",
@@ -2362,6 +2462,7 @@ const practice = [
       "Day",
       "Em báo lại địa điểm mới và giờ bắt đầu.",
       "The show is in the hall at two.",
+      ["It’s now in the hall", "Bây giờ buổi diễn ở hội trường."], ["It’s still in Room Six.", "Buổi diễn vẫn ở phòng sáu."],
     ],
     [
       "Draw a map and label two places.",
@@ -2371,6 +2472,7 @@ const practice = [
       "Four",
       "Em hỏi lại số lượng rồi nhắc cả nhiệm vụ.",
       "How many places? Draw a map and label two places.",
+      ["label two places", "ghi tên hai địa điểm"], ["draw two maps", "vẽ hai bản đồ"],
     ],
     [
       "Did you say fifteen? No, fifty. Bus fifty.",
@@ -2380,6 +2482,7 @@ const practice = [
       "55",
       "Em nói số xe để xác nhận với tài xế.",
       "Bus fifty, is that right?",
+      ["Bus fifty", "xe buýt số 50"], ["Bus fifteen", "xe buýt số 15"],
     ],
     [
       "I love football because we play outside. I like drawing because it’s quiet.",
@@ -2389,6 +2492,7 @@ const practice = [
       "It’s quick",
       "Em đề xuất cách dành thời gian cho cả hai sở thích.",
       "Let’s play outside first and draw later.",
+      ["because it’s quiet", "vì yên tĩnh"], ["because it’s quick", "vì nhanh"],
     ],
     [
       "We have soup and rice. The noodles are sold out. The soup has egg.",
@@ -2398,6 +2502,7 @@ const practice = [
       "Noodles",
       "Em tư vấn cho khách muốn ăn trứng và nói món đã hết.",
       "Try the soup. It has egg. The noodles are sold out.",
+      ["The soup has egg", "Súp có trứng."], ["The soup has no egg.", "Súp không có trứng."],
     ],
     [
       "Two bananas serve two people. Four people are coming.",
@@ -2407,15 +2512,17 @@ const practice = [
       "Eight",
       "Em giải thích cách đổi công thức.",
       "We need four bananas for four people.",
+      ["Two bananas serve two people", "Hai quả chuối đủ cho hai người."], ["Two bananas serve four people.", "Hai quả chuối đủ cho bốn người."],
     ],
     [
       "Mine has stripes, a hood and no pockets.",
       "Chiếc áo nào đúng?",
-      "Striped hood, no pockets",
-      "Striped hood, two pockets",
-      "Plain hood, no pockets",
+      "Stripes, hood, no pockets",
+      "Stripes, hood, two pockets",
+      "No stripes, hood, no pockets",
       "Em nói chi tiết giúp phân biệt hai áo gần giống.",
       "Mine has stripes and a hood, but no pockets.",
+      ["stripes, a hood and no pockets", "có sọc, có mũ trùm và không có túi"], ["stripes, a hood and two pockets", "có sọc, có mũ trùm và hai túi"],
     ],
     [
       "The blue coat is thick. The red one is thin. I need a warmer coat.",
@@ -2425,6 +2532,7 @@ const practice = [
       "Both equally warm",
       "Em hỏi đổi và giải thích lựa chọn.",
       "Could I try the blue coat? It’s thicker.",
+      ["The blue coat is thick", "Áo khoác xanh dày."], ["The blue coat is thin.", "Áo khoác xanh mỏng."],
     ],
     [
       "The leaves are gone. There are long ears behind the fence.",
@@ -2434,6 +2542,7 @@ const practice = [
       "Fish",
       "Em kể một chi tiết làm bằng chứng.",
       "I think it’s a rabbit because I see long ears.",
+      ["long ears", "đôi tai dài"], ["long wings", "đôi cánh dài"],
     ],
     [
       "One rabbit home is in the sun with no water. The other has shade and fresh water.",
@@ -2443,6 +2552,7 @@ const practice = [
       "Sun and no roof",
       "Em chọn chuồng và đề xuất một thứ có thể thêm.",
       "I’d choose the shady home and add a quiet corner.",
+      ["shade and fresh water", "bóng râm và nước sạch"], ["sun and no water", "nắng và không có nước"],
     ],
     [
       "Please put the keys on the shelf, not on the table. Leave the door closed.",
@@ -2452,6 +2562,7 @@ const practice = [
       "By the door",
       "Em để lại lời xác nhận hai việc.",
       "The keys are on the shelf and the door is closed.",
+      ["on the shelf", "trên kệ"], ["on the table", "trên bàn"],
     ],
     [
       "Leave your bag by the door. The bathroom is across from the kitchen.",
@@ -2461,6 +2572,7 @@ const practice = [
       "In the bathroom",
       "Em chỉ cho khách hai chỗ cần biết.",
       "Your bag goes by the door. The bathroom is across from the kitchen.",
+      ["by the door", "cạnh cửa ra vào"], ["across from the door", "đối diện cửa ra vào"],
     ],
     [
       "The library stop is closed. Get off at the park and walk back one block.",
@@ -2470,6 +2582,7 @@ const practice = [
       "The station",
       "Em hướng dẫn tiếp đoạn đường đi bộ.",
       "Get off at the park. Walk back one block.",
+      ["Get off at the park", "Xuống xe ở công viên."], ["Get on at the park.", "Lên xe ở công viên."],
     ],
     [
       "The bridge is closed. Walk past the school and turn at the bakery.",
@@ -2479,6 +2592,7 @@ const practice = [
       "The bakery",
       "Em chỉ đường vòng qua hai mốc.",
       "Walk past the school, then turn at the bakery.",
+      ["The bridge is closed", "Cầu đã đóng."], ["The bridge is open.", "Cầu đã mở."],
     ],
     [
       "The tall plant fell over. The small plant is fine.",
@@ -2488,6 +2602,7 @@ const practice = [
       "Both plants",
       "Em mô tả điều đã xảy ra và đề nghị giúp.",
       "The tall plant fell over. Let’s help it stand up.",
+      ["The tall plant fell over", "Cây cao bị đổ."], ["The short plant fell over.", "Cây thấp bị đổ."],
     ],
     [
       "It will be sunny in the morning. Strong winds will arrive after lunch.",
@@ -2497,6 +2612,7 @@ const practice = [
       "Both are equally calm",
       "Em đọc bản tin hai câu và khuyên lớp chọn giờ chơi.",
       "It will be windy later. Let’s play in the morning.",
+      ["Strong winds will arrive after lunch", "Sau bữa trưa sẽ có gió mạnh."], ["Strong winds will arrive before lunch.", "Trước bữa trưa sẽ có gió mạnh."],
     ],
     [
       "Blue was ahead, two to one. Red scored just before the end.",
@@ -2506,6 +2622,7 @@ const practice = [
       "3 – 1",
       "Em tường thuật sự thay đổi cuối trận.",
       "Red scored at the end, so it was a draw.",
+      ["Red scored just before the end", "Đội đỏ ghi thêm một bàn ngay trước khi hết giờ."], ["Blue scored just before the end.", "Đội xanh ghi thêm một bàn ngay trước khi hết giờ."],
     ],
     [
       "I kicked the ball in the last minute. I felt proud when we scored.",
@@ -2514,7 +2631,8 @@ const practice = [
       "Bored",
       "Worried",
       "Em giới thiệu lại pha bóng và cảm xúc của cầu thủ.",
-      "The player scored in the last minute and felt proud.",
+      "The player kicked the ball in the last minute and felt proud when the team scored.",
+      ["I felt proud", "Mình thấy tự hào."], ["I felt worried.", "Mình thấy lo."],
     ],
     [
       "The early bus is cheaper. The later bus has a stop by the lake.",
@@ -2524,6 +2642,7 @@ const practice = [
       "Neither bus",
       "Em giới thiệu chuyến phù hợp và lý do.",
       "Take the later bus because it stops by the lake.",
+      ["The later bus has a stop by the lake", "Chuyến sau có bến dừng bên hồ."], ["The earlier bus stops by the lake.", "Chuyến sớm hơn dừng bên hồ."],
     ],
     [
       "My suitcase is blue with a yellow star. This blue one has a red circle.",
@@ -2533,6 +2652,7 @@ const practice = [
       "Blue square",
       "Em lịch sự từ chối chiếc vali giao nhầm.",
       "Sorry, mine has a yellow star. Could you check again?",
+      ["a yellow star", "một ngôi sao vàng"], ["a red circle", "một vòng tròn đỏ"],
     ],
     [
       "I heard a roar. I think it was a dragon, but I only saw a shadow.",
@@ -2542,6 +2662,7 @@ const practice = [
       "A wing beating",
       "Em tách điều nghe thấy và điều phỏng đoán.",
       "I heard a roar, but I only think it was a dragon.",
+      ["I heard a roar", "Mình nghe tiếng gầm."], ["I heard a whisper.", "Mình nghe tiếng thì thầm."],
     ],
     [
       "The bridge disappeared. We have wood to build a raft, and a dragon that can fly.",
@@ -2551,6 +2672,7 @@ const practice = [
       "Call a train",
       "Em chọn một kết thúc rồi giải thích lý do.",
       "They built a raft because they had wood.",
+      ["wood to build a raft", "gỗ để đóng bè"], ["wood to build a bridge", "gỗ để bắc cầu"],
     ],
   ],
   [
@@ -2561,7 +2683,8 @@ const practice = [
       "Saturday morning",
       "Sunday evening",
       "Em giải thích lựa chọn dựa trên cả hai tin nhắn.",
-      "Sunday morning works because Grandpa is free then.",
+      "I work on Saturday morning, and Grandpa can only come before lunch on Sunday. Let’s meet on Sunday morning.",
+      ["before lunch on Sunday", "trước bữa trưa Chủ nhật"], ["after lunch on Sunday", "sau bữa trưa Chủ nhật"],
     ],
     [
       "We made paper boats as children. We sailed them on the village pond.",
@@ -2571,6 +2694,7 @@ const practice = [
       "Beach",
       "Em hỏi tiếp về kỷ niệm rồi kể lại hai chi tiết.",
       "Where did you sail them? Grandpa sailed paper boats on the pond.",
+      ["on the village pond", "trên ao làng"], ["on the river", "trên sông"],
     ],
     [
       "Each team has three minutes. Show one experiment. Questions come after the timer.",
@@ -2580,6 +2704,7 @@ const practice = [
       "During setup",
       "Em giải thích thứ tự buổi trình diễn.",
       "Show the experiment first, then take questions after the timer.",
+      ["Questions come after the timer", "Đặt câu hỏi sau khi hết giờ."], ["Questions come before the show.", "Đặt câu hỏi trước buổi diễn."],
     ],
     [
       "At first the dry paper boat floated. When the paper got wet, the boat sank.",
@@ -2589,15 +2714,17 @@ const practice = [
       "The boat dried",
       "Em mô tả thay đổi kèm một chi tiết quan sát.",
       "The dry boat floated, but the wet boat sank.",
+      ["the boat sank", "thuyền chìm"], ["the boat floated", "thuyền nổi"],
     ],
     [
-      "I waved, but Lin walked away. I didn’t see him. I was looking for my bag.",
+      "Ben said, “I waved, but Lin walked away.” Lin said, “I didn’t see him. I was looking for my bag.”",
       "Vì sao Lin đi tiếp?",
       "Looking for a bag",
       "Ignoring a rule",
       "Running for a bus",
       "Em kể câu chuyện từ hai góc nhìn.",
-      "He thought Lin ignored him, but Lin was looking for a bag.",
+      "Ben waved and saw Lin walk away. Lin didn’t see Ben because Lin was looking for a bag.",
+      ["looking for my bag", "đang tìm túi của mình"], ["looking for my friend", "đang tìm bạn của mình"],
     ],
     [
       "We want to keep our rules. Our little friends want a turn too.",
@@ -2607,6 +2734,7 @@ const practice = [
       "A shorter break",
       "Em đề xuất thử một luật cho cả hai nhóm.",
       "Could we try one round where everyone gets a turn?",
+      ["want a turn too", "cũng muốn được chơi một lượt"], ["want another ball", "muốn có thêm một quả bóng"],
     ],
     [
       "Soup is three coins, rice is two, and juice is four. You have five coins.",
@@ -2616,6 +2744,7 @@ const practice = [
       "Soup and juice",
       "Em đọc đơn hàng và tổng tiền.",
       "Soup and rice, please. That’s five coins.",
+      ["Soup is three coins, rice is two", "Súp giá ba xu, cơm giá hai xu."], ["Soup is two coins, rice is three.", "Súp giá hai xu, cơm giá ba xu."],
     ],
     [
       "Two soups and rice, please. There’s only one soup left. We still have noodles.",
@@ -2625,6 +2754,7 @@ const practice = [
       "Noodles",
       "Em báo món còn và đề nghị đổi một phần.",
       "We only have one soup. Would you like noodles instead?",
+      ["only one soup left", "chỉ còn một phần súp"], ["two soups left", "còn hai phần súp"],
     ],
     [
       "The green jacket keeps out rain. The grey one is lighter but gets wet.",
@@ -2633,7 +2763,8 @@ const practice = [
       "Grey jacket",
       "Either works equally well",
       "Em so sánh và giải thích lựa chọn.",
-      "I’d take the green jacket because it keeps me dry.",
+      "The grey jacket is lighter, but I’d take the green one because it keeps me dry.",
+      ["The green jacket keeps out rain", "Áo khoác xanh lá chắn mưa."], ["The grey jacket keeps out rain.", "Áo khoác xám chắn mưa."],
     ],
     [
       "A jacket with a star was found near the football pitch. Ask its owner for the colour.",
@@ -2643,6 +2774,7 @@ const practice = [
       "A stripe",
       "Em phát thông báo rồi hỏi một câu xác minh.",
       "We found a jacket with a star. What colour is yours?",
+      ["A jacket with a star", "áo khoác có ngôi sao"], ["a jacket with a stripe", "áo khoác có một sọc"],
     ],
     [
       "On Monday we saw two birds by the pond. On Friday we saw five. We don’t know why.",
@@ -2650,8 +2782,9 @@ const practice = [
       "More birds on Friday",
       "More birds on Monday",
       "No birds on Friday",
-      "Em báo thay đổi và cho biết điều chưa rõ.",
+      "Em nói số chim thay đổi thế nào và điều gì mình chưa biết.",
       "We saw five on Friday instead of two. We don’t know why.",
+      ["On Friday we saw five", "Thứ Sáu chúng mình thấy năm con."], ["On Monday we saw five.", "Thứ Hai chúng mình thấy năm con."],
     ],
     [
       "Birds are nesting near the bench. We still need somewhere to sit.",
@@ -2661,6 +2794,7 @@ const practice = [
       "More nests",
       "Em đề xuất một cách đáp ứng cả hai nhu cầu.",
       "Move the bench farther away so we can sit without disturbing the birds.",
+      ["somewhere to sit", "một chỗ để ngồi"], ["somewhere to play", "một chỗ để chơi"],
     ],
     [
       "I need light for drawing. I need a quiet corner to read.",
@@ -2670,6 +2804,7 @@ const practice = [
       "A large shelf",
       "Em bố trí hai chỗ và giải thích.",
       "Put the drawing desk by the window and the reading chair in a quiet corner.",
+      ["light for drawing", "ánh sáng để vẽ"], ["a quiet place for drawing", "chỗ yên tĩnh để vẽ"],
     ],
     [
       "What do we already have? We already have a desk, but the room is too dark to read. We can buy just one thing.",
@@ -2679,6 +2814,7 @@ const practice = [
       "A bookshelf",
       "Em đề xuất mua gì, đặt ở đâu và giải thích bằng một chi tiết vừa nghe.",
       "I’d put a lamp on the desk because the room is too dark to read.",
+      ["too dark to read", "tối quá, khó đọc sách"], ["too noisy to read", "ồn quá, khó đọc sách"],
     ],
     [
       "The path is too dark. There’s nowhere to park our bikes.",
@@ -2688,6 +2824,7 @@ const practice = [
       "Trees and benches",
       "Em tóm tắt ý kiến của hai cư dân.",
       "The path needs lights and cyclists need a place to park.",
+      ["nowhere to park our bikes", "không có chỗ đậu xe đạp"], ["nowhere to sit", "không có chỗ ngồi"],
     ],
     [
       "Cyclists need a rack near the shops. Walkers need a clear path to the gate.",
@@ -2697,6 +2834,7 @@ const practice = [
       "A wider shop",
       "Em thương lượng vị trí rồi nhắc lại thỏa thuận.",
       "So we agree to put the rack by the shop, away from the path.",
+      ["a clear path to the gate", "lối đi thông thoáng tới cổng"], ["a new gate", "một chiếc cổng mới"],
     ],
     [
       "Upstream the water is clear. Near the picnic area we found three empty bottles.",
@@ -2706,6 +2844,7 @@ const practice = [
       "Village gate",
       "Em đề xuất nơi dọn và nêu bằng chứng.",
       "Let’s clean the picnic area. We found three empty bottles there.",
+      ["Near the picnic area", "gần khu dã ngoại"], ["near the village gate", "gần cổng làng"],
     ],
     [
       "We checked the pond this morning. There were four plastic cups beside the water.",
@@ -2715,6 +2854,7 @@ const practice = [
       "Five birds",
       "Em đọc bản tin gồm nơi chốn, bằng chứng và lời mời.",
       "We found four cups at the pond. Please help us clean it.",
+      ["four plastic cups", "bốn cốc nhựa"], ["four plastic bottles", "bốn chai nhựa"],
     ],
     [
       "Sam starts fast. Jo runs at the same speed for longer.",
@@ -2723,7 +2863,8 @@ const practice = [
       "Sam",
       "Neither runner",
       "Em phân công cả hai và giải thích.",
-      "Sam can start fast, and Jo can keep going for longer.",
+      "I’d give Sam the short leg for a fast start. Jo can keep a steady pace for the long leg.",
+      ["Jo runs at the same speed for longer", "Jo giữ được tốc độ lâu hơn."], ["Sam runs at the same speed for longer.", "Sam giữ được tốc độ lâu hơn."],
     ],
     [
       "Blue led at first. The teams were close at the finish. Red won by one second.",
@@ -2733,6 +2874,7 @@ const practice = [
       "A draw",
       "Em cập nhật lời bình theo thứ tự diễn biến.",
       "Blue led at first, but Red won by one second.",
+      ["Red won by one second", "Đội đỏ thắng cách một giây."], ["Red won by one minute.", "Đội đỏ thắng cách một phút."],
     ],
     [
       "The ten o’clock train is cancelled. The bus leaves at ten fifteen and arrives at eleven. The next train arrives at noon.",
@@ -2742,6 +2884,7 @@ const practice = [
       "The cancelled train",
       "Em nhắn bạn phương án và giờ tới.",
       "Let’s take the bus. We’ll arrive at eleven.",
+      ["arrives at eleven", "đến nơi lúc 11 giờ"], ["leaves at eleven", "khởi hành lúc 11 giờ"],
     ],
     [
       "I’m going to the museum. I can’t use stairs. The east entrance has a lift.",
@@ -2751,6 +2894,7 @@ const practice = [
       "Roof entrance",
       "Em xác nhận điểm đến rồi chỉ lối có thang máy.",
       "Are you going to the museum? Use the lift at the east entrance.",
+      ["The east entrance has a lift", "Lối vào phía đông có thang máy."], ["The west entrance has a lift.", "Lối vào phía tây có thang máy."],
     ],
     [
       "The key was on the desk at nine. At ten I saw a cat push something shiny under the rug.",
@@ -2760,6 +2904,7 @@ const practice = [
       "By the door",
       "Em nêu một điều chắc chắn và một điều cần kiểm tra.",
       "The key was on the desk. We should check under the rug.",
+      ["under the rug", "dưới tấm thảm"], ["on the rug", "trên tấm thảm"],
     ],
     [
       "The key vanished after lunch. A muddy paw print led from the desk to the garden.",
@@ -2769,249 +2914,499 @@ const practice = [
       "A ringing bell",
       "Em kể một kết thúc cho câu chuyện và giải thích manh mối.",
       "I followed the paw print and found the key beside the dog.",
+      ["A muddy paw print", "dấu chân con vật dính bùn"], ["a muddy shoe print", "dấu giày dính bùn"],
     ],
   ],
 ];
+// One check per lesson. The second lesson revisits the recording with a new question.
+// Question, three options (answer first), clue, contrast, model and optional task translation.
 const checks = [
-  [
-    ["Mấy giờ bữa tối bắt đầu?", "Seven", "Six", "Eight"],
-    ["Câu lạc bộ họp ngày nào?", "Tuesday", "Thursday", "Friday"],
-    ["Bạn mới có sở thích gì?", "Drawing", "Cooking", "Singing"],
-    ["Món nào đã hết?", "Bread", "Rice", "Soup"],
-    [
-      "Khi nào cần áo khoác?",
-      "On the trip home",
-      "During the parade",
-      "Before breakfast",
+  [ // Lớp 6
+    [ // Bữa tối · Nghe hiểu
+      "Mấy giờ bữa tối bắt đầu?", "Seven", "Six", "Eight",
+      ["Dinner starts at seven", "Bữa tối bắt đầu lúc 7 giờ."], ["Dad gets home at seven.", "Bố về nhà lúc 7 giờ."],
+      "Dad gets home at six, and we eat at seven.",
     ],
-    ["Khi nào nên đến thăm cú?", "After sunset", "At noon", "At sunrise"],
-    [
-      "Cây nào đang cần tưới?",
-      "By the window",
-      "By the door",
-      "Both groups",
+    [ // Bữa tối · Phản hồi
+      "Bố về nhà mấy giờ?", "Six", "Seven", "Five",
+      ["Dad gets home at six", "Bố về đến nhà lúc 6 giờ."], ["Dad leaves at six.", "Bố rời nhà lúc 6 giờ."],
+      "We should set the table before dinner starts at seven.", "Khi nào nên dọn bàn ăn?",
     ],
-    ["Người tham gia cần mang gì?", "One book", "One ticket", "Two bags"],
-    [
-      "Kế hoạch trồng hạt chuyển sang lúc nào?",
-      "Before lunch",
-      "After lunch",
-      "After school",
+    [ // Câu lạc bộ · Nghe hiểu
+      "Câu lạc bộ họp ngày nào?", "Tuesday", "Thursday", "Friday",
+      ["on Tuesday", "vào thứ Ba"], ["on Thursday", "vào thứ Năm"],
+      "Chess club meets on Tuesday in room five.",
     ],
-    ["Các cầu thủ phải đến lúc nào?", "8:45", "9:00", "9:15"],
-    ["Vé hiện tại bao gồm nơi nào?", "Garden", "Tower", "Both places"],
-    ["Trong hộp có gì?", "Three bells", "Two stones", "Four keys"],
-  ],
-  [
-    [
-      "Nơi nào mở cửa khi dì có thể đi?",
-      "The park",
-      "The museum",
-      "Neither place",
+    [ // Câu lạc bộ · Phản hồi
+      "Câu lạc bộ cờ vua họp ở đâu?", "Room five", "Room four", "Room nine",
+      ["in room five", "ở phòng số 5"], ["at five", "lúc 5 giờ"],
+      "A new member should bring a pencil for the puzzle.", "Thành viên mới nên mang gì?",
     ],
-    [
-      "Nhóm chưa chuẩn bị phần nào?",
-      "Introduction",
-      "Poster",
-      "Pictures",
+    [ // Bạn mới · Nghe hiểu
+      "Bạn mới có sở thích gì?", "Drawing", "Cooking", "Singing",
+      ["I love drawing", "Mình thích vẽ."], ["I love singing.", "Mình thích hát."],
+      "The new student moved here last week and loves drawing.",
     ],
-    [
-      "Người kể ban đầu đã chờ ở đâu?",
-      "East gate",
-      "West gate",
-      "South gate",
+    [ // Bạn mới · Phản hồi
+      "Bạn ấy chuyển đến đây khi nào?", "Last week", "Yesterday", "Last month",
+      ["last week", "tuần trước"], ["last month", "tháng trước"],
+      "Would you like to draw with me at break time?", "Em sẽ rủ bạn mới tham gia cùng mình như thế nào?",
     ],
-    ["Bàn lớn còn trống ở đâu?", "Outside", "Inside", "Upstairs"],
-    [
-      "Ưu điểm nào thuộc về áo xanh?",
-      "Fits well",
-      "Costs less",
-      "Has no pockets",
+    [ // Gọi món · Nghe hiểu
+      "Món nào đã hết?", "Bread", "Rice", "Soup",
+      ["The bread is gone", "Bánh mì đã hết."], ["The rice is gone.", "Cơm đã hết."],
+      "There is vegetable soup, but there is no bread left.",
     ],
-    [
-      "Ngày nóng người chăm thú kiểm tra thêm lúc nào?",
-      "At noon",
-      "At dawn",
-      "At midnight",
+    [ // Gọi món · Phản hồi
+      "Món nào vẫn còn để ăn cùng súp?", "Rice", "Bread", "Noodles",
+      ["rice is available", "vẫn còn cơm"], ["rice is sold out", "đã hết cơm"],
+      "I can order rice with my soup instead of bread.", "Em có thể gọi món gì thay bánh mì?",
     ],
-    [
-      "Muốn đọc sách muộn thì dùng đèn ở đâu?",
-      "In the hall",
-      "In the kitchen",
-      "By the door",
+    [ // Ngày hội · Nghe hiểu
+      "Khi nào cần áo khoác?", "On the trip home", "During the parade", "Before breakfast",
+      ["for the trip home", "cho chuyến đi về nhà"], ["for the parade", "cho buổi diễu hành"],
+      "Wear a blue shirt for the parade and bring a jacket for the trip home.",
     ],
-    [
-      "Lúc 11 giờ, xe đạp có thể đi đường nào?",
-      "River path",
-      "Market Street",
-      "School lane",
+    [ // Ngày hội · Phản hồi
+      "Áo dùng lúc diễu hành có màu gì?", "Blue", "White", "Yellow",
+      ["a blue shirt", "một chiếc áo xanh dương"], ["a blue jacket", "một chiếc áo khoác xanh dương"],
+      "I need a blue shirt for the parade and a jacket for the trip home.", "Vì sao em cần mang hai món đồ?",
     ],
-    [
-      "Kế hoạch mới giao việc tưới cho ai?",
-      "Two students each day",
-      "One visitor",
-      "The whole class once a week",
+    [ // Trạm cứu hộ · Nghe hiểu
+      "Khi nào nên đến thăm cú?", "After sunset", "At noon", "At sunrise",
+      ["after sunset", "sau khi mặt trời lặn"], ["before sunset", "trước khi mặt trời lặn"],
+      "The owl sleeps during the day. Visitors should come quietly after sunset.",
     ],
-    [
-      "Việc nào vẫn diễn ra được hôm nay?",
-      "Passing practice indoors",
-      "The outdoor match",
-      "Playing on the wet pitch",
+    [ // Trạm cứu hộ · Phản hồi
+      "Ban ngày cú con làm gì?", "Sleeps", "Hunts", "Flies around",
+      ["sleeps during the day", "ngủ vào ban ngày"], ["sleeps at night", "ngủ vào ban đêm"],
+      "I would visit after sunset because the owl sleeps during the day.", "Em sẽ đến thăm lúc nào và vì sao?",
     ],
-    [
-      "Người mang hai túi sẽ dễ di chuyển ở đâu?",
-      "Aisle seat",
-      "Window seat",
-      "Both seats equally",
+    [ // Việc nhà · Nghe hiểu
+      "Cây nào đang cần tưới?", "By the window", "By the door", "Both groups",
+      ["The plants by the window need water", "cây bên cửa sổ cần nước"], ["The plants by the door need water.", "Cây bên cửa ra vào cần nước."],
+      "The plants by the window need water. The ones by the door are still wet.",
     ],
-    [
-      "Nina đã nghe thấy gì?",
-      "A dog barking",
-      "Footsteps",
-      "A window opening",
+    [ // Việc nhà · Phản hồi
+      "Vì sao cây bên cửa ra vào chưa cần tưới?", "They are still wet.", "They have no leaves.", "It is raining.",
+      ["The ones by the door are still wet", "cây bên cửa ra vào vẫn còn ướt"], ["The plants are dry.", "Cây đã khô."],
+      "I’ll water the plants by the window because the others are still wet.", "Những cây nào cần em chăm sóc?",
     ],
-  ],
-  [
-    [
-      "Đường đến trường ngày nay thay đổi thế nào?",
-      "Busier, with a bus",
-      "Quieter, without a bus",
-      "Closed to traffic",
+    [ // Đổi sách · Nghe hiểu
+      "Người tham gia cần mang gì?", "One book", "One ticket", "Two bags",
+      ["Bring one book", "Mang theo một quyển sách."], ["Bring two books.", "Mang theo hai quyển sách."],
+      "Bring one book to the park on Saturday. You can take another book home.",
     ],
-    ["Bao nhiêu bạn vắng lúc khảo sát?", "Five", "Ten", "Twelve"],
-    [
-      "Điều người chia sẻ ảnh chưa nhận ra là gì?",
-      "The friend wanted privacy",
-      "The photo was blurry",
-      "The photo was old",
+    [ // Đổi sách · Phản hồi
+      "Buổi đổi sách diễn ra vào ngày nào?", "Saturday", "Sunday", "Friday",
+      ["to the park on Saturday", "đến công viên vào thứ Bảy"], ["to the park on Sunday", "đến công viên vào Chủ nhật"],
+      "You bring one book and take a different one home.", "Buổi đổi sách diễn ra như thế nào?",
     ],
-    [
-      "Căng tin thay đổi điều gì?",
-      "Smaller first servings",
-      "No second servings",
-      "Larger trays",
+    [ // Bản tin mưa · Nghe hiểu
+      "Kế hoạch trồng hạt chuyển sang lúc nào?", "Before lunch", "After lunch", "After school",
+      ["plant seeds before lunch", "gieo hạt trước bữa trưa"], ["plant seeds after lunch", "gieo hạt sau bữa trưa"],
+      "It will rain after lunch, so we’ll plant seeds before lunch.",
     ],
-    [
-      "Điều học sinh lo lắng là gì?",
-      "Some sizes may run out",
-      "Prices may rise",
-      "Sports day may move",
+    [ // Bản tin mưa · Phản hồi
+      "Dự báo trời mưa lúc nào?", "After lunch", "Before lunch", "At breakfast",
+      ["rain after lunch", "mưa sau bữa trưa"], ["rain before lunch", "mưa trước bữa trưa"],
+      "Let’s plant the seeds before lunch because it will rain later.", "Em báo cho bạn kế hoạch mới.",
     ],
-    [
-      "Điều gì khiến hai lần đếm chim khó so sánh?",
-      "Different observation times",
-      "Different observers’ names",
-      "Different bird colours",
+    [ // Giải đấu · Nghe hiểu
+      "Các cầu thủ phải đến lúc nào?", "8:45", "9:00", "9:15",
+      ["fifteen minutes early", "sớm hơn 15 phút"], ["fifteen minutes late", "muộn hơn 15 phút"],
+      "The match starts at nine. Players must get there fifteen minutes early.",
     ],
-    [
-      "Ngoài việc tắt đèn, yếu tố nào đã thay đổi?",
-      "Warmer weather",
-      "Longer breaks",
-      "Higher prices",
+    [ // Giải đấu · Phản hồi
+      "Trận đầu bắt đầu lúc mấy giờ?", "9:00", "8:45", "9:15",
+      ["starts at nine", "bắt đầu lúc 9 giờ"], ["finishes at nine", "kết thúc lúc 9 giờ"],
+      "Players should arrive at eight forty-five, fifteen minutes before the match.", "Cầu thủ cần đến lúc mấy giờ?",
     ],
-    [
-      "Chủ cửa hàng muốn đặt lối qua đường ở đâu?",
-      "Near the corner",
-      "At the gate",
-      "By the river",
+    [ // Vé bảo tàng · Nghe hiểu
+      "Vé hiện tại bao gồm nơi nào?", "Garden", "Tower", "Both places",
+      ["includes the garden", "đã bao gồm khu vườn"], ["includes the tower", "đã bao gồm tòa tháp"],
+      "The ticket covers the garden. You need another ticket for the tower.",
     ],
-    [
-      "Có bằng chứng nào về dòng suối trước bão?",
-      "A photo",
-      "A water test",
-      "A map",
+    [ // Vé bảo tàng · Phản hồi
+      "Muốn vào tháp cần làm gì?", "Get a separate ticket", "Use the same ticket", "Wait for the garden to open",
+      ["a separate ticket", "một vé riêng"], ["a free ticket", "một vé miễn phí"],
+      "With this ticket, I can see the garden. The tower costs extra.", "Với tấm vé đang có, em được tham quan chỗ nào?",
     ],
-    [
-      "Lin có điểm mạnh nào?",
-      "Helping new players",
-      "Scoring often",
-      "Choosing pitches",
+    [ // Truyện chiếc hộp · Nghe hiểu
+      "Trong hộp có gì?", "Three bells", "Two stones", "Four keys",
+      ["three tiny bells", "ba chiếc chuông nhỏ"], ["three tiny keys", "ba chiếc chìa khóa nhỏ"],
+      "Jo lifted a box that rattled. She found three tiny bells inside.",
     ],
-    [
-      "Vì sao nhóm bỏ lỡ phần trưng bày cuối?",
-      "Their bus arrived late",
-      "The guide spoke quietly",
-      "The exhibit was cancelled",
-    ],
-    [
-      "Hai nhân chứng có lời kể khác nhau về vật gì?",
-      "A window",
-      "A clock",
-      "A door",
+    [ // Truyện chiếc hộp · Phản hồi
+      "Chiếc hộp phát ra tiếng khi nào?", "When Jo lifted it", "When Jo put it down", "Before Jo touched it",
+      ["when Jo lifted it", "khi Jo nhấc nó lên"], ["when Jo opened it", "khi Jo mở nó ra"],
+      "Jo heard a rattle when she lifted the box and found three little bells inside.", "Kể lại âm thanh Jo nghe thấy và thứ bạn ấy tìm được.",
     ],
   ],
-  [
-    [
-      "Phương án nào có chi phí ban đầu thấp hơn?",
-      "Repair",
-      "Replacement",
-      "Both cost the same",
+  [ // Lớp 7
+    [ // Lịch gia đình · Nghe hiểu
+      "Nơi nào mở cửa khi dì có thể đi?", "The park", "The museum", "Neither place",
+      ["the museum is closed then", "lúc đó bảo tàng đóng cửa"], ["The museum is open then.", "Lúc đó bảo tàng mở cửa."],
+      "My aunt is free on Sunday, but the museum is closed that day.",
     ],
-    [
-      "Ai đã tham gia thử nghiệm giờ vào học?",
-      "Volunteers",
-      "All pupils",
-      "Only teachers",
+    [ // Lịch gia đình · Phản hồi
+      "Dì rảnh vào ngày nào?", "Sunday", "Saturday", "Friday",
+      ["on Sunday", "vào Chủ nhật"], ["on Saturday", "vào thứ Bảy"],
+      "Let’s meet at the park on Sunday. My aunt is free then and the park is open.", "Chọn địa điểm và ngày để mọi người cùng đi được.",
     ],
-    [
-      "Lý do nhóm thứ hai cần phòng tập gấp là gì?",
-      "A performance tomorrow",
-      "An earlier booking",
-      "A broken stage",
+    [ // Làm việc nhóm · Nghe hiểu
+      "Nhóm chưa chuẩn bị phần nào?", "Introduction", "Poster", "Pictures",
+      ["nobody has practised the introduction", "chưa ai tập phần giới thiệu"], ["We have practised the introduction.", "Chúng mình đã tập phần giới thiệu."],
+      "Our poster is ready, but we still need to practise the introduction.",
     ],
-    [
-      "Điều kiện nào giúp cốc tái sử dụng tiết kiệm tiền?",
-      "Enough returns",
-      "Larger cups",
-      "Free drinks",
+    [ // Làm việc nhóm · Phản hồi
+      "Nhóm còn bao nhiêu phút?", "Ten", "Two", "Twenty",
+      ["ten minutes left", "còn lại mười phút"], ["ten minutes late", "trễ mười phút"],
+      "I’d spend seven minutes practising the introduction because it needs work. We could use the last three minutes to check the poster.", "Em chia thời gian còn lại thế nào?",
     ],
-    [
-      "Quảng cáo cung cấp thông tin về phần nào?",
-      "Packaging",
-      "Fabric",
-      "Factory power",
+    [ // Tin nhắn trễ · Nghe hiểu
+      "Người kể ban đầu đã chờ ở đâu?", "East gate", "West gate", "South gate",
+      ["I thought you meant the east gate", "Mình tưởng ý bạn là cổng đông."], ["I thought you meant the west gate.", "Mình tưởng ý bạn là cổng tây."],
+      "I waited at the east gate. Then I got a message about the west gate.",
     ],
-    [
-      "Ai có thể bị ảnh hưởng bởi đường đi mới?",
-      "Nesting birds",
-      "Shop owners",
-      "Bus drivers",
+    [ // Tin nhắn trễ · Phản hồi
+      "Tin nhắn nhắc đến cổng nào?", "West gate", "East gate", "North gate",
+      ["your message about the west gate", "tin nhắn của bạn về cổng tây"], ["your message about the south gate", "tin nhắn của bạn về cổng nam"],
+      "Sorry, I thought you meant the east gate. I only saw your message about the west gate later.", "Hãy lịch sự giải thích vì sao em hiểu nhầm.",
     ],
-    [
-      "Nhóm thanh thiếu niên cần địa điểm để làm gì?",
-      "Weekly rehearsal",
-      "Daily classes",
-      "Nightly games",
+    [ // Đặt bàn · Nghe hiểu
+      "Bàn lớn còn trống ở đâu?", "Outside", "Inside", "Upstairs",
+      ["one large table is free outside", "còn một bàn lớn ở ngoài trời"], ["One large table is free inside.", "Còn một bàn lớn ở trong nhà."],
+      "Two small tables are available inside. There is one large table outside.",
     ],
-    [
-      "Ngân sách đủ mua phương án nào sau đây?",
-      "Benches in three parks",
-      "Lights for three streets",
-      "Both lights and benches",
+    [ // Đặt bàn · Phản hồi
+      "Nhóm đi ăn có mấy người?", "Six", "Two", "One",
+      ["six of us", "nhóm có sáu người"], ["six tables", "sáu chiếc bàn"],
+      "Could we put the two small tables together? There are six of us and we’d like to sit together.", "Trước khi chọn bàn, em cần hỏi thêm điều gì?",
     ],
-    [
-      "Báo cáo xét mức trung bình trong bao lâu?",
-      "Twenty years",
-      "One week",
-      "Two months",
+    [ // Gian hàng cũ · Nghe hiểu
+      "Ưu điểm nào thuộc về áo xanh?", "Fits well", "Costs less", "Has no pockets",
+      ["fits well", "mặc vừa vặn"], ["is too tight", "mặc chật quá"],
+      "The red coat costs less. The blue one fits well and has a pocket.",
     ],
-    [
-      "Đội có thay đổi gì ngoài việc đổi huấn luyện viên?",
-      "Two experienced players joined",
-      "The pitch moved",
-      "The season shortened",
+    [ // Gian hàng cũ · Phản hồi
+      "Nếu chỉ xét giá tiền, áo nào rẻ hơn?", "The red coat", "The blue coat", "Both cost the same",
+      ["The red coat is cheaper", "Áo đỏ rẻ hơn."], ["The red coat is warmer.", "Áo đỏ ấm hơn."],
+      "The red coat is cheaper, but I’d choose the blue one. Its pocket would keep my bus pass handy.", "So sánh hai áo khi em đi xe buýt hằng ngày.",
     ],
-    [
-      "Hệ thống đặt chỗ có thể giúp gì?",
-      "Spread visitor arrivals",
-      "Build a wider road",
-      "Move the village",
+    [ // Chăm thú · Nghe hiểu
+      "Ngày nóng người chăm thú kiểm tra thêm lúc nào?", "At noon", "At dawn", "At midnight",
+      ["again at noon", "thêm một lần vào giữa trưa"], ["again at midnight", "thêm một lần vào nửa đêm"],
+      "The keeper changes the water twice a day. She checks it again at noon on hot days.",
     ],
-    [
-      "Điều gì hé lộ lá thư bị mất?",
-      "A second voice",
-      "A clock chime",
-      "The title",
+    [ // Chăm thú · Phản hồi
+      "Người chăm thú thường thay nước mấy lần mỗi ngày?", "Twice", "Once", "Three times",
+      ["twice a day", "hai lần mỗi ngày"], ["every two days", "hai ngày một lần"],
+      "She changes the water twice a day as usual. When it’s hot, she also checks it at noon.", "Thời tiết nóng làm công việc của cô thay đổi thế nào?",
+    ],
+    [ // Ở nhà bạn · Nghe hiểu
+      "Muốn đọc sách muộn thì dùng đèn ở đâu?", "In the hall", "In the kitchen", "By the door",
+      ["the lamp in the hall", "đèn ở hành lang"], ["the lamp by the door", "đèn bên cửa ra vào"],
+      "We leave our shoes by the door and use the hall lamp for late reading.",
+    ],
+    [ // Ở nhà bạn · Phản hồi
+      "Khách nên để giày ở đâu?", "By the door", "By the lamp", "In the bedroom",
+      ["shoes by the door", "giày bên cửa ra vào"], ["shoes in the hall", "giày ở hành lang"],
+      "Please leave your shoes by the door. If you want to read late, use the lamp in the hall.", "Giải thích hai quy tắc trong nhà cho khách.",
+    ],
+    [ // Ngày hội phố · Nghe hiểu
+      "Lúc 11 giờ, xe đạp có thể đi đường nào?", "River path", "Market Street", "School lane",
+      ["the river path", "đường ven sông"], ["the market road", "đường ra chợ"],
+      "The parade blocks Market Street until noon. Cyclists can use the river path.",
+    ],
+    [ // Ngày hội phố · Phản hồi
+      "Đoàn diễu hành chắn đường Market đến lúc nào?", "Noon", "Eleven", "Midnight",
+      ["until noon", "đến trưa"], ["after noon", "sau buổi trưa"],
+      "At eleven, take the river path. The parade is still blocking Market Street then.", "Chỉ đường cho người đi xe đạp lúc 11 giờ.",
+    ],
+    [ // Vườn trường · Nghe hiểu
+      "Kế hoạch mới giao việc tưới cho ai?", "Two students each day", "One visitor", "The whole class once a week",
+      ["two students will water them each day", "mỗi ngày hai bạn sẽ tưới nước"], ["Two students will water them each week.", "Mỗi tuần hai bạn sẽ tưới nước."],
+      "Our first seeds dried out. This time two students will water the seeds every day.",
+    ],
+    [ // Vườn trường · Phản hồi
+      "Lần trước hạt giống gặp vấn đề gì?", "They dried out.", "They washed away.", "Birds ate them.",
+      ["dried out during the holiday", "bị khô trong kỳ nghỉ"], ["washed away in the rain", "bị mưa cuốn trôi"],
+      "The seeds dried out over the holiday. To prevent that, two students will water them every day.", "Kể lại vấn đề cũ và cách làm mới.",
+    ],
+    [ // Trận đấu hoãn · Nghe hiểu
+      "Việc nào vẫn diễn ra được hôm nay?", "Passing practice indoors", "The outdoor match", "Playing on the wet pitch",
+      ["practise passing indoors", "tập chuyền bóng trong nhà"], ["play a match outdoors", "thi đấu ngoài trời"],
+      "The pitch is wet, so the match has to wait. We can still practise passing indoors.",
+    ],
+    [ // Trận đấu hoãn · Phản hồi
+      "Trận đấu được hoãn đến ngày nào?", "Friday", "Thursday", "Saturday",
+      ["until Friday", "đến thứ Sáu"], ["until Thursday", "đến thứ Năm"],
+      "We can’t play the match until Friday because the pitch is wet. Let’s practise passing indoors today.", "Báo cho đồng đội biết thay đổi của buổi tập và trận đấu.",
+    ],
+    [ // Chỗ ngồi · Nghe hiểu
+      "Người mang hai túi sẽ dễ di chuyển ở đâu?", "Aisle seat", "Window seat", "Both seats equally",
+      ["The aisle seat is easier", "ghế sát lối đi thuận tiện hơn"], ["The window seat is easier.", "Ghế sát cửa sổ thuận tiện hơn."],
+      "The window seat is quiet. The aisle seat is easier to use with two bags.",
+    ],
+    [ // Chỗ ngồi · Phản hồi
+      "Nếu muốn yên tĩnh, em chọn ghế nào?", "Window seat", "Aisle seat", "Both are noisy",
+      ["The window seat is quiet", "Ghế sát cửa sổ yên tĩnh."], ["The window seat is noisy.", "Ghế sát cửa sổ ồn ào."],
+      "I’d take the aisle seat with two bags. It’s easier to get up, even though the window seat is quieter.", "Chọn một ghế và giải thích dựa vào nhu cầu của hành khách.",
+    ],
+    [ // Truyện hai góc nhìn · Nghe hiểu
+      "Nina đã nghe thấy gì?", "A dog barking", "Footsteps", "A window opening",
+      ["heard a dog bark", "nghe thấy tiếng chó sủa"], ["heard footsteps", "nghe thấy tiếng bước chân"],
+      "Leo saw a shadow run away. Nina heard a dog bark before the lights went out.",
+    ],
+    [ // Truyện hai góc nhìn · Phản hồi
+      "Leo nhìn thấy điều gì?", "A running shadow", "A broken lamp", "An open window",
+      ["saw a shadow run away", "thấy một cái bóng chạy đi"], ["saw a dog run away", "thấy một con chó chạy đi"],
+      "Leo saw a shadow run away, and Nina heard a bark just before the lights went out. We don’t know if the shadow was the dog.", "Kể lại chuyện qua lời của cả Leo và Nina.",
+    ],
+  ],
+  [ // Lớp 8
+    [ // Ký ức gia đình · Nghe hiểu
+      "Đường đến trường ngày nay thay đổi thế nào?", "Busier, with a bus", "Quieter, without a bus", "Closed to traffic",
+      ["the road is busier, but there is a bus", "đường đông hơn nhưng đã có xe buýt"], ["The road is quieter now.", "Bây giờ đường vắng hơn."],
+      "Grandma walked to school with friends. The road is busier now and there is a bus.",
+    ],
+    [ // Ký ức gia đình · Phản hồi
+      "Ngày trước bà đi học bằng cách nào?", "On foot", "By bus", "By bike",
+      ["walking to school with friends", "đi bộ đến trường cùng bạn"], ["taking the bus with friends", "đi xe buýt cùng bạn"],
+      "Grandma walked with friends, while children today can take a bus on a busier road. Both journeys have their challenges. How long does each trip take?", "So sánh hai hành trình. Đừng vội kết luận cách nào tốt hơn.",
+    ],
+    [ // Khảo sát lớp · Nghe hiểu
+      "Bao nhiêu bạn vắng lúc khảo sát?", "Five", "Ten", "Twelve",
+      ["Five students were absent", "Năm bạn vắng mặt."], ["Five students chose music.", "Năm bạn chọn âm nhạc."],
+      "Twelve students chose music and ten chose art. Five students were absent.",
+    ],
+    [ // Khảo sát lớp · Phản hồi
+      "Môn nào được 12 bạn chọn?", "Music", "Art", "Neither subject",
+      ["Twelve students chose music", "Mười hai bạn chọn âm nhạc."], ["Ten students chose music.", "Mười bạn chọn âm nhạc."],
+      "Music leads by two votes among those who answered. Five people were absent, so the result could change. What would they choose?", "Lớp có thể kết luận gì từ những phiếu đã nhận?",
+    ],
+    [ // Lời xin lỗi · Nghe hiểu
+      "Điều người chia sẻ ảnh chưa nhận ra là gì?", "The friend wanted privacy", "The photo was blurry", "The photo was old",
+      ["keep it private", "giữ riêng bức ảnh"], ["share it publicly", "chia sẻ công khai bức ảnh"],
+      "The speaker liked the photo and shared it without realising the friend wanted privacy.",
+    ],
+    [ // Lời xin lỗi · Phản hồi
+      "Người kể nói mình chia sẻ ảnh vì lý do gì?", "They liked the photo.", "A friend asked them to.", "It was a class project.",
+      ["because I liked it", "vì mình thích bức ảnh đó"], ["because you asked me to", "vì bạn đã nhờ mình"],
+      "I know you liked the photo, but I wanted to keep it private. Could you take it down and ask me first next time?", "Đóng vai người bạn trong ảnh, nói cảm nhận và đề nghị cách khắc phục.",
+    ],
+    [ // Lãng phí thức ăn · Nghe hiểu
+      "Căng tin thay đổi điều gì?", "Smaller first servings", "No second servings", "Larger trays",
+      ["smaller first servings", "khẩu phần ban đầu nhỏ hơn"], ["larger first servings", "khẩu phần ban đầu lớn hơn"],
+      "The first servings were smaller, and students could ask for more.",
+    ],
+    [ // Lãng phí thức ăn · Phản hồi
+      "Sau thay đổi, lượng cơm thừa thế nào?", "There was less.", "There was more.", "It stayed the same.",
+      ["Less rice was left on trays", "Trên khay còn thừa ít cơm hơn."], ["More rice was left on trays.", "Trên khay còn thừa nhiều cơm hơn."],
+      "Smaller portions may have reduced waste because students could ask for more if needed. Less rice was left. Was the menu the same on both days?", "Nêu một lý do có thể giải thích việc cơm thừa ít đi.",
+    ],
+    [ // Tủ đồ dùng chung · Nghe hiểu
+      "Điều học sinh lo lắng là gì?", "Some sizes may run out", "Prices may rise", "Sports day may move",
+      ["the sizes will run out", "một số cỡ áo có thể hết"], ["the price will go up", "giá có thể tăng"],
+      "Borrowing uniforms saves money, but some students are worried that their sizes may run out.",
+    ],
+    [ // Tủ đồ dùng chung · Phản hồi
+      "Mượn đồng phục có lợi gì cho gia đình?", "It saves money.", "It saves travel time.", "It guarantees every size.",
+      ["save families money", "giúp các gia đình tiết kiệm tiền"], ["save families time", "giúp các gia đình tiết kiệm thời gian"],
+      "I’d allow one uniform per student first. Borrowing saves money, but some sizes may run out. Could we check how many people need each size?", "Đề xuất một quy tắc mượn công bằng.",
+    ],
+    [ // Theo dõi chim · Nghe hiểu
+      "Điều gì khiến hai lần đếm chim khó so sánh?", "Different observation times", "Different observers’ names", "Different bird colours",
+      ["twice as long", "lâu gấp đôi"], ["half as long", "lâu bằng một nửa"],
+      "We counted more birds this month, but we also observed them for twice as long.",
+    ],
+    [ // Theo dõi chim · Phản hồi
+      "Số chim đếm được tháng này thay đổi ra sao?", "It was higher.", "It was lower.", "It stayed the same.",
+      ["counted more birds", "đếm được nhiều chim hơn"], ["counted fewer birds", "đếm được ít chim hơn"],
+      "We spent twice as long watching this month. I’d compare counts over equal periods. Could we watch at the same time of day too?", "Cần làm gì để hai lần đếm có thể so sánh công bằng hơn?",
+    ],
+    [ // Tiết kiệm điện · Nghe hiểu
+      "Ngoài việc tắt đèn, yếu tố nào đã thay đổi?", "Warmer weather", "Longer breaks", "Higher prices",
+      ["the weather was also warmer", "thời tiết cũng ấm hơn"], ["The weather was colder.", "Thời tiết lạnh hơn."],
+      "We turned off unused lamps in March and the electricity bill fell.",
+    ],
+    [ // Tiết kiệm điện · Phản hồi
+      "Hóa đơn tiền điện thay đổi thế nào?", "It fell.", "It rose.", "It stayed the same.",
+      ["The electricity bill fell", "Tiền điện giảm."], ["The electricity bill rose.", "Tiền điện tăng."],
+      "Turning off lights may have cut electricity use. Warmer weather may also have reduced heating needs. Can we check how much electricity the heaters used?", "Đưa ra hai cách giải thích có thể có cho việc tiền điện giảm.",
+    ],
+    [ // Đường đến trường · Nghe hiểu
+      "Chủ cửa hàng muốn đặt lối qua đường ở đâu?", "Near the corner", "At the gate", "By the river",
+      ["nearer the corner", "gần góc đường hơn"], ["nearer the gate", "gần cổng hơn"],
+      "Parents want a crossing by the gate. Shop owners prefer a spot near the corner.",
+    ],
+    [ // Đường đến trường · Phản hồi
+      "Phụ huynh muốn đặt lối qua đường ở đâu?", "By the gate", "By the corner", "By the river",
+      ["by the gate", "cạnh cổng"], ["by the river", "cạnh sông"],
+      "Parents prefer the gate, while shop owners prefer the corner. Could we ask the school to check whether a spot between the two is safe?", "Tóm tắt hai ý kiến và đề xuất một cách dung hòa.",
+    ],
+    [ // Suối sau mưa · Nghe hiểu
+      "Có bằng chứng nào về dòng suối trước bão?", "A photo", "A water test", "A map",
+      ["A photo from the day before", "một tấm ảnh chụp hôm trước"], ["a photo taken after the storm", "một tấm ảnh chụp sau bão"],
+      "A photo shows clear water before the storm. The stream looked muddy afterwards.",
+    ],
+    [ // Suối sau mưa · Phản hồi
+      "Sau bão, nước suối trông thế nào?", "Muddy", "Clear", "Frozen",
+      ["muddy after the storm", "đục bùn sau cơn bão"], ["clear after the storm", "trong sau cơn bão"],
+      "The water looked muddy after the storm, while the earlier photo shows clear water. Were the photos and observations made at the same spot?", "Mô tả điều quan sát được và một điểm em cần kiểm tra.",
+    ],
+    [ // Đội trưởng · Nghe hiểu
+      "Lin có điểm mạnh nào?", "Helping new players", "Scoring often", "Choosing pitches",
+      ["helps new players understand the rules", "giúp người mới hiểu luật"], ["helps players score goals", "giúp người chơi ghi bàn"],
+      "Maya often scores, while Lin explains the rules to new players.",
+    ],
+    [ // Đội trưởng · Phản hồi
+      "Ai thường xuyên ghi bàn?", "Maya", "Lin", "Both equally often",
+      ["Maya scores often", "Maya thường ghi bàn."], ["Lin scores often.", "Lin thường ghi bàn."],
+      "I’d choose Lin because I value helping new teammates. Lin already explains the rules to them. How do the new players feel about that support?", "Chọn đội trưởng, nêu tiêu chí và dùng chi tiết vừa nghe để giải thích.",
+    ],
+    [ // Đánh giá chuyến đi · Nghe hiểu
+      "Vì sao nhóm bỏ lỡ phần trưng bày cuối?", "Their bus arrived late", "The guide spoke quietly", "The exhibit was cancelled",
+      ["the bus arrived late", "xe buýt đến muộn"], ["the bus left early", "xe buýt rời đi sớm"],
+      "The guide spoke clearly. We missed the last exhibit because the bus was late.",
+    ],
+    [ // Đánh giá chuyến đi · Phản hồi
+      "Điều gì được khen trong chuyến đi?", "The guide’s clear speech", "The bus schedule", "The final exhibit",
+      ["The guide spoke clearly", "Hướng dẫn viên nói rõ ràng."], ["The guide spoke too fast.", "Hướng dẫn viên nói quá nhanh."],
+      "The guide was clear, but we missed the last exhibit because the bus was late. Could we leave earlier next time to allow for delays?", "Nêu một điểm tốt, một điều chưa thuận lợi và một đề xuất.",
+    ],
+    [ // Nhân chứng · Nghe hiểu
+      "Hai nhân chứng có lời kể khác nhau về vật gì?", "A window", "A clock", "A door",
+      ["the window was open", "cửa sổ đang mở"], ["the door was open", "cửa ra vào đang mở"],
+      "The narrator said the window was open. A second witness said she closed it before leaving.",
+    ],
+    [ // Nhân chứng · Phản hồi
+      "Người thứ hai nói mình đóng cửa sổ vào lúc nào?", "Before leaving", "After coming back", "The next morning",
+      ["before leaving", "trước khi rời đi"], ["after returning", "sau khi quay lại"],
+      "The window could have been open at one time and closed later. What time did the narrator see it, and when did the second witness leave?", "Đặt câu hỏi để làm rõ thứ tự hai sự việc.",
+    ],
+  ],
+  [ // Lớp 9
+    [ // Quỹ gia đình · Nghe hiểu
+      "Phương án nào có chi phí ban đầu thấp hơn?", "Repair", "Replacement", "Both cost the same",
+      ["A repair costs less now", "Sửa chữa trước mắt tốn ít tiền hơn."], ["A replacement costs less now.", "Thay mới trước mắt tốn ít tiền hơn."],
+      "A repair is cheaper now. A replacement would use most of the budget.",
+    ],
+    [ // Quỹ gia đình · Phản hồi
+      "Điều gì người thợ chưa thể đảm bảo?", "How long the repair will last", "The cost of a replacement", "When the budget is approved",
+      ["cannot promise how long it will last", "không thể đảm bảo dùng được bao lâu"], ["can guarantee a year of use", "có thể đảm bảo dùng được một năm"],
+      "I’d ask about a warranty before deciding. Repair costs less now, but another breakdown could be expensive. If the repair has no guarantee, I’d compare replacement costs again.", "So sánh khoản tiền tiết kiệm trước mắt với điều còn chưa chắc chắn.",
+    ],
+    [ // Diễn đàn trường · Nghe hiểu
+      "Ai đã tham gia thử nghiệm giờ vào học?", "Volunteers", "All pupils", "Only teachers",
+      ["Only volunteers", "chỉ những người tự nguyện"], ["all pupils", "tất cả học sinh"],
+      "Only volunteers joined the trial of later starts, and the trial lasted one week.",
+    ],
+    [ // Diễn đàn trường · Phản hồi
+      "Thử nghiệm kéo dài bao lâu?", "One week", "One month", "One term",
+      ["lasted one week", "kéo dài một tuần"], ["started a week late", "bắt đầu muộn một tuần"],
+      "The volunteers liked the change, but one week may miss longer-term problems. I’d compare attendance and sleep over a term and ask students who didn’t volunteer too.", "Cần thêm bằng chứng gì trước khi đổi giờ học của toàn trường?",
+    ],
+    [ // Hòa giải · Nghe hiểu
+      "Lý do nhóm thứ hai cần phòng tập gấp là gì?", "A performance tomorrow", "An earlier booking", "A broken stage",
+      ["the other performs tomorrow", "nhóm kia biểu diễn ngày mai"], ["the other performed yesterday", "nhóm kia đã biểu diễn hôm qua"],
+      "One team booked the rehearsal slot first. The other has a performance tomorrow.",
+    ],
+    [ // Hòa giải · Phản hồi
+      "Nhóm thứ nhất dựa vào căn cứ nào để xin giữ phòng?", "It booked first.", "It performs tomorrow.", "It has more members.",
+      ["One booked first", "một nhóm đặt chỗ trước"], ["one performed first", "một nhóm biểu diễn trước"],
+      "I’d honour the first booking. The other team has an urgent need, so I’d ask whether the first team would agree to share the slot. If not, I’d help find another room.", "Đề xuất cách giải quyết công bằng, rồi trả lời một ý kiến phản đối.",
+    ],
+    [ // Căng tin xanh · Nghe hiểu
+      "Điều kiện nào giúp cốc tái sử dụng tiết kiệm tiền?", "Enough returns", "Larger cups", "Free drinks",
+      ["if enough students return them", "nếu có đủ học sinh trả lại cốc"], ["if enough students buy them", "nếu có đủ học sinh mua cốc"],
+      "Reusable cups cost more up front. They only save money if enough students return them.",
+    ],
+    [ // Căng tin xanh · Phản hồi
+      "So với cách cũ, chi phí ban đầu của cốc tái sử dụng ra sao?", "Higher", "Lower", "The same",
+      ["cost more at first", "ban đầu tốn nhiều tiền hơn"], ["cost less at first", "ban đầu tốn ít tiền hơn"],
+      "I’d test the cups for a month. Good return rates matter, but washing also costs money. I’d expand only if the total cost per drink falls below that of disposable cups.", "Lập kế hoạch thử và cho biết em sẽ dùng tiêu chí nào để kết luận.",
+    ],
+    [ // Thời trang · Nghe hiểu
+      "Quảng cáo cung cấp thông tin về phần nào?", "Packaging", "Fabric", "Factory power",
+      ["its packaging is recycled", "bao bì được làm từ vật liệu tái chế"], ["its fabric is recycled", "vải được làm từ vật liệu tái chế"],
+      "The advert mentions recycled packaging. It gives no information about the fabric.",
+    ],
+    [ // Thời trang · Phản hồi
+      "Quảng cáo thiếu thông tin về điều gì?", "The fabric", "The type of packaging mentioned", "Whether the item is a jacket",
+      ["nothing about the fabric", "không nói gì về vải"], ["nothing about the packaging", "không nói gì về bao bì"],
+      "I can confirm the advert mentions recycled packaging. That is a useful lead, but the advert alone proves nothing about the fabric. I’d check the materials label before judging the jacket.", "Phần nào trong lời quảng cáo có thể kiểm tra được? Còn thiếu bằng chứng nào?",
+    ],
+    [ // Sinh cảnh · Nghe hiểu
+      "Ai có thể bị ảnh hưởng bởi đường đi mới?", "Nesting birds", "Shop owners", "Bus drivers",
+      ["closer to nesting birds", "gần chim đang làm tổ hơn"], ["farther from nesting birds", "xa chim đang làm tổ hơn"],
+      "A new path would give visitors a view of the lake. It would bring them closer to nesting birds.",
+    ],
+    [ // Sinh cảnh · Phản hồi
+      "Lối đi mới có lợi gì cho khách?", "A view of the lake", "A shorter trip home", "A place to swim",
+      ["help visitors see the lake", "giúp khách nhìn thấy hồ"], ["help visitors cross the lake", "giúp khách qua hồ"],
+      "I’d route the path away from nesting birds. Visitors might lose a close view of the lake, so I’d add a viewing point at a distance.", "Bảo vệ phương án đường đi của em và thừa nhận một điểm bất lợi.",
+    ],
+    [ // Không gian chung · Nghe hiểu
+      "Nhóm thanh thiếu niên cần địa điểm để làm gì?", "Weekly rehearsal", "Daily classes", "Nightly games",
+      ["one rehearsal a week", "một buổi tập mỗi tuần"], ["one rehearsal a day", "một buổi tập mỗi ngày"],
+      "Residents want quiet evenings. The youth group needs to rehearse once a week after school.",
+    ],
+    [ // Không gian chung · Phản hồi
+      "Cư dân muốn giữ yên tĩnh vào lúc nào?", "In the evenings", "In the mornings", "At lunchtime",
+      ["quiet evenings", "những buổi tối yên tĩnh"], ["quiet mornings", "những buổi sáng yên tĩnh"],
+      "Could we try Wednesdays from four to five for a month? The group gets a weekly session and evenings stay quiet. Let’s meet on 30 April to review noise and attendance.", "Đề xuất lịch tập thử có tính đến cư dân và hẹn ngày đánh giá lại.",
+    ],
+    [ // Ngân sách phố · Nghe hiểu
+      "Ngân sách đủ mua phương án nào sau đây?", "Benches in three parks", "Lights for three streets", "Both lights and benches",
+      ["benches in three parks", "ghế dài ở ba công viên"], ["three benches in one park", "ba ghế dài trong một công viên"],
+      "The council can pay for lights on one street or benches in three parks. The two groups have different needs.",
+    ],
+    [ // Ngân sách phố · Phản hồi
+      "Nếu dùng tiền để lắp đèn, có thể lắp cho mấy con phố?", "One", "Two", "Three",
+      ["lights for one street", "đèn cho một con phố"], ["lights for three streets", "đèn cho ba con phố"],
+      "I’d prioritise lighting for night workers. That still leaves older residents without new seats, so I’d ask the council to consider benches in the next budget.", "Nêu lựa chọn ưu tiên và nhóm người còn chưa được đáp ứng.",
+    ],
+    [ // Dữ liệu khí hậu · Nghe hiểu
+      "Báo cáo xét mức trung bình trong bao lâu?", "Twenty years", "One week", "Two months",
+      ["over twenty years", "trong suốt hai mươi năm"], ["over twenty weeks", "trong suốt hai mươi tuần"],
+      "One unusually cool week made the news. The average over twenty years was warmer.",
+    ],
+    [ // Dữ liệu khí hậu · Phản hồi
+      "Tin nổi bật nói về khoảng thời gian ngắn nào?", "One week", "One year", "One month",
+      ["One unusually cool week", "một tuần mát bất thường"], ["one unusually cool year", "một năm mát bất thường"],
+      "A cool week can feel like evidence against warming, but it describes a much shorter period. A long-term average can rise even when some weeks are cool. I’d report both time spans.", "Giải thích vì sao một tuần mát và mức trung bình ấm hơn có thể cùng đúng.",
+    ],
+    [ // Dữ liệu thể thao · Nghe hiểu
+      "Đội có thay đổi gì ngoài việc đổi huấn luyện viên?", "Two experienced players joined", "The pitch moved", "The season shortened",
+      ["Two experienced players joined", "Hai cầu thủ giàu kinh nghiệm gia nhập đội."], ["Two experienced players left.", "Hai cầu thủ giàu kinh nghiệm rời đội."],
+      "The team won more games after changing coaches. Two experienced players joined at the same time.",
+    ],
+    [ // Dữ liệu thể thao · Phản hồi
+      "Kết quả nào được quan sát trực tiếp?", "More wins", "More games played", "Fewer injuries",
+      ["won more games", "thắng nhiều trận hơn"], ["played more games", "chơi nhiều trận hơn"],
+      "The team won more games. Coaching may have helped, but the new players may have helped too. I’d compare similar matches with and without those players before drawing a conclusion.", "Tách kết quả quan sát được khỏi những cách có thể giải thích kết quả ấy.",
+    ],
+    [ // Du lịch có trách nhiệm · Nghe hiểu
+      "Hệ thống đặt chỗ có thể giúp gì?", "Spread visitor arrivals", "Build a wider road", "Move the village",
+      ["spread arrivals", "phân bổ lượt khách đến vào các thời điểm khác nhau"], ["increase arrivals", "tăng số lượt khách đến"],
+      "Visitors bring income to the village. The narrow paths get crowded at weekends.",
+    ],
+    [ // Du lịch có trách nhiệm · Phản hồi
+      "Lối đi nhỏ thường đông vào lúc nào?", "At weekends", "Every morning", "On weekdays only",
+      ["weekend crowds", "đám đông cuối tuần"], ["weekday crowds", "đám đông vào các ngày trong tuần"],
+      "I’d try timed bookings at weekends. Shops might worry about lost income, so I’d compare crowding and sales with similar weekends before the trial.", "Đề xuất cách đón khách và cách đo xem phương án có hiệu quả không.",
+    ],
+    [ // Podcast cuối khóa · Nghe hiểu
+      "Điều gì hé lộ lá thư bị mất?", "A second voice", "A clock chime", "The title",
+      ["a second voice", "một giọng nói thứ hai"], ["a second letter", "một lá thư thứ hai"],
+      "A second voice reveals the missing letter. Listeners disagree about its author.",
+    ],
+    [ // Podcast cuối khóa · Phản hồi
+      "Người nghe còn bất đồng về điều gì?", "Who wrote the letter", "Whether there was a second voice", "How long the show lasted",
+      ["who wrote it", "ai đã viết lá thư"], ["who read it", "ai đã đọc lá thư"],
+      "In my ending, the second speaker wrote the letter and finally admits it. Another listener might think the speaker only found it. I chose the writer because that voice knows when to reveal the secret.", "Kể một kết thúc khác. Dùng một chi tiết để bảo vệ cách kể của em.",
     ],
   ],
 ];
@@ -3021,29 +3416,40 @@ function optionCard(text, g) {
   const at = text.indexOf(" ");
   return { art: text.slice(0, at), label: text.slice(at + 1) };
 }
-function activity(g, i) {
+function activity(g, i, draft) {
   if (g < 6) {
-    const [audio, question, a, b, c, speak, model] = practice[g][i];
+    const [audio, question, a, b, c, speak, model, clue, contrast] = practice[g][i];
     const options = [a, b, c].map((x) => optionCard(x, g));
-    return { audio, question, options, speak, model };
+    return { audio, question, options, speak, model, clue, contrast };
   }
-  const pair = Math.floor(i / 2);
-  const [question, ...answers] = checks[g - 6][pair];
-  const audio = lessons[g][pair * 2][3];
-  const speak =
-    i % 2
-      ? lessons[g][i][1]
-      : "Em kể lại bằng tiếng Anh hai chi tiết quan trọng vừa nghe.";
+  const englishPrompt = i % 2 === 1;
+  // A saved choice in an older reply lesson still refers to the first listening check.
+  const legacy = englishPrompt && draft?.answers?.length && !draft.replyCheck;
+  const group = checks[g - 6];
+  const [question, a, b, c, clue, contrast] = group[legacy ? i - 1 : i];
+  const [, , , , , , model, translation] = group[i];
   return {
-    audio,
+    audio: lessons[g][i - i % 2][3],
     question,
-    options: answers.map((x) => optionCard(x, g)),
-    speak,
-    model: "",
-    englishPrompt: !!(i % 2),
+    options: [a, b, c].map((x) => optionCard(x, g)),
+    speak: englishPrompt ? lessons[g][i][1] : "Em kể lại bằng tiếng Anh hai chi tiết quan trọng vừa nghe.",
+    model, clue, contrast, translation, englishPrompt,
   };
 }
 
+// Map each part of a clue back to its original playback line. Saved sentence numbers stay stable.
+function listeningFragments(audio, lines, phrase) {
+  const start = audio.indexOf(phrase);
+  if (start < 0) return lines.map(() => "");
+  const end = start + phrase.length;
+  let offset = 0;
+  return lines.map(line => {
+    const from = audio.indexOf(line, offset);
+    offset = from + line.length;
+    return audio.slice(Math.max(from, start), Math.min(offset, end));
+  });
+}
+
 if (typeof module !== "undefined" && module.exports) {
-  module.exports = { lessons, activity };
+  module.exports = { lessons, activity, listeningFragments };
 }

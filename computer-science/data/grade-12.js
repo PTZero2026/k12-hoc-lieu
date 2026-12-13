@@ -197,10 +197,56 @@ window.courses[12] = {
   "Đo và vận hành",
   "Đồ án và đánh giá cá nhân"
  ],
+ "topicPractice": [
+   {
+     "question": "Một người thử dừng 20 giây ở nút Trả. Dòng nào là quan sát có thể kiểm lại?",
+     "correct": "Bạn dừng 20 giây trước khi bấm Trả",
+     "other": "Bạn chắc chắn không thích trả máy",
+     "hint": "Em nhìn thấy hành động hay đã biết động cơ?",
+     "why": "Thời gian và thao tác có thể ghi lại. Muốn hiểu lý do, cần hỏi người thử."
+   },
+   {
+     "question": "Còn một buổi để cho người trực kiểm quy trình. Trang mượn đã chạy còn trang trả chưa xong. Ưu tiên gì?",
+     "correct": "Hoàn tất trả và kiểm lại trạng thái",
+     "other": "Thêm ba kiểu biểu đồ thống kê",
+     "hint": "Người trực cần thực hiện đủ chuỗi thao tác nào?",
+     "why": "Khi trả được thiết bị, người trực mới kiểm được cả chu trình và khả năng cho mượn tiếp."
+   },
+   {
+     "question": "Hai nút cùng ghi “Xác nhận” ở hai bước liên tiếp. Bạn thử không biết lúc nào lượt mượn thực sự được ghi. Nên thử cách nào?",
+     "correct": "Đặt tên từng nút theo việc nó làm",
+     "other": "Giữ nguyên chữ và tăng độ đậm",
+     "hint": "Bạn đang thiếu thông tin hay thiếu độ nổi bật?",
+     "why": "“Xem lại” và “Xác nhận mượn” giúp phân biệt hai tác động. Cần thử lại với người mới."
+   },
+   {
+     "question": "Cả hai thành viên đều sửa xong phần của mình nhưng chưa ai mượn rồi mở lại kho. Có đủ bằng chứng để chốt chức năng chưa?",
+     "correct": "Cần một lượt thử từ đầu đến cuối",
+     "other": "Đủ vì hai thẻ việc đã xong",
+     "hint": "Bằng chứng nào cho thấy hai phần đã chạy cùng nhau?",
+     "why": "Thử qua giao diện rồi đọc lại dữ liệu giúp kiểm cả mối nối giữa các phần."
+   },
+   {
+     "question": "Dữ liệu có 10 thiết bị, phục hồi được 10 hàng nhưng một mã bị lặp. Có thể công nhận phục hồi đủ chưa?",
+     "correct": "Cần đối chiếu từng mã và trạng thái",
+     "other": "Đủ vì cùng số dòng",
+     "hint": "Nếu một mã xuất hiện hai lần, mã nào có thể mất?",
+     "why": "Cùng số hàng vẫn có thể thiếu một thiết bị. So theo mã riêng rồi thử một lượt mượn và trả."
+   },
+   {
+     "question": "Người nhận chạy được bản mẫu nhưng không biết nó có phải bản đã kiểm hay không. Bổ sung gì vào tài liệu?",
+     "correct": "Mã phiên bản gắn với kết quả thử",
+     "other": "Ảnh nhóm chụp ngày bàn giao",
+     "hint": "Điều gì nối một lần chạy với một bản mã cụ thể?",
+     "why": "Cùng một mã phiên bản trên gói và báo cáo cho phép đối chiếu đúng kết quả đã ghi."
+   }
+ ],
  "lessons": [
   {
    "title": "Quan sát một quy trình trong trường",
-   "question": "Ở bàn mượn thiết bị, khâu nào khiến người mượn phải chờ hoặc hỏi lại?",
+   "question": "Trong một lượt đóng vai, người mượn chỉ vào D01 rồi chờ người trực tìm sổ để biết máy còn rảnh. Em ghi nhận điểm chờ nào?",
+   "example": "Ghi “người mượn chờ trong lúc người trực tìm trạng thái D01”. Đây là việc quan sát được. Muốn biết vì sao chậm, em cần hỏi thêm hoặc đo thời gian.",
+   "choiceHints": ["Màu tường không cho biết việc mượn bị chậm ở đâu. Hãy theo dõi người dùng đang làm bước nào.","Sở thích cá nhân chưa cho biết vấn đề của người mượn. Tìm việc em có thể nhìn thấy và ghi lại."],
    "demo": "GV mô phỏng ca mượn D01 bằng sổ giấy. Ghi thời gian, bước và điểm phải chờ, tách quan sát khỏi suy luận.",
    "task": "Một em làm người trực, một em mượn; em quan sát vẽ luồng hiện tại và đánh dấu hai điểm còn nghi vấn.",
    "criterion": "Sơ đồ hiện trạng có thứ tự, tác nhân và ít nhất một quan sát cụ thể cần kiểm chứng.",
@@ -210,6 +256,8 @@ window.courses[12] = {
   {
    "title": "Phỏng vấn hai vai trò",
    "question": "Người trực và người mượn có cùng định nghĩa “nhanh” không?",
+   "example": "Người mượn có thể muốn tìm thiết bị rảnh trong vài giây. Người trực lại muốn ghi xong cả lượt mượn thật nhanh. Hỏi riêng mỗi bên xem họ bắt đầu và kết thúc tính giờ ở đâu.",
+   "choiceHints": ["Người chưa từng dùng có thể góp ý cho bản mẫu nhưng chưa kể được cả hai phía của một lượt mượn thật.","Người vẽ biểu tượng có thể không trực tiếp mượn hay quản lý thiết bị. Tìm hai vai tham gia giao dịch."],
    "demo": "GV làm mẫu câu hỏi mở “Lần gần nhất em bị chậm ở bước nào?” rồi hỏi ví dụ. Dùng vai giả hoặc người đồng ý.",
    "task": "Phỏng vấn hai vai, ghi nguyên một phát biểu mỗi vai và mời họ xác nhận cách hiểu.",
    "criterion": "Hai quan điểm phân biệt được, mỗi nhu cầu có bối cảnh và bằng chứng gốc.",
@@ -219,6 +267,8 @@ window.courses[12] = {
   {
    "title": "Ghi một nhu cầu có bằng chứng",
    "question": "Câu “cần làm ứng dụng đẹp” có mô tả vấn đề có thể kiểm không?",
+   "example": "“Đẹp” khó kiểm nếu chưa có tiêu chí. Ví dụ “trong ba lượt đóng vai, cả ba người đều hỏi lại D01 còn rảnh không” mô tả được vấn đề và số lần xảy ra.",
+   "choiceHints": ["Muốn biết người dùng thích gì cần hỏi hoặc quan sát họ. Chữ “chắc chắn” chưa phải bằng chứng.","Nhiều màn hình là đề xuất cách làm. Tìm mô tả có hành vi cụ thể và số lượt quan sát."],
    "demo": "Đổi thành phát biểu người dùng – việc cần làm – trở ngại – bằng chứng. Ví dụ minh họa: tra thiết bị rảnh phải lật ba trang.",
    "task": "Viết hai nhu cầu, đánh dấu câu nào được người dùng xác nhận, câu nào còn là giả thuyết.",
    "criterion": "Có một nhu cầu đủ bốn thành phần, chỉ được quan sát hoặc lời xác nhận nâng đỡ.",
@@ -228,6 +278,8 @@ window.courses[12] = {
   {
    "title": "Xác định dữ liệu được phép dùng",
    "question": "Để biết thiết bị đang được mượn, có cần số điện thoại thật của học sinh không?",
+   "example": "Để thử chức năng này, mã giả D01 và trạng thái “đang mượn” đã đủ. Nếu cần phân biệt người mượn, dùng U01 hoặc U02 để giữ kín thông tin thật.",
+   "choiceHints": ["Số liên hệ không giúp xác định thiết bị đang rảnh hay bận. Em có thể dùng mã giả.","Nơi ở của học sinh không phục vụ việc tra cứu thiết bị. Chỉ giữ các trường cần cho bản thử."],
    "demo": "Lập bảng trường, mục đích, nguồn, quyền dùng, thời gian giữ. Bắt đầu bằng mã giả D01/U01.",
    "task": "Rà sáu trường dự kiến, bỏ trường thừa và thay giá trị nhận diện bằng mã thử.",
    "criterion": "Mỗi trường giữ lại phục vụ một thao tác rõ; tệp thử có thể chia cho nhóm bằng dữ liệu giả.",
@@ -237,6 +289,8 @@ window.courses[12] = {
   {
    "title": "Thống nhất thước đo kết quả",
    "question": "Nếu muốn giảm thời gian tìm thiết bị rảnh, đo từ lúc nào đến lúc nào?",
+   "example": "Bắt đầu khi người thử nhận yêu cầu tìm một thiết bị. Dừng khi bạn chỉ đúng thiết bị rảnh và đọc trạng thái. Dùng cùng hai mốc cho mọi lần đo.",
+   "choiceHints": ["Đếm màu không cho biết người thử chờ mấy giây. Chọn đại lượng có cùng đơn vị với mục tiêu.","Tên nơi lưu mã không phản ánh tốc độ thao tác. Hãy quan sát điểm đầu và cuối của lần tìm."],
    "demo": "Quy ước từ lúc nhận phiếu nhu cầu đến lúc chỉ đúng một thiết bị rảnh. Chọn trung vị của năm lượt dùng cùng bộ dữ liệu.",
    "task": "Lấy số liệu nền trên sổ giấy; chốt thêm tỷ lệ chọn đúng để không đánh đổi chính xác lấy tốc độ.",
    "criterion": "Thước đo có đơn vị, điểm đầu/cuối, số lượt và tiêu chí đúng do người dùng thống nhất.",
@@ -246,6 +300,8 @@ window.courses[12] = {
   {
    "title": "Viết hành trình người dùng",
    "question": "Hành trình người dùng có kết thúc ngay khi bấm “Mượn” không?",
+   "example": "Sau khi bấm, người mượn còn cần thấy yêu cầu đã được nhận hay bị từ chối. Với một lượt thành công, hiện tên thiết bị và trạng thái mới để người dùng tự đối chiếu.",
+   "retryHint": "Muốn mượn, trước tiên em phải tìm đúng món. Chỉ xác nhận sau khi biết món đó có sẵn.",
    "demo": "Vẽ bắt đầu tìm thiết bị, xem trạng thái, gửi, nhận xác nhận, sau đó trả và nhìn lại trạng thái.",
    "task": "Bạn thử đi theo sơ đồ ở ca thành công và ca hết đồ; khoanh nơi phải quyết định.",
    "criterion": "Sơ đồ cho thấy kết quả thực sự ở kho và phản hồi người dùng nhận được.",
@@ -254,7 +310,9 @@ window.courses[12] = {
   },
   {
    "title": "Chọn chức năng tối thiểu",
-   "question": "Trong một tuần thử nghiệm, nên giữ báo cáo màu hay luồng mượn–trả hoàn chỉnh?",
+   "question": "Trong một tuần thử, ưu tiên trang báo cáo nhiều màu hay chức năng mượn rồi trả được thiết bị?",
+   "example": "Giữ chức năng mượn và trả để người dùng làm trọn công việc chính. Sau đó dùng quan sát thực tế để quyết định cần thêm loại báo cáo nào.",
+   "choiceHints": ["Một mạng xã hội mở rộng phạm vi rất nhiều. Người dùng cần hoàn thành việc gì ngay trong buổi thử?","Hiệu ứng thay đổi hình thức. Hãy chọn chức năng giúp người mượn lấy được thiết bị và để lại bản ghi."],
    "demo": "Xếp yêu cầu theo giá trị cho nhu cầu đã xác nhận và công sức. Khoanh lát cắt nhỏ nhưng chạy được từ đầu đến cuối.",
    "task": "Nhóm chọn danh mục thiết bị, mượn và trả; đưa nhắc lịch tự động vào danh sách sau và giải thích.",
    "criterion": "Phạm vi có việc làm ngay, việc hoãn và một ca chứng minh sản phẩm tối thiểu có ích.",
@@ -264,6 +322,8 @@ window.courses[12] = {
   {
    "title": "Xác định yêu cầu tiếp cận",
    "question": "Chỉ tô xanh thiết bị còn rảnh có đủ cho bạn khó phân biệt màu không?",
+   "example": "Gắn chữ “Còn rảnh” cạnh dấu hiệu màu và kiểm bằng cách xem bản đen trắng. Như vậy người dùng vẫn nhận ra trạng thái ngay cả khi không thấy khác biệt màu sắc.",
+   "choiceHints": ["Nếu phải kéo bằng chuột thì người chỉ dùng bàn phím thao tác thế nào? Cần đi được tới từng nút bằng phím.","Màu riêng lẻ có thể khó nhận ra và không đảm bảo di chuyển được giữa các ô. Tìm cách thấy vị trí đang chọn."],
    "demo": "Thêm chữ “Còn/Đang mượn”, nhãn nút rõ và thứ tự tiêu điểm. Cho người dùng hoàn tất bằng bàn phím.",
    "task": "Cặp thử luồng chọn thiết bị–mượn–xác nhận chỉ bằng Tab và Enter trên bản mẫu.",
    "criterion": "Có tiêu chí quan sát được về nhãn, tiêu điểm và cách phân biệt trạng thái ngoài màu.",
@@ -273,6 +333,8 @@ window.courses[12] = {
   {
    "title": "Lập danh sách tình huống thất bại",
    "question": "Khi hai người cùng muốn mượn D01, tình huống nào phải được thiết kế từ trước?",
+   "example": "Nếu D01 chỉ có một chiếc, em cần dự kiến cách xử lý yêu cầu thứ hai và thông báo cho người chưa mượn được. Lượt đã nhận phải được giữ nguyên.",
+   "choiceHints": ["Đọc đúng hướng dẫn là hành vi bình thường. Đâu là lúc hệ thống không thể đáp ứng mọi yêu cầu?","Hiện tiêu đề chỉ cho biết trang đã mở. Tìm hoàn cảnh có hai yêu cầu cạnh tranh."],
    "demo": "GV lập bảng vấn đề, xác suất tượng trưng, tác động và cách phát hiện; thêm mất kết nối, dữ liệu thiếu.",
    "task": "Chọn ba tình huống thất bại, ghi kết quả hệ thống mong đợi và người cần được thông báo.",
    "criterion": "Mỗi tình huống có tiêu chí bảo toàn dữ liệu và phản hồi cụ thể.",
@@ -281,7 +343,9 @@ window.courses[12] = {
   },
   {
    "title": "Chốt tiêu chí nghiệm thu với người dùng",
-   "question": "Người dùng có thể ký nhận xét “dễ dùng” bằng phép thử nào?",
+   "question": "Làm thế nào kiểm được nhận xét “dễ dùng” về màn hình mượn?",
+   "example": "Cho bạn tìm D01 và hoàn tất mượn mà không nghe hướng dẫn từng nút. Ghi bạn có hoàn thành không, mất bao lâu và dừng ở bước nào.",
+   "choiceHints": ["“Thật hay” chưa xác định việc người thử cần làm. Tìm tiêu chí có kết quả quan sát được.","“Tuyệt vời” có thể khác nhau với mỗi người. Hãy chọn một thao tác với trạng thái cuối rõ ràng."],
    "demo": "Biến yêu cầu thành “cho trước – khi – thì”, chốt bộ thiết bị và điều kiện đo.",
    "task": "Đọc tiêu chí cho hai vai người dùng, sửa câu còn mơ hồ rồi lưu phiên bản đã thống nhất.",
    "criterion": "Biên bản có luồng mượn, ca thiết bị bận và thước đo cụ thể đã xác nhận.",
@@ -290,7 +354,9 @@ window.courses[12] = {
   },
   {
    "title": "Vẽ thành phần và luồng dữ liệu",
-   "question": "Khi D01 đổi từ còn sang đang mượn, thay đổi đi qua các thành phần nào?",
+   "question": "Khi D01 từ rảnh chuyển sang đang mượn, dữ liệu đi qua những phần nào?",
+   "example": "Người dùng gửi yêu cầu từ giao diện, phần xử lý xét tình trạng D01, kho lưu lượt mượn. Giao diện nhận kết quả rồi hiển thị trạng thái mới.",
+   "retryHint": "Bắt đầu ở nơi người dùng bấm. Kiểm yêu cầu trước khi thay đổi dữ liệu trong kho.",
    "demo": "Vẽ giao diện → xử lý nghiệp vụ → lưu trữ → phản hồi; ghi dữ liệu chuyển qua mỗi mũi tên.",
    "task": "Nhóm theo một lượt mượn và một lượt tra cứu; tô đậm nơi thay đổi trạng thái.",
    "criterion": "Sơ đồ tách đường đọc và ghi, chỉ ra thành phần quyết định điều kiện mượn.",
@@ -300,6 +366,8 @@ window.courses[12] = {
   {
    "title": "So hai phương án kiến trúc",
    "question": "Giữa sổ bảng tính có kiểm soát và web có kho dữ liệu, phương án nào phù hợp tuần thử?",
+   "example": "Nếu chỉ một người trực trong tuần thử, bảng tính có quy tắc nhập có thể đủ. Nếu cần nhiều người thao tác đồng thời, cân nhắc ứng dụng có kho chung và chi phí vận hành tương ứng.",
+   "choiceHints": ["Logo không cho biết cách lưu lượt mượn hay chi phí duy trì. Xem phương án nào đáp ứng điều kiện dùng thật.","Tên ngắn hay dài không quyết định số người có thể dùng cùng lúc. Xét yêu cầu công việc và nguồn lực."],
    "demo": "So hai phương án trên cùng tiêu chí: thời gian dựng, dùng đồng thời, sao lưu, khả năng bàn giao.",
    "task": "Lập bảng bằng chứng/giả định cho từng phương án, chọn và ghi điều kiện khiến quyết định thay đổi.",
    "criterion": "Lựa chọn gắn quy mô dự kiến và một rủi ro cụ thể, không chỉ sở thích công nghệ.",
@@ -309,6 +377,8 @@ window.courses[12] = {
   {
    "title": "Làm mẫu thao tác cốt lõi",
    "question": "Có thể thử thao tác cốt lõi trước khi hoàn thiện đăng nhập và báo cáo không?",
+   "example": "Có thể dựng ba thẻ giấy cho màn chọn thiết bị, xác nhận và kết quả. Cho bạn đi qua ba thẻ để xem có nhận đúng món và hiểu trạng thái không.",
+   "choiceHints": ["Màn chào chưa cho người thử mượn gì. Hãy chọn một thao tác tới được kết quả quan trọng.","Bảng màu có thể dùng khi thử độ dễ đọc. Ở đây cần kiểm công việc mượn thiết bị."],
    "demo": "Dùng mẫu giấy ba trạng thái: danh sách rảnh, xác nhận mượn, danh sách sau mượn.",
    "task": "Giao kịch bản cần D01 cho một bạn, chỉ đổi thẻ trạng thái khi bạn thực hiện đúng hành động.",
    "criterion": "Mẫu thể hiện cả trạng thái trước và sau, người dùng biết giao dịch đã xong.",
@@ -318,6 +388,8 @@ window.courses[12] = {
   {
    "title": "Thử mẫu với một bạn ngoài nhóm",
    "question": "Nếu bạn ngoài nhóm dừng ở màn xác nhận, đó là lỗi người dùng hay dấu hiệu cần quan sát?",
+   "example": "Ghi vị trí bạn dừng, thời gian chờ và lời bạn nói, sau đó hỏi “Bạn mong thấy gì tiếp theo?”. Quan sát này giúp kiểm xem nội dung hoặc nút xác nhận có khó hiểu không.",
+   "choiceHints": ["Nếu được chỉ sẵn, em khó biết chỗ nào tự dùng còn vướng. Hãy để bạn tự đi trước.","Tự làm hộ sẽ chỉ cho thấy tác giả biết cách dùng. Em cần quan sát thao tác của người mới."],
    "demo": "GV giao nhiệm vụ trung tính, ghi thao tác và thời gian, chỉ hỏi sau khi lượt dùng kết thúc.",
    "task": "Quan sát một lượt dùng mẫu, xin phép ghi nhận và kiểm lại diễn giải với bạn.",
    "criterion": "Có một quan sát nguyên văn hoặc dấu thời gian và một giả thuyết thiết kế tách biệt.",
@@ -326,7 +398,9 @@ window.courses[12] = {
   },
   {
    "title": "Ghi quyết định và lý do",
-   "question": "Vì sao nhóm thêm nhãn “Đang mượn” vào danh sách?",
+   "question": "Trong bản thử, bạn nhìn màu nhưng vẫn hỏi “máy này còn rảnh không?”. Vì sao nhóm thêm nhãn “Đang mượn”?",
+   "example": "Ghi quyết định dùng chữ kèm màu, lý do là bạn chưa hiểu màu và phương án đã cân nhắc là chỉ dùng màu. Lần thử sau cần xem bạn còn phải hỏi lại không.",
+   "choiceHints": ["Tên tệp giúp tìm bản lưu. Người đọc sau này còn cần hiểu vì sao chọn phương án ấy.","Ảnh cho thấy kết quả cuối. Hãy thêm lý do và phương án khác đã được cân nhắc."],
    "demo": "Lập nhật ký quyết định có bối cảnh, phương án, lựa chọn, bằng chứng và hệ quả.",
    "task": "Ghi một quyết định theo lượt thử vừa quan sát; bạn kiểm có thể tìm lại bằng chứng.",
    "criterion": "Một người mới đọc được lý do quyết định và biết khi nào cần xem xét lại.",
@@ -335,7 +409,9 @@ window.courses[12] = {
   },
   {
    "title": "Chia việc và người chịu trách nhiệm",
-   "question": "Thẻ việc “làm backend” đã đủ để biết hoàn thành chưa?",
+   "question": "Thẻ việc “làm phần xử lý phía sau giao diện” đã đủ rõ để giao cho một bạn chưa?",
+   "example": "Tách thành việc nhỏ, chẳng hạn “Lan lưu lượt mượn D01. Minh mở lại sổ để kiểm trạng thái”. Nhóm biết ai làm, ai kiểm và lúc nào có thể đánh dấu xong.",
+   "choiceHints": ["Màu thẻ có thể giúp phân nhóm nhưng chưa chỉ ra ai chịu trách nhiệm. Hãy tìm cả cách biết việc đã xong.","Số ghế không mô tả sản phẩm cần bàn giao. Cần người nhận việc và điều kiện hoàn thành."],
    "demo": "Chia thành nhiệm vụ có đầu ra nhỏ như lưu một lượt mượn, viết test thiết bị bận, hiển thị trạng thái.",
    "task": "Nhóm gán một người chịu trách nhiệm và một người kiểm cho từng việc, ghi phụ thuộc.",
    "criterion": "Mỗi thẻ có sản phẩm bàn giao, người chịu trách nhiệm và dấu hiệu hoàn thành.",
@@ -345,6 +421,8 @@ window.courses[12] = {
   {
    "title": "Dựng một lát cắt chạy từ giao diện đến lưu trữ",
    "question": "Bấm mượn rồi tải lại trang có còn thấy trạng thái mới không?",
+   "example": "Nếu đã lưu thành công, tải lại phải đọc được “đang mượn” từ kho. Nếu chỉ đổi chữ trên màn hình, trang mới có thể vẫn báo rảnh. Thử cả hai bước để phân biệt.",
+   "choiceHints": ["Màn hình tĩnh chưa gửi hay đọc dữ liệu nào. Em cần thấy thay đổi sau lần mở mới.","Đổi logo chỉ ở phần hiển thị. Chức năng nào phải dùng cả xử lý và lưu trữ?"],
    "demo": "GV lần một lát cắt: giao diện gửi D01 → kiểm còn → ghi lượt → xác nhận → đọc lại.",
    "task": "Nhóm làm một luồng chạy thật trên dữ liệu giả, tắt/mở hoặc tải lại để chứng minh đã lưu.",
    "criterion": "D01 đang mượn sau khi đọc lại; có bằng chứng ở cả giao diện và kho.",
@@ -354,6 +432,8 @@ window.courses[12] = {
   {
    "title": "Viết test cho lỗi tác động lớn",
    "question": "Lỗi hai người cùng mượn một thiết bị ảnh hưởng ai?",
+   "example": "Hai người đều trông đợi nhận D01, nhưng người trực chỉ có một máy để giao. Vì vậy cần kiểm số lượt còn hiệu lực sau cả hai yêu cầu.",
+   "choiceHints": ["Cả hai cùng thành công sẽ hứa giao một máy cho hai người. Đếm số thiết bị có thật.","D01 cần tiếp tục xuất hiện với trạng thái phù hợp. Hãy xem có mấy lượt mượn còn hiệu lực."],
    "demo": "Định nghĩa kỳ vọng chỉ một lượt hiệu lực, hai người đều nhận phản hồi phù hợp.",
    "task": "Tạo test trên cùng D01 còn rảnh với hai yêu cầu cạnh tranh, sau đó kiểm số lượt hiệu lực.",
    "criterion": "Test thất bại nếu sinh hai lượt hoặc thông báo thành công sai; ghi kết quả trên bản hiện hành.",
@@ -363,6 +443,8 @@ window.courses[12] = {
   {
    "title": "Duyệt mã và phần do AI gợi ý",
    "question": "Mã AI gợi ý đổi trạng thái trước khi ghi lượt. Nếu phần lưu thất bại sẽ còn gì?",
+   "example": "Nếu giao diện đã báo đang mượn mà kho không ghi được, người dùng và người trực có thể thấy hai trạng thái khác nhau. Thử trường hợp ghi thất bại rồi mở lại để đối chiếu.",
+   "choiceHints": ["Ít dòng hơn chưa nói có xử lý cả trường hợp lưu lỗi. Cần xem tác động và thử kết quả.","Lời đảm bảo chưa cho thấy dữ liệu sau khi chạy. Hãy dùng một ca do nhóm tự thiết kế để kiểm."],
    "demo": "Duyệt theo chuỗi điều kiện–ghi–phản hồi, so quy tắc nhất quán. Học sinh chú thích phần tự viết và phần được gợi ý.",
    "task": "Một em đọc thay đổi, em khác dùng ca lưu thất bại giả để kiểm, ghi lý do chấp nhận hoặc sửa.",
    "criterion": "Phiếu duyệt chỉ dòng logic, ca thử và quyết định; không dùng tuyên bố của AI làm bằng chứng.",
@@ -372,6 +454,8 @@ window.courses[12] = {
   {
    "title": "Đóng gói phiên bản thử",
    "question": "Một bạn khác có dựng được bản thử chỉ từ gói nhóm trao không?",
+   "example": "Cách kiểm đơn giản là đưa bản đã đánh số, hướng dẫn và dữ liệu giả cho bạn chưa tham gia. Nhờ bạn dựng lại và ghi chính xác bước phải hỏi thêm.",
+   "choiceHints": ["Ảnh cho thấy hình dáng sản phẩm nhưng không có các bước để chạy. Bạn mới cần những tệp và dữ liệu nào?","Một tên gọi không xác định được bản đã kiểm. Tìm cách để bạn khác chạy đúng phiên bản."],
    "demo": "Đóng gói phiên bản, dữ liệu khởi tạo giả, cách chạy, tài khoản thử và ca kiểm khói.",
    "task": "Đưa gói cho bạn ngoài nhóm mở theo hướng dẫn, ghi bước phải hỏi lại rồi sửa hướng dẫn.",
    "criterion": "Có mã phiên bản và một lượt dựng/chạy lại từ đầu thành công trên môi trường đã nêu.",
@@ -381,6 +465,8 @@ window.courses[12] = {
   {
    "title": "Chạy trên dữ liệu giả gần thực tế",
    "question": "Ba dòng dữ liệu đẹp có đại diện ngày cao điểm không?",
+   "example": "Ba dòng đều rảnh chưa thể hiện lúc nhiều người cùng mượn. Tạo dữ liệu giả có thiết bị bận, mã không tồn tại và nhiều yêu cầu gần nhau để xem cách xử lý.",
+   "choiceHints": ["Một trường hợp thuận lợi không bao quát ngày đông người. Tìm bộ có cả lúc không thể mượn.","Tên người thật không cần thiết cho phép thử. Giữ đặc điểm công việc, thay danh tính bằng mã giả."],
    "demo": "Tạo bộ giả có thiết bị bận, tên trùng, lượt trả muộn và danh sách dài gần quy mô đề xuất.",
    "task": "Chạy luồng tìm, mượn, trả trên bộ nhỏ rồi bộ lớn; ghi đầu vào và thời gian.",
    "criterion": "Báo được quy mô thử, ca đạt/chưa đạt và giới hạn đại diện của dữ liệu giả.",
@@ -390,6 +476,8 @@ window.courses[12] = {
   {
    "title": "Thu phản hồi có đồng ý",
    "question": "Thu ý kiến người dùng thế nào để người tham gia có quyền từ chối?",
+   "example": "Nói rõ mục đích, phần muốn lưu và ai được xem. Cho phép người thử từ chối hoặc dừng mà không bị bất lợi. Nếu họ chỉ đồng ý góp ý bằng lời, không chụp ảnh.",
+   "choiceHints": ["Việc đồng ý dùng thử không đồng nghĩa đồng ý công bố ảnh. Hỏi riêng trước khi lưu.","Chỉ thu phần cần thiết đã được đồng ý. Người tham gia cần có quyền lựa chọn ngay từ đầu."],
    "demo": "Nêu mục đích, nội dung ghi, thời gian giữ, người được xem. Có thể đóng vai nếu không có tình nguyện viên.",
    "task": "Mời thử một nhiệm vụ, xin đồng ý trước, ghi một góp ý ẩn danh và tách khỏi diễn giải.",
    "criterion": "Có xác nhận phù hợp và phản hồi gắn một thao tác; báo rõ khi dùng người đóng vai.",
@@ -399,6 +487,8 @@ window.courses[12] = {
   {
    "title": "Đo thước đo đã chốt",
    "question": "Kết quả đo mới có thể so với số nền nếu đổi cả bài và bộ dữ liệu không?",
+   "example": "Số nền là kết quả đo trước khi sửa. Nếu đổi cả nhiệm vụ lẫn dữ liệu, em chưa biết chênh lệch do thiết kế mới hay đề dễ hơn. Hãy thử lại với cùng yêu cầu và dữ liệu.",
+   "retryHint": "Tìm phần thời gian bớt đi. Lấy số giây ban đầu trừ số giây sau khi sửa.",
    "demo": "Giữ định nghĩa phép đo ở tiết 5, cùng năm nhiệm vụ và cách xác nhận câu trả lời.",
    "task": "Tính trung vị trước/sau và tỷ lệ chọn đúng, ghi rõ lượt bị gián đoạn.",
    "criterion": "Có bảng số thô, đơn vị, số lượt và kết luận trong phạm vi đã đo.",
@@ -408,6 +498,8 @@ window.courses[12] = {
   {
    "title": "Thử khôi phục sau sự cố",
    "question": "Nếu tệp thử đang dùng bị mất, có thật sự khôi phục được từ bản sao không?",
+   "example": "Khôi phục vào một nơi thử riêng, đối chiếu mã và trạng thái với bảng mẫu, rồi thử mượn và trả lại một thiết bị. Giữ nguyên dữ liệu đang sử dụng trong lúc thử.",
+   "choiceHints": ["Có tệp không bảo đảm đọc lại được. Em cần làm gì sau khi khôi phục để kiểm hệ thống?","Đổi tên không chứng minh kho còn đủ dữ liệu. Hãy kiểm vài bản ghi và một công việc thực tế."],
    "demo": "GV dùng thư mục phục hồi tách biệt. Ghi mốc sao lưu và số hàng kỳ vọng ở mốc đó.",
    "task": "Khôi phục vào kho thử mới, đếm bản ghi, chạy tra cứu và so một lượt mượn đã biết.",
    "criterion": "Ghi thời gian khôi phục, bản ghi còn/mất theo mốc; không tác động kho đang dùng.",
@@ -417,6 +509,8 @@ window.courses[12] = {
   {
    "title": "Lập danh mục việc phải sửa trước bàn giao",
    "question": "Một lỗi nhãn nút và lỗi tạo hai lượt mượn cùng D01, xử lý việc nào trước bàn giao?",
+   "example": "Nếu nhãn hơi dài nhưng vẫn đọc được, sửa lỗi cho mượn trùng trước vì có thể hứa giao cùng một thiết bị cho hai người. Sau khi sửa, thử lại cả lượt mượn bình thường.",
+   "choiceHints": ["Khác màu nhẹ ít ảnh hưởng hơn sự cố làm mất dữ liệu. Tìm lỗi có hậu quả lớn và lặp lại được.","Tên vẫn rõ thì người dùng còn hoàn thành được việc. Lỗi nào làm sai lệch sổ mượn?"],
    "demo": "GV xếp lỗi theo tác động đến nghiệp vụ, khả năng gặp, có cách giảm thiểu hay chưa.",
    "task": "Nhóm lập danh sách phải sửa, có thể hoãn, người phụ trách và ca xác nhận sửa xong.",
    "criterion": "Danh sách có thứ tự và lý do; lỗi ảnh hưởng nhất quán có ca kiểm bắt buộc.",
@@ -424,91 +518,110 @@ window.courses[12] = {
    "support": "Giữ bản sao thử riêng để diễn tập phục hồi."
   },
   {
-   "title": "Chốt người dùng và tiêu chí thành công",
-   "question": "Người dùng cần nhìn thấy điều gì để biết sản phẩm đã làm đúng việc?",
+   "title": "Chốt nhu cầu mượn thiết bị",
+   "question": "Ở lần quan sát đầu, người trực mất thời gian nhất ở đâu?",
+   "starter": "Mở ghi chép cũ, chọn một việc có dấu hiệu quan sát được. Nhờ người trực hoặc bạn đóng vai xác nhận điều cần cải thiện.",
    "demo": "GV đóng vai người dùng, đưa một trường hợp thành công và một trường hợp dễ nhầm. Cả lớp chuyển mong muốn thành dấu hiệu quan sát được.",
    "task": "Với bài toán thiết bị trường, mang lại bằng chứng đã thu ở tiết 1–5. Đọc lại cho người trực hoặc người đóng vai để chốt phạm vi nghiệm thu.",
+   "selfCheck": "Em đã xác nhận với người trực việc cần làm và cách kiểm tra kết quả.",
    "criterion": "Có yêu cầu thật hoặc mô phỏng ghi rõ nguồn, người dùng xác nhận và tiêu chí có thể thử.",
    "materials": "Đồ án mẫu quản lý thiết bị dùng chung; người dùng tình nguyện hoặc đóng vai.",
    "support": "Mỗi em giữ một bằng chứng quyết định do mình phụ trách."
   },
   {
-   "title": "Phác thảo cá nhân và đọc thử",
-   "question": "Nếu chỉ đưa bản phác cho bạn, chỗ nào bạn sẽ phải đoán?",
+   "title": "Phác hành trình người mượn",
+   "question": "Người mượn nhìn vào đâu để biết yêu cầu đã được ghi?",
+   "starter": "Vẽ ba khung tìm, chọn và nhận kết quả. Dùng mũi tên đánh dấu lúc đọc kho và lúc ghi lượt.",
    "demo": "Mỗi em phác riêng trước khi trao đổi. Người đọc chỉ theo dấu trên bản, tác giả ghi lại điểm người đọc cần hỏi.",
    "task": "Mỗi em phác hành trình mượn một thiết bị, đánh dấu chỗ cần đọc, ghi và nhận xác nhận. Cho bạn đi theo bản phác.",
+   "selfCheck": "Em đã chỉ một chỗ người mượn có thể gặp khó và phản hồi họ cần thấy.",
    "criterion": "Nhận diện được một chỗ có thể dừng hoặc thất bại, có cách phản hồi cho người dùng.",
    "materials": "Đồ án mẫu quản lý thiết bị dùng chung; người dùng tình nguyện hoặc đóng vai.",
    "support": "Mỗi em giữ một bằng chứng quyết định do mình phụ trách."
   },
   {
-   "title": "Làm bản đầu cho một trường hợp",
-   "question": "Trường hợp nhỏ nhất nào cho thấy ý tưởng có thể hoạt động?",
+   "title": "Lưu lượt mượn đầu tiên",
+   "question": "Khi U01 mượn D01, bản ghi nào phải khác đi sau khi mở lại?",
+   "starter": "Chép trạng thái ban đầu vào bảng. Chỉ làm một lượt mượn rồi ghi mã phiên bản và kết quả thực tế.",
    "demo": "Chốt đầu vào và kết quả dự kiến trước khi tạo bản đầu. Chạy một lượt rồi đối chiếu từng bước.",
    "task": "Đóng băng bản đầu nhỏ nhất cho D01 đang rảnh và U01 cần mượn, ghi trạng thái kho trước và sau.",
+   "selfCheck": "Em đã mở lại bản thử và kiểm tra lượt mượn đầu tiên.",
    "criterion": "Có bản chạy được, một lượt mượn đúng đối tượng và dữ liệu vẫn còn sau khi mở lại.",
    "materials": "Đồ án mẫu quản lý thiết bị dùng chung; người dùng tình nguyện hoặc đóng vai.",
    "support": "Mỗi em giữ một bằng chứng quyết định do mình phụ trách."
   },
   {
-   "title": "Hoàn thiện luồng chính",
-   "question": "Hai phần làm riêng đã nối thành một lượt dùng trọn vẹn chưa?",
+   "title": "Kết nối tìm, mượn và trả",
+   "question": "Sau khi trả, làm sao biết kho và giao diện đều đã cập nhật?",
+   "starter": "Chọn một mã thiết bị để theo từ đầu đến cuối. Chụp lại bằng dữ liệu giả hoặc ghi từng trạng thái vào bảng.",
    "demo": "GV cho một em làm người dùng, một em theo dấu dữ liệu hoặc động tác. Sau lượt đầu, đổi vai để cả hai giải thích được phần mình làm.",
    "task": "Hoàn thiện luồng tìm–mượn–trả trên bản thử. Mỗi thành viên phụ trách chứng minh một mối nối giữa giao diện, xử lý và lưu trữ.",
+   "selfCheck": "Em đã theo dõi một thiết bị từ lúc tìm đến khi trả và xem lại lịch sử.",
    "criterion": "Sau một vòng, D01 rảnh và lịch sử giữ lượt đã trả. Có bằng chứng cá nhân theo phần việc.",
    "materials": "Đồ án mẫu quản lý thiết bị dùng chung; người dùng tình nguyện hoặc đóng vai.",
    "support": "Mỗi em giữ một bằng chứng quyết định do mình phụ trách."
   },
   {
-   "title": "Thử một tình huống khác mẫu",
-   "question": "Nếu đổi một điều kiện của ca mẫu, dự đoán nào phải đổi theo?",
+   "title": "Khi thiết bị đã có người mượn",
+   "question": "Nếu D01 đang bận trước khi U02 chọn, giao diện và kho cần thể hiện gì?",
+   "starter": "Đặt kết quả khi D01 rảnh và khi D01 bận cạnh nhau. Giữ nguyên mọi điều kiện khác khi so.",
    "demo": "Giữ bản đang chạy. Thay đúng một yếu tố trong ca thử, ghi dự đoán trước rồi khoanh vị trí đầu tiên có khác biệt.",
    "task": "Đổi D01 sang đang mượn trước khi U02 yêu cầu. Dự đoán trạng thái sau thao tác, so với phiên bản cũ.",
+   "selfCheck": "Em đã so tình trạng thiết bị trước và sau yêu cầu mượn lần hai.",
    "criterion": "Phản hồi thiết bị bận rõ ràng, không có hai lượt hiệu lực, kho không mất lượt ban đầu.",
    "materials": "Đồ án mẫu quản lý thiết bị dùng chung; người dùng tình nguyện hoặc đóng vai.",
    "support": "Mỗi em giữ một bằng chứng quyết định do mình phụ trách."
   },
   {
-   "title": "Quan sát người dùng thử",
-   "question": "Bạn ngoài nhóm sẽ sử dụng sản phẩm thế nào nếu tác giả không chỉ tay?",
+   "title": "Quan sát một lượt dùng thử",
+   "question": "Khi tự tìm, mượn rồi trả D02, bạn mới có thể vướng ở bước nào?",
+   "starter": "Giao mục tiêu rồi im lặng quan sát. Dùng mốc thời gian và ghi chú đã được đồng ý để mô tả chỗ vướng.",
    "demo": "Giao bạn thẻ nhiệm vụ và quan sát. Ghi nguyên thao tác cùng kết quả, rồi để tác giả tự tái hiện nhận xét trên chính phiên bản vừa dùng.",
    "task": "Người ngoài nhóm thử tìm D02, mượn, rồi trả theo hướng dẫn. Tái hiện góp ý và gắn mốc thời gian hoặc ảnh minh chứng đã được đồng ý.",
+   "selfCheck": "Em đã thử lại thao tác gây vướng và xác nhận cách hiểu góp ý của bạn.",
    "criterion": "Có bằng chứng phía người dùng, thao tác gây vướng và xác nhận lại cách nhóm hiểu góp ý.",
    "materials": "Đồ án mẫu quản lý thiết bị dùng chung; người dùng tình nguyện hoặc đóng vai.",
    "support": "Mỗi em giữ một bằng chứng quyết định do mình phụ trách."
   },
   {
-   "title": "Sửa lỗi và kiểm tra lại",
-   "question": "Sau khi sửa một điểm, bằng chứng nào cho thấy phần cũ vẫn hoạt động?",
+   "title": "Kiểm lại sau khi sửa lỗi",
+   "question": "Sau khi sửa lỗi ưu tiên, ca nào cho thấy một lượt mượn thường vẫn hoạt động?",
+   "starter": "Giữ cùng dữ liệu giả ở cả hai bản. Kẻ hai hàng, một cho ca lỗi và một cho ca mượn thông thường.",
    "demo": "Đặt tên hai phiên bản trước/sau. Dùng lại ca đã đạt và ca cần sửa, giữ cùng điều kiện xuất phát.",
    "task": "Chọn một lỗi ưu tiên từ danh mục tiết 25; lưu bản trước/sau, chạy lại ca lỗi và ca mượn thường.",
+   "selfCheck": "Em đã thử lại cả trường hợp từng gặp lỗi và một lượt mượn bình thường.",
    "criterion": "Hai kết quả cho thấy đúng chỗ được sửa và luồng cũ còn hoạt động; ghi mốc phiên bản.",
    "materials": "Đồ án mẫu quản lý thiết bị dùng chung; người dùng tình nguyện hoặc đóng vai.",
    "support": "Mỗi em giữ một bằng chứng quyết định do mình phụ trách."
   },
   {
-   "title": "Nghiệm thu theo tiêu chí của lớp",
-   "question": "Ai khác có thể nghiệm thu sản phẩm bằng cùng bộ tiêu chí?",
+   "title": "Bàn giao để bạn tự chạy",
+   "question": "Nếu không có tác giả bên cạnh, nhóm nhận có dựng lại đúng phiên bản không?",
+   "starter": "Đưa hướng dẫn và gói mẫu cho nhóm kiểm. Ghi bước đầu tiên họ thiếu thông tin và bổ sung vào tài liệu.",
    "demo": "Trao bộ ca và sản phẩm cho người kiểm. Với từng tiêu chí, yêu cầu chỉ đúng dòng dữ liệu, hành động hoặc kết quả nhìn thấy.",
    "task": "Trao gói bàn giao, hướng dẫn dựng lại, phục hồi, dữ liệu giả, báo cáo phép đo và test cho nhóm kiểm độc lập.",
+   "selfCheck": "Em đã kiểm tra xem nhóm nhận có thể tự chạy và phục hồi bản được giao.",
    "criterion": "Người nhận tự vận hành được; hồ sơ có kết quả test, bằng chứng người dùng, giới hạn còn lại và trách nhiệm hỗ trợ.",
    "materials": "Đồ án mẫu quản lý thiết bị dùng chung; người dùng tình nguyện hoặc đóng vai.",
    "support": "Mỗi em giữ một bằng chứng quyết định do mình phụ trách."
   },
   {
-   "title": "Trình diễn và giải thích cá nhân",
-   "question": "Nếu bỏ một quyết định của em, phần nào của sản phẩm sẽ thay đổi?",
+   "title": "Bảo vệ một quyết định thiết kế",
+   "question": "Đổi sang phương án còn lại thì người dùng hoặc kết quả đo sẽ khác ở đâu?",
+   "starter": "Nêu quyết định, một lựa chọn khác và một phép thử để so. Mở đúng bản minh họa thay đổi do em làm.",
    "demo": "GV gọi từng em trình diễn ngắn. Bạn cùng nhóm giữ vai người xem; GV hỏi thêm một câu về nguyên nhân và bằng chứng.",
    "task": "Từng em bảo vệ một quyết định có phương án thay thế, chỉ phiên bản mã hoặc nghiên cứu người dùng liên quan và chạy ca minh họa.",
+   "selfCheck": "Em đã dùng một bằng chứng và một lần chạy để giải thích lựa chọn.",
    "criterion": "Đánh giá cá nhân dựa trên lý do, bằng chứng thật và khả năng trả lời câu hỏi thay đổi.",
    "materials": "Đồ án mẫu quản lý thiết bị dùng chung; người dùng tình nguyện hoặc đóng vai.",
    "support": "Mỗi em giữ một bằng chứng quyết định do mình phụ trách."
   },
   {
-   "title": "Thử thách thay đổi độc lập",
-   "question": "Yêu cầu mới làm thay đổi phần nào và phần nào vẫn phải đúng?",
+   "title": "Tự thêm trạng thái bảo trì",
+   "question": "Yêu cầu bảo trì sẽ ảnh hưởng đến những phần nào trong sản phẩm của em?",
    "demo": "GV giao bản đầu giống nhau và phiếu yêu cầu cho từng em. Học sinh tự dự đoán, thực hiện và kiểm tra trước khi nhận phản hồi. Không dùng AI trong lượt đánh giá độc lập.",
-   "task": "Giao mỗi em phiếu yêu cầu mới, ví dụ thiết bị đang bảo trì vẫn xem được nhưng không được mượn. Em tự phân tích ảnh hưởng, sửa và cập nhật test.",
+   "task": "Thiết bị đang bảo trì vẫn xem được nhưng không được mượn. Tự phân tích ảnh hưởng, sửa bản của em, cập nhật phép thử và nộp kết quả kèm ghi chú bàn giao.",
+   "selfCheck": "Em đã tự kiểm tra thay đổi về bảo trì và ghi điều cần bàn giao.",
    "criterion": "Thiết bị bảo trì không tạo lượt mượn; thiết bị rảnh vẫn mượn được. Nộp thay đổi, kết quả thử và ghi chú bàn giao.",
    "materials": "Đồ án mẫu quản lý thiết bị dùng chung; người dùng tình nguyện hoặc đóng vai.",
    "support": "Thu bản làm đầu tiên và lời giải thích của từng em trước khi chữa bài. Ghi riêng phần tự làm và phần cần gợi ý."

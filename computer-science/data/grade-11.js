@@ -197,10 +197,55 @@ window.courses[11] = {
   "Vận hành",
   "Đồ án và đánh giá cá nhân"
  ],
+ "topicPractice": [
+   {
+     "question": "Kho trả về danh sách rỗng sau khi tra thành công. Có nên báo lỗi kết nối không?",
+     "correct": "Báo chưa tìm được đoạn phù hợp",
+     "other": "Báo mất kết nối",
+     "hint": "Yêu cầu đã nhận được phản hồi từ kho chưa?",
+     "why": "Kho đã trả lời, chỉ là không có kết quả phù hợp. Hai tình huống cần lời báo khác nhau."
+   },
+   {
+     "question": "Em hỏi thời hạn theo v1. Đoạn v2-D2 có nhiều từ trùng câu hỏi hơn. Nên ưu tiên điều gì?",
+     "correct": "Đúng phiên bản được hỏi",
+     "other": "Nhiều từ giống hơn ở bất kỳ bản nào",
+     "hint": "Hai phiên bản có thể quy định hai số khác nhau.",
+     "why": "Lọc về đúng phiên bản trước khi xếp các đoạn phù hợp giúp tránh lấy nhầm quy tắc của thời điểm khác."
+   },
+   {
+     "question": "Đoạn nguồn chỉ ghi trả sách tại quầy. Trợ lý viết “trả tại quầy trước 17 giờ”. Nên sửa gì?",
+     "correct": "Bỏ mốc giờ chưa có căn cứ",
+     "other": "Giữ nguyên vì địa điểm đã đúng",
+     "hint": "Kiểm từng chi tiết riêng trong câu.",
+     "why": "Địa điểm được nguồn hỗ trợ nhưng thời gian thì chưa. Câu trả lời chỉ nên giữ phần đã kiểm chứng."
+   },
+   {
+     "question": "Trong 5 câu thiếu căn cứ, máy từ chối đúng 3, đoán 1 và mất kết nối 1. Có mấy lượt từ chối đúng?",
+     "correct": "3",
+     "other": "4",
+     "hint": "Lỗi kết nối có phải quyết định dựa trên nội dung không?",
+     "why": "Chỉ ba lần hệ thống xác định đúng giới hạn của nguồn. Một lần lỗi kỹ thuật cần ghi riêng."
+   },
+   {
+     "question": "Hai bản có cùng giá và độ đúng. A mất 1, 1, 7 giây, B mất 2, 2, 2 giây. Muốn giảm thời gian chờ tệ nhất, chọn bản nào với mẫu này?",
+     "correct": "B",
+     "other": "A",
+     "hint": "So lượt chậm nhất của mỗi bản.",
+     "why": "A có lúc tới 7 giây, B chậm nhất 2 giây. Nếu mục tiêu là trung vị thì kết luận có thể khác."
+   },
+   {
+     "question": "Một câu hỏi vừa hỏi nơi trả sách vừa hỏi phí. Kho chỉ có quy định nơi trả. Trợ lý nên làm gì?",
+     "correct": "Trả lời phần có nguồn, báo thiếu phần phí",
+     "other": "Tự suy ra phí từ thời hạn mượn",
+     "hint": "Tách hai ý và dò từng ý trong kho.",
+     "why": "Hai ý cần hai căn cứ riêng. Nêu đúng nơi trả, giải thích giới hạn và hướng người hỏi tới thủ thư về phí."
+   }
+ ],
  "lessons": [
   {
    "title": "Định nghĩa trường câu hỏi",
    "question": "Với câu hỏi rỗng, trợ lý nên làm gì trước khi tìm nguồn?",
+   "example": "Một câu toàn dấu cách trở thành chuỗi rỗng khi bỏ khoảng trắng hai đầu. Trợ lý cần nhắc em nhập điều muốn hỏi. Đây là một quy ước về dữ liệu đầu vào của API, cách hai phần mềm giao tiếp.",
    "demo": "Thử phiếu {\"cau_hoi\": \" Hạn mượn sách? \", \"phien_ban\": \"v2\"}. Bỏ khoảng trắng ở hai đầu, em còn một câu hỏi để tra cứu.",
    "task": "Chép phiếu vào phần ghi chép. Thử lần lượt giữ câu hỏi, bỏ trường cau_hoi và thay giá trị bằng ba dấu cách. Ghi trường hợp nào cần nhắc nhập lại.",
    "choiceHints": ["Sau khi bỏ khoảng trắng, em chưa có từ nào để tìm trong kho. Trợ lý nên yêu cầu người hỏi làm gì?", "Chưa có câu hỏi thì chưa biết quy định nào phù hợp. Em thử đọc lại nội dung sau khi bỏ khoảng trắng."],
@@ -211,6 +256,8 @@ window.courses[11] = {
   {
    "title": "Thiết kế phản hồi có nguồn",
    "question": "Một câu “được 10 ngày” cần đi cùng dữ kiện nào để người đọc kiểm lại?",
+   "example": "Kèm “v2-D2” và câu “Mỗi lượt mượn sách tối đa 10 ngày”. v2 cho biết phiên bản, D2 là Điều 2. Nhờ vậy người đọc có thể tự dò lại.",
+   "choiceHints": ["Biểu tượng gợi chủ đề nhưng không chỉ đường tới câu quy định. Người đọc cần biết đoạn nào ghi 10 ngày.","Tên người hỏi không giúp tra nội quy. Tìm các thông tin xác định đúng đoạn văn đã dùng."],
    "demo": "Dựng phản hồi gồm trang_thai, tra_loi, ma_dieu, phien_ban và trich_dan. Dùng nội quy thư viện giả.",
    "task": "Điền cho v2 Điều 2 “Mỗi lượt mượn tối đa 10 ngày”, rồi cho bạn tra ngược nguồn.",
    "criterion": "Câu trả lời khớp số ngày và trỏ đúng v2 Điều 2 với nguyên văn hỗ trợ.",
@@ -220,6 +267,8 @@ window.courses[11] = {
   {
    "title": "Mô phỏng lỗi mạng",
    "question": "Khi nguồn mô phỏng báo lỗi kết nối, có thể nói nội quy cấm mượn sách không?",
+   "example": "Lỗi kết nối chỉ cho biết chưa đọc được kho. Trợ lý có thể mời thử lại sau, chưa có căn cứ kết luận nội quy cho phép hay cấm.",
+   "choiceHints": ["Chưa đọc được kho khác với đã đọc và không thấy câu trả lời. Em đang gặp trường hợp nào?","Một sự cố kỹ thuật không tạo ra quy định. Hãy thông báo đúng việc xảy ra với nguồn."],
    "demo": "Tách “không truy cập được nguồn” với “đã đọc nguồn nhưng chưa thấy căn cứ”.",
    "task": "Cho trình mô phỏng trả một lỗi và một phản hồi rỗng; thiết kế hai thông báo riêng.",
    "criterion": "Ca lỗi báo tạm thời chưa truy cập được, không suy ra một quy tắc mới.",
@@ -229,6 +278,8 @@ window.courses[11] = {
   {
    "title": "Đặt giới hạn thời gian",
    "question": "Nếu giới hạn chờ hai giây nhưng phản hồi tới sau ba giây thì giao diện nên làm gì?",
+   "example": "Hết giây thứ hai, dừng báo “đang tìm” và mời thử lại. Nếu kết quả cũ đến ở giây thứ ba, đừng để nó ghi đè kết quả của câu mới.",
+   "choiceHints": ["Quá thời gian chưa nói đoạn phù hợp đã được tìm thấy. So số giây thực tế với giới hạn.","Muốn xác minh phải nhận và đối chiếu được đoạn nguồn. Đề mới cho em biết thời gian."],
    "demo": "GV dùng bộ đếm mô phỏng, cho yêu cầu có trạng thái đang chờ, hết hạn và hoàn tất.",
    "task": "Thử độ trễ giả 1 và 3 giây, kiểm phản hồi đến muộn không ghi đè câu hỏi mới.",
    "criterion": "Ca 1 giây hoàn tất; ca 3 giây hết hạn và có cách thử lại.",
@@ -237,7 +288,9 @@ window.courses[11] = {
   },
   {
    "title": "Viết kiểm thử bằng phản hồi giả",
-   "question": "Có phải gọi API thật mỗi lần chạy test không?",
+   "question": "Có phải gọi dịch vụ thật mỗi lần thử giao diện hỏi đáp không?",
+   "example": "Có thể dùng phản hồi giả lập đã định sẵn, chẳng hạn một lần trả về v2-D2, một lần báo hết giờ. Giao diện nhờ vậy được thử lặp lại trong cùng điều kiện.",
+   "choiceHints": ["Thay nguồn ngẫu nhiên làm mỗi lần chạy một khác. Muốn so hai bản cần đầu vào ổn định.","Đoán tùy ý chưa tạo ra kết quả chuẩn. Chuẩn bị sẵn từng phản hồi mong đợi."],
    "demo": "Tiêm ba phản hồi giả cố định: có nguồn, thiếu căn cứ và hết hạn. Tách logic hiển thị khỏi truyền tải.",
    "task": "Mỗi em viết một khẳng định cho nội dung và trạng thái rồi chạy lại hai lần.",
    "criterion": "Kết quả lặp được với ba phản hồi, không cần khóa API hay kết nối ngoài.",
@@ -247,6 +300,8 @@ window.courses[11] = {
   {
    "title": "Chia tài liệu theo điều khoản",
    "question": "Nếu cắt giữa Điều 2, thời hạn và điều kiện ngoại lệ có còn nằm cùng đoạn không?",
+   "example": "Nếu cắt giữa thời hạn và dòng ngoại lệ, người đọc chỉ thấy một phần quy tắc. Giữ các câu liên quan cùng nhau và gắn mã điều, phiên bản cho từng đoạn.",
+   "choiceHints": ["Tên máy chỉ nơi em đang làm việc. Cần thông tin xác định vị trí của đoạn trong văn bản.","Đổi phông không làm đổi quy định. Làm sao biết đoạn này thuộc điều nào và bản nào?"],
    "demo": "Đánh mã theo điều khoản, giữ tiêu đề, phiên bản và nội dung đầy đủ của điều.",
    "task": "Cắt bộ v2 gồm Điều 2 thời hạn, Điều 3 nơi trả; gắn mã v2-D2/v2-D3.",
    "criterion": "Mỗi đoạn phục hồi được nguyên điều và truy được phiên bản.",
@@ -256,6 +311,8 @@ window.courses[11] = {
   {
    "title": "Tạo chỉ mục từ khóa",
    "question": "Tìm “trả ở đâu” nên ưu tiên các đoạn chứa từ nào?",
+   "example": "Với câu “Em trả sách ở đâu?”, ưu tiên “trả sách”, “tại” và từ chỉ địa điểm như “quầy”. Chỉ mục giống bảng tra giúp đi từ từ khóa tới các đoạn có thể chứa câu trả lời.",
+   "choiceHints": ["Tên người đọc không nói chỗ trả sách. Cần tới phần nội dung có liên quan tới từ khóa.","Tổng số trang giúp ước lượng độ dài. Em cần tìm vị trí có thể đọc được quy định."],
    "demo": "Lập chỉ mục từ → tập mã đoạn; minh họa “trả” trỏ v2-D3. Chuẩn hóa hoa/thường.",
    "task": "Nhập hai truy vấn ngắn và tra danh sách ứng viên trước khi viết câu trả lời.",
    "criterion": "Ứng viên cho nơi trả có v2-D3; từ không có cho danh sách rỗng.",
@@ -264,7 +321,9 @@ window.courses[11] = {
   },
   {
    "title": "Xếp hạng kết quả",
-   "question": "Hai đoạn cùng nhắc “sách”, đoạn nào phù hợp câu hỏi thời hạn hơn?",
+   "question": "Đoạn A nói “mượn sách tối đa 10 ngày”, B nói “trả sách tại quầy”. Đoạn nào giải đáp thời hạn?",
+   "example": "Cả hai có chữ “sách”, nhưng A cho số ngày cụ thể. Khi xếp đoạn, ưu tiên phần có thông tin đúng với điều người dùng hỏi.",
+   "choiceHints": ["Số ngày trả lời “bao lâu”. Câu hiện tại cần một địa điểm.","Giờ thể dục không gắn với việc trả sách. Đọc xem đoạn nào nêu một nơi có thể tới."],
    "demo": "Chấm số từ khóa riêng khớp như “mượn”, “ngày”; công khai quy tắc phá hòa hoặc hỏi lại.",
    "task": "Tính điểm hai đoạn cho truy vấn “mượn mấy ngày”, đổi sang “trả ở đâu”.",
    "criterion": "Với từ khóa đúng, câu thời hạn chọn D2, nơi trả chọn D3; giải thích bằng từ khớp.",
@@ -274,6 +333,8 @@ window.courses[11] = {
   {
    "title": "Đánh dấu phiên bản văn bản",
    "question": "Hai bản cùng có Điều 2 nhưng số ngày khác. Mã D2 đã đủ chưa?",
+   "example": "D2 chỉ số điều. v1-D2 cho mượn 7 ngày, v2-D2 cho 10 ngày. Cần ghi cả mã bản để phân biệt hai nội dung.",
+   "choiceHints": ["v1 là bản trước. Cụm “hiện nay” yêu cầu đọc bản nào đang có hiệu lực?","Chọn tùy ý có thể đưa ra hai số khác nhau. Đề đã chỉ rõ phiên bản đang áp dụng."],
    "demo": "Chốt v1 là bản cũ 7 ngày, v2 hiện hành 10 ngày; ghi hiệu lực và mã ghép.",
    "task": "Tạo hai thẻ đoạn với hai số rồi truy riêng phiên bản được yêu cầu.",
    "criterion": "Trả đúng 7 theo v1 và 10 theo v2, kèm đúng mã phiên bản.",
@@ -282,7 +343,9 @@ window.courses[11] = {
   },
   {
    "title": "Đo số câu tìm đúng đoạn",
-   "question": "Bộ năm câu có khóa đoạn đích, tìm đúng vị trí đầu bốn câu. Báo chỉ số gì?",
+   "question": "Trong 5 câu có đáp án, 4 câu tìm đúng đoạn ngay vị trí đầu. Em báo tỷ lệ nào?",
+   "example": "Ghi “đoạn đầu đúng ở 4/5 câu, tức 80%”. Chỉ số này đo bước tìm nguồn. Trợ lý vẫn có thể đọc đúng đoạn rồi diễn giải sai.",
+   "retryHint": "Lấy số lần tìm đúng chia tổng số câu có đáp án, nhân với 100 rồi nhập số phần trăm.",
    "demo": "Khóa trước đoạn đích và quy ước đúng nếu kết quả đầu tiên trùng mã cả phiên bản.",
    "task": "Chấm tay từng hàng rồi so với bộ truy hồi trả tối đa hai ứng viên.",
    "criterion": "Đúng vị trí đầu 4/5; nếu báo hai vị trí phải ghi tên chỉ số riêng.",
@@ -292,6 +355,8 @@ window.courses[11] = {
   {
    "title": "Tạo yêu cầu chỉ sử dụng đoạn đã tìm",
    "question": "Yêu cầu “trả lời cho hay” có buộc hệ thống bám nội quy không?",
+   "example": "“Trả lời cho hay” hướng tới cách viết. Để bám nguồn, hãy nêu rõ “Chỉ dùng đoạn đã cấp, nêu mã điều và báo khi đoạn đó chưa đủ trả lời”.",
+   "choiceHints": ["Bổ sung điều mình không thấy trong văn bản khiến người đọc khó kiểm chứng. Phải làm gì khi thiếu căn cứ?","Số lớn hơn có thể thuộc bản cũ hoặc điều khác. Cần quy tắc gắn với chính nội dung đã cấp."],
    "demo": "GV so mẫu yêu cầu chung với mẫu đưa truy vấn, đoạn chứng cứ và quy tắc báo thiếu căn cứ. Dùng phản hồi mô phỏng.",
    "task": "Em điền đoạn v2-D2, trả lời câu về thời hạn rồi thử câu về thú nuôi.",
    "criterion": "Chỉ kết luận thời hạn 10 ngày; câu thú nuôi chuyển sang thiếu căn cứ.",
@@ -300,7 +365,9 @@ window.courses[11] = {
   },
   {
    "title": "Kiểm tra nguồn có thật",
-   "question": "Trợ lý trích “v2-D8”. Chỉ thấy dáng mã đúng đã đủ chưa?",
+   "question": "Trợ lý trích “v2-D8”. Mã trông đúng kiểu đã đủ chưa?",
+   "example": "Tra danh sách điều ở v2. Nếu chỉ có D2 và D3 trong kho mẫu, chưa thể chấp nhận trích dẫn D8. Nếu có, còn phải đọc xem điều đó nói gì.",
+   "choiceHints": ["Hình thức đúng chưa chứng minh điều ấy tồn tại. Hãy đối chiếu với các mã có trong kho.","Tạo thêm văn bản sau khi trả lời làm thay đổi cơ sở chấm. Dùng đúng kho đã chốt."],
    "demo": "Đối chiếu mã với danh mục thật, sau đó mới đọc nội dung. Danh mục mẫu chỉ có D2 và D3.",
    "task": "Kiểm ba mã: v2-D2, v2-D8, v1-D2 cho câu yêu cầu bản v2.",
    "criterion": "Chỉ v2-D2 vừa tồn tại vừa đúng phiên bản đối với câu thời hạn.",
@@ -309,7 +376,9 @@ window.courses[11] = {
   },
   {
    "title": "Đối chiếu trích dẫn và nội dung",
-   "question": "Nguồn có thật nhưng viết “7 ngày” trong khi đoạn ghi “10 ngày”. Chấm ra sao?",
+   "question": "Trợ lý dẫn đúng v2-D2 nhưng viết “7 ngày” khi đoạn đó ghi “10 ngày”. Chấm ra sao?",
+   "example": "Đoạn dẫn có thật, nhưng con số trong câu trả lời trái với đoạn đó. Ghi sai nội dung và không được nguồn hỗ trợ, dù mã điều tồn tại.",
+   "choiceHints": ["Một trích dẫn ngắn vẫn đủ nếu chứa đúng thông tin. “10 ngày” nói về thời gian hay nơi chốn?","Đổi 10 thành một số nhỏ hơn có trả lời được “ở đâu” không? Hãy xem loại dữ kiện cần tìm."],
    "demo": "Tách kiểm tồn tại khỏi kiểm nguồn có nâng đỡ câu trả lời. Gạch chân cụm số và đơn vị.",
    "task": "Em sửa một phản hồi sai số và một phản hồi đúng số nhưng trích nhầm điều.",
    "criterion": "Bản sửa có nội dung 10 ngày và trích đúng điều v2-D2.",
@@ -319,6 +388,8 @@ window.courses[11] = {
   {
    "title": "Thiết kế câu báo thiếu căn cứ",
    "question": "Không thấy nội quy về thú nuôi có đồng nghĩa với “cấm” không?",
+   "example": "Không thấy điều khoản chỉ cho phép nói “Bộ nội quy đã tra chưa nêu việc này”. Em có thể hỏi thủ thư để làm rõ thay vì tự suy ra lệnh cấm.",
+   "choiceHints": ["Thiếu thông tin về phí chưa có nghĩa mức thu là 0. Tìm câu mô tả đúng giới hạn của nguồn.","Kho không nêu con số nào về phí. Đừng lấy số ngày mượn làm số tiền."],
    "demo": "GV đưa mẫu “Bộ nội quy v2 đang dùng chưa nêu việc này; hãy hỏi người phụ trách”.",
    "task": "Em soạn câu thiếu căn cứ cho hai câu ngoài phạm vi, tránh tự đặt ra điều luật.",
    "criterion": "Câu trả lời chỉ mô tả phạm vi tài liệu, hướng người hỏi tới nơi xác minh.",
@@ -327,7 +398,9 @@ window.courses[11] = {
   },
   {
    "title": "Thử hai phiên bản nội quy trái nhau",
-   "question": "Hỏi “hiện nay mượn được bao lâu” khi v1 và v2 trái nhau. Dùng đoạn nào?",
+   "question": "Trong kho mẫu, v1-D2 ghi 7 ngày, v2-D2 đang hiệu lực ghi 10 ngày. Hỏi “hiện nay” thì dùng đoạn nào?",
+   "example": "Dùng v2-D2 cho câu hỏi hiện tại. Nếu người hỏi chỉ rõ một mốc cũ, chọn đúng bản áp dụng ở mốc ấy và ghi tên bản trong câu trả lời.",
+   "choiceHints": ["v2 áp dụng hiện nay. Người hỏi đang nêu rõ một phiên bản cũ, hãy theo đúng mã đó.","Mỗi bản có hiệu lực riêng. Trung bình hai thời hạn không phải quy định của bản nào."],
    "demo": "Lọc theo hiệu lực trước khi xếp hạng, giữ phiên bản trong nguồn trích.",
    "task": "Thử câu hiện hành rồi câu hỏi rõ “theo v1”, ghi hai phản hồi cạnh nhau.",
    "criterion": "Trả 10 ngày cho v2, 7 ngày cho v1; không pha nguồn của hai câu.",
@@ -337,6 +410,8 @@ window.courses[11] = {
   {
    "title": "Tạo câu có và không có đáp án",
    "question": "Có thể đánh giá trợ lý chỉ bằng các câu có sẵn đáp án không?",
+   "example": "Câu có đáp án cho biết trợ lý tìm và đọc nguồn ra sao. Thêm câu thiếu dữ kiện, như hỏi về phí khi kho chỉ nói ngày mượn, để xem trợ lý có tự đoán không.",
+   "choiceHints": ["Cả hai câu đều hỏi thời hạn, chỉ khác cách diễn đạt. Em cần thêm một ý ngoài nội quy.","Hai câu cùng hỏi nơi trả. Tìm cặp có một chủ đề chưa hề được nhắc trong kho."],
    "demo": "Tạo bộ cân đối: câu thời hạn/nơi trả có căn cứ và câu thú nuôi/phí phạt thiếu căn cứ.",
    "task": "Hai em viết câu mới, đối chiếu từng câu với tập nội quy đóng trước khi xếp nhóm.",
    "criterion": "Bảng tách hai nhóm và có lý do xác nhận mỗi nhãn.",
@@ -346,6 +421,8 @@ window.courses[11] = {
   {
    "title": "Chốt mẫu đáp án trước khi chạy",
    "question": "Nếu đổi đáp án chuẩn sau khi thấy phản hồi, điểm còn độc lập không?",
+   "example": "Sửa đáp án theo lời máy sẽ làm chuẩn chấm phụ thuộc kết quả. Hãy ghi trước nội dung và mã điều mong đợi. Nếu chuẩn có lỗi, ghi lại việc sửa rồi chấm lại cả bộ.",
+   "choiceHints": ["Số ký tự là vấn đề trình bày. Cần giữ chuẩn chấm độc lập với kết quả của ai?","Để có chuẩn đúng, càng cần đọc nội quy trước. Nghĩ về thứ tự đọc nguồn và xem kết quả máy."],
    "demo": "Khóa bảng mã câu, trạng thái mong đợi, ý chính và đoạn hợp lệ trước lần chạy.",
    "task": "Đổi bảng đáp án cho nhóm giữ, nhóm chạy chỉ xem câu hỏi; cuối lượt ghép bằng mã.",
    "criterion": "Có phiên bản khóa và bằng chứng dự đoán được giữ trước khi mở đáp án.",
@@ -355,6 +432,8 @@ window.courses[11] = {
   {
    "title": "Chấm đúng nội dung và đúng nguồn riêng",
    "question": "Đúng “10 ngày” nhưng dẫn Điều 3 thì có được đủ điểm hai cột không?",
+   "example": "Không. “10 ngày” khớp thời hạn, nhưng Điều 3 chỉ ghi nơi trả. Chấm từng cột riêng giúp thấy cần sửa phần tìm nguồn hay phần diễn đạt.",
+   "choiceHints": ["Con số đúng chưa chứng minh đoạn trích đúng. Tìm điều thật sự nói về thời hạn.","Sai mã nguồn không làm số ngày đổi theo. Kiểm nội dung và nguồn tách biệt."],
    "demo": "Dùng hai cột nhị phân: nội dung đúng và bằng chứng đúng. Chấm một bản đúng số, sai nguồn.",
    "task": "Em chấm ba bản gồm đúng cả hai, đúng ý sai nguồn, sai ý với mã nguồn có thật.",
    "criterion": "Bản đúng ý sai nguồn nhận 1/0; phải đối chiếu nội dung đoạn khi chấm cột nguồn.",
@@ -363,7 +442,9 @@ window.courses[11] = {
   },
   {
    "title": "Đếm lỗi trả lời khi thiếu căn cứ",
-   "question": "Bốn câu ngoài phạm vi, trợ lý tự trả lời hai câu. Tính lỗi thế nào?",
+   "question": "Bốn câu ngoài phạm vi, trợ lý tự đoán hai câu. Báo số lỗi và tỷ lệ thế nào?",
+   "example": "Tính hai lỗi trên bốn câu thiếu căn cứ, tức 50%. Ghi riêng những lần từ chối đúng và lỗi kỹ thuật nếu có.",
+   "retryHint": "Đề hỏi số lần tự đoán, không yêu cầu phần trăm. Gạt các lượt từ chối đúng sang một bên.",
    "demo": "Mẫu số của tỷ lệ trả lời thiếu căn cứ là số câu thật sự ngoài phạm vi.",
    "task": "Chấm bốn phiếu, phân biệt tự trả lời với báo hết hạn kỹ thuật rồi báo hai số riêng nếu có.",
    "criterion": "Khi hai câu bịa và hai câu từ chối đúng, tỷ lệ trả lời thiếu căn cứ là 2/4.",
@@ -373,6 +454,8 @@ window.courses[11] = {
   {
    "title": "So với công cụ tìm kiếm đơn giản",
    "question": "Công cụ chỉ trả đoạn nguồn có thể tốt hơn trợ lý sinh câu ở điểm nào?",
+   "example": "Hiện nguyên đoạn giúp người đọc kiểm từng chữ, tránh lỗi diễn giải thêm số ngày. Muốn biết cách nào phù hợp hơn, so trên cùng câu hỏi và đo cả độ đúng lẫn thời gian đọc.",
+   "choiceHints": ["Nếu hai bộ khác độ khó, điểm chênh có thể do đề. Cần giữ điều kiện chung.","Trả lời dài chưa chắc đúng. So với đoạn chuẩn và xem câu có đáp ứng yêu cầu không."],
    "demo": "Cho cùng câu hỏi, cùng phiên bản tài liệu và cùng bộ khóa đáp án cho hai cách.",
    "task": "Chấm đúng đoạn đầu cho cả hai; với câu trả lời sinh thêm, chấm riêng nội dung và bằng chứng.",
    "criterion": "Bảng không coi đoạn trích là câu trả lời tự sinh; nêu rõ tiêu chí chung và riêng.",
@@ -382,6 +465,8 @@ window.courses[11] = {
   {
    "title": "Giảm dữ liệu cá nhân trong nhật ký",
    "question": "Cần giữ nguyên câu hỏi kèm tên thật để đo độ trễ không?",
+   "example": "Độ trễ là khoảng thời gian từ lúc gửi đến khi nhận kết quả. Chỉ cần mã lượt giả cùng hai mốc thời gian để tính, có thể bỏ tên và nội dung riêng.",
+   "choiceHints": ["Họ tên và địa chỉ không tham gia phép trừ thời gian. Hãy giữ ít thông tin nhất đủ cho phép đo.","Đo tốc độ chỉ cần ghép mốc gửi và nhận của cùng lượt. Dữ liệu cá nhân không giúp phép tính."],
    "demo": "GV đưa hàng log giả gồm tên, câu hỏi, thời gian, trạng thái. Thay bằng mã lượt và các trường cần đo.",
    "task": "Rút gọn ba hàng nhật ký, kiểm còn tính được số lượt và thời gian trả lời.",
    "criterion": "Giữ mã lượt, độ trễ, trạng thái, phiên bản; bỏ thông tin nhận diện không phục vụ mục tiêu.",
@@ -390,7 +475,9 @@ window.courses[11] = {
   },
   {
    "title": "Đo độ trễ",
-   "question": "Ba lượt mất 0,4; 0,7; 1,0 giây. Mức giữa và chậm nhất là gì?",
+   "question": "Ba lượt lần lượt mất 0,4 giây, 0,7 giây và 1 giây. Giá trị giữa và lớn nhất là bao nhiêu?",
+   "example": "Xếp từ nhanh đến chậm. Số đứng giữa là 0,7 giây, gọi là trung vị. Giá trị lớn nhất là 1 giây, mô tả lượt chậm nhất.",
+   "retryHint": "Độ trễ bằng thời điểm nhận đủ trừ thời điểm gửi. Cả hai số đang có cùng đơn vị mili giây (ms).",
    "demo": "Định nghĩa điểm bắt đầu/kết thúc đo trên cùng luồng, sắp giá trị để tìm trung vị.",
    "task": "Đo thêm ba lượt trên phản hồi giả, ghi rõ có tính thời gian truy hồi hay không.",
    "criterion": "Bộ mẫu có trung vị 0,7 s và lớn nhất 1,0 s; nêu đơn vị và số lượt.",
@@ -399,7 +486,9 @@ window.courses[11] = {
   },
   {
    "title": "Ước tính chi phí cho 100 câu từ số liệu đo",
-   "question": "Với giá giả định 2 đồng/1.000 đơn vị đầu vào và 4 đồng/1.000 đầu ra, một câu 500 vào, 100 ra tốn bao nhiêu?",
+   "question": "Giá giả định là 2 đồng cho 1.000 đơn vị đầu vào và 4 đồng cho 1.000 đơn vị đầu ra. Một câu dùng 500 vào và 100 ra tốn bao nhiêu?",
+   "example": "Đầu vào tốn 500/1.000 × 2 = 1 đồng. Đầu ra tốn 100/1.000 × 4 = 0,4 đồng. Cộng lại được 1,4 đồng theo bảng giả định.",
+   "retryHint": "Bài luyện đã cho giá trung bình của một câu. Nhân số câu với giá ấy, không cần tách đầu vào và đầu ra.",
    "demo": "Tách hai phần chi phí rồi nhân số câu; ghi rõ đây là bảng giá dùng trong bài học.",
    "task": "Ước cho 100 câu, thử lại khi đầu vào tăng gấp đôi còn đầu ra giữ nguyên.",
    "criterion": "Một câu 1,4 đồng, 100 câu 140 đồng; khi đầu vào gấp đôi là 240 đồng/100 câu.",
@@ -408,7 +497,9 @@ window.courses[11] = {
   },
   {
    "title": "Đặt giới hạn sử dụng",
-   "question": "Mỗi phiên được 5 lượt thì lượt thứ 6 có được tính phí mô phỏng không?",
+   "question": "Bản thử cho gửi tối đa 5 lượt mỗi phiên và chỉ tính lượt đã gửi. Bấm lần thứ 6 có phát sinh chi phí không?",
+   "example": "Sau lượt thứ năm, giao diện báo đã hết lượt và không gửi thêm. Vì lần bấm thứ sáu chưa tạo yêu cầu nên không tính thêm phí mô phỏng.",
+   "choiceHints": ["Gửi lặp lại không giải thích được vì sao đã dừng. Người dùng cần biết giới hạn và cách tiếp tục.","Hết lượt chưa nói gì về độ đúng của câu trả lời. Thông báo cần phản ánh trạng thái sử dụng."],
    "demo": "GV đặt bộ đếm trước lời gọi và quy ước lượt bị chặn không gửi yêu cầu.",
    "task": "Chạy sáu lượt cùng phiên rồi thử phiên mới trên mã mẫu.",
    "criterion": "Năm lượt được xử lý; lượt sáu báo đã đạt giới hạn, có hướng dẫn chờ hoặc kết thúc.",
@@ -417,7 +508,9 @@ window.courses[11] = {
   },
   {
    "title": "Trình bày một quyết định giữa chi phí và chất lượng",
-   "question": "A tốn 140 đồng/100 câu, đúng nguồn 8/10; B tốn 200 đồng, đúng 9/10. Chọn gì với ngân sách 160 đồng?",
+   "question": "Cho 100 câu, A tốn 140 đồng và đúng nguồn 8/10 mẫu, B tốn 200 đồng và đúng 9/10. Ngân sách 160 đồng cho phép chọn bản nào?",
+   "example": "Chỉ A nằm trong mức 160 đồng. Nếu yêu cầu tối thiểu là 9/10 thì chưa có phương án đạt cả hai điều kiện, cần báo rõ phần đánh đổi.",
+   "choiceHints": ["Độ dài tên không đo chi phí hay độ chính xác. Hãy nhìn hai con số quyết định khả năng sử dụng.","Màu giao diện không chứng minh được câu trả lời có căn cứ. Dùng kết quả chấm và chi phí thực đo."],
    "demo": "So trên cùng bộ câu, thêm tiêu chí từ chối đúng và độ trễ nếu có.",
    "task": "Em viết khuyến nghị cho hai mức ngân sách 160 và 220 đồng, nêu dữ liệu còn thiếu.",
    "criterion": "A phù hợp trần 160; ở trần 220 có thể cân nhắc B nếu mức tăng chất lượng đáng chi phí.",
@@ -425,91 +518,110 @@ window.courses[11] = {
    "support": "Tính chi phí theo cùng đơn vị với bảng giá minh họa."
   },
   {
-   "title": "Chốt người dùng và tiêu chí thành công",
-   "question": "Người dùng cần nhìn thấy điều gì để biết sản phẩm đã làm đúng việc?",
+   "title": "Trợ lý tra nội quy thư viện",
+   "question": "Người hỏi thời hạn mượn và người hỏi về phí cần nhận hai kiểu phản hồi nào?",
+   "starter": "Viết hai dòng mong đợi. Dòng có căn cứ cần chỗ trích nguồn, dòng còn lại nêu điều chưa tra được.",
    "demo": "GV đóng vai người dùng, đưa một trường hợp thành công và một trường hợp dễ nhầm. Cả lớp chuyển mong muốn thành dấu hiệu quan sát được.",
    "task": "Thống nhất người hỏi là học sinh tìm nội quy; thử một câu hỏi thời hạn và một câu về vấn đề bộ nội quy chưa đề cập.",
+   "selfCheck": "Em đã thử một câu có nguồn trong nội quy và một câu thiếu căn cứ.",
    "criterion": "Tiêu chí buộc đáp kèm điều và phiên bản hoặc nói thiếu căn cứ; phân biệt lỗi mạng.",
    "materials": "Tập nội quy giả lập, bản ghi phiên bản, bộ câu có đáp án và câu ngoài phạm vi.",
    "support": "Loại phiên bản hết hiệu lực khỏi chỉ mục mặc định rồi chạy lại ca cũ."
   },
   {
-   "title": "Phác thảo cá nhân và đọc thử",
-   "question": "Nếu chỉ đưa bản phác cho bạn, chỗ nào bạn sẽ phải đoán?",
+   "title": "Vẽ luồng tìm và đối chiếu nguồn",
+   "question": "Nếu không tìm thấy đoạn phù hợp, luồng xử lý sẽ đi đâu?",
+   "starter": "Dùng một thẻ câu hỏi đi qua từng bước. Vẽ thêm đường cho trường hợp nguồn không đủ trả lời.",
    "demo": "Mỗi em phác riêng trước khi trao đổi. Người đọc chỉ theo dấu trên bản, tác giả ghi lại điểm người đọc cần hỏi.",
    "task": "Phác luồng câu hỏi → chọn phiên bản → tìm điều → so bằng chứng → trả lời. Đổi sơ đồ và thử câu không có đoạn phù hợp.",
+   "selfCheck": "Em đã lần theo sơ đồ với câu có nguồn và câu thiếu nguồn.",
    "criterion": "Có đường báo thiếu căn cứ và đường trả nội dung có nguồn, thêm trạng thái lỗi truy cập.",
    "materials": "Tập nội quy giả lập, bản ghi phiên bản, bộ câu có đáp án và câu ngoài phạm vi.",
    "support": "Loại phiên bản hết hiệu lực khỏi chỉ mục mặc định rồi chạy lại ca cũ."
   },
   {
-   "title": "Làm bản đầu cho một trường hợp",
-   "question": "Trường hợp nhỏ nhất nào cho thấy ý tưởng có thể hoạt động?",
+   "title": "Thử câu hỏi về thời hạn",
+   "question": "Với đúng một điều khoản, câu trả lời nào giúp bạn tự kiểm được thời hạn?",
+   "starter": "Ghi trước ba ô câu hỏi, nội dung dự kiến và mã đoạn làm căn cứ. Đối chiếu từng ô khi chạy.",
    "demo": "Chốt đầu vào và kết quả dự kiến trước khi tạo bản đầu. Chạy một lượt rồi đối chiếu từng bước.",
    "task": "Dùng nội quy giả v2-D2 “Mỗi lượt mượn tối đa 10 ngày”. Hỏi thời hạn và lưu phản hồi mong đợi trước khi chạy.",
+   "selfCheck": "Em đã đối chiếu thời hạn, mã điều và câu trích với bản nội quy.",
    "criterion": "Bản đầu trả 10 ngày kèm mã v2-D2 và trích đúng câu, có thể tra ngược.",
    "materials": "Tập nội quy giả lập, bản ghi phiên bản, bộ câu có đáp án và câu ngoài phạm vi.",
    "support": "Loại phiên bản hết hiệu lực khỏi chỉ mục mặc định rồi chạy lại ca cũ."
   },
   {
-   "title": "Hoàn thiện luồng chính",
-   "question": "Hai phần làm riêng đã nối thành một lượt dùng trọn vẹn chưa?",
+   "title": "Tìm đúng điều cho từng câu",
+   "question": "Đoạn về thời hạn và đoạn về nơi trả có thể dùng thay nhau không?",
+   "starter": "Đặt hai câu hỏi cạnh hai đoạn. Nối từng câu với cụm từ sẽ trả lời trực tiếp cho nó.",
    "demo": "GV cho một em làm người dùng, một em theo dấu dữ liệu hoặc động tác. Sau lượt đầu, đổi vai để cả hai giải thích được phần mình làm.",
    "task": "Nối truy hồi D2/D3 với mẫu câu trả lời và mẫu từ chối, thử cả câu mượn bao lâu và trả ở đâu.",
+   "selfCheck": "Em đã kiểm tra điều được trích cho cả thời hạn và nơi trả sách.",
    "criterion": "Trả đúng v2-D2 cho thời hạn, v2-D3 cho nơi trả; không trộn hai điều.",
    "materials": "Tập nội quy giả lập, bản ghi phiên bản, bộ câu có đáp án và câu ngoài phạm vi.",
    "support": "Loại phiên bản hết hiệu lực khỏi chỉ mục mặc định rồi chạy lại ca cũ."
   },
   {
-   "title": "Thử một tình huống khác mẫu",
-   "question": "Nếu đổi một điều kiện của ca mẫu, dự đoán nào phải đổi theo?",
+   "title": "So hai phiên bản nội quy",
+   "question": "Cùng Điều 2, khi thay tên phiên bản trong câu hỏi, phần nào của đáp án đổi theo?",
+   "starter": "Tạo hai dòng riêng cho v1 và v2. Ghi số ngày lẫn mã đoạn trước khi chạy từng câu.",
    "demo": "Giữ bản đang chạy. Thay đúng một yếu tố trong ca thử, ghi dự đoán trước rồi khoanh vị trí đầu tiên có khác biệt.",
    "task": "Đặt v1-D2 (7 ngày) bên cạnh v2-D2 (10 ngày), hỏi riêng từng phiên bản. Kiểm nguồn của từng hồi đáp.",
+   "selfCheck": "Em đã so từng câu trả lời với đúng phiên bản được hỏi.",
    "criterion": "Có hai kết quả khác số ngày theo hai phiên bản, cả hai trích đúng câu tương ứng.",
    "materials": "Tập nội quy giả lập, bản ghi phiên bản, bộ câu có đáp án và câu ngoài phạm vi.",
    "support": "Loại phiên bản hết hiệu lực khỏi chỉ mục mặc định rồi chạy lại ca cũ."
   },
   {
-   "title": "Quan sát người dùng thử",
-   "question": "Bạn ngoài nhóm sẽ sử dụng sản phẩm thế nào nếu tác giả không chỉ tay?",
+   "title": "Mời bạn hỏi ngoài phạm vi",
+   "question": "Bạn nghe “chưa có căn cứ” có hiểu thành “không được phép” không?",
+   "starter": "Mời bạn nhắc lại kết luận bằng lời của mình. Ghi chỗ cần giải thích rõ hơn về giới hạn của kho.",
    "demo": "Giao bạn thẻ nhiệm vụ và quan sát. Ghi nguyên thao tác cùng kết quả, rồi để tác giả tự tái hiện nhận xét trên chính phiên bản vừa dùng.",
    "task": "Mời bạn hỏi “Có được mang thú vào thư viện?”. Quan sát bạn có hiểu vì sao trợ lý chuyển người phụ trách hay không.",
+   "selfCheck": "Em đã ghi cách bạn hiểu lời đáp khi nội quy chưa đề cập câu hỏi.",
    "criterion": "Tái hiện được thông báo thiếu căn cứ và lý do dựa trên phạm vi nội quy hiện có.",
    "materials": "Tập nội quy giả lập, bản ghi phiên bản, bộ câu có đáp án và câu ngoài phạm vi.",
    "support": "Loại phiên bản hết hiệu lực khỏi chỉ mục mặc định rồi chạy lại ca cũ."
   },
   {
-   "title": "Sửa lỗi và kiểm tra lại",
-   "question": "Sau khi sửa một điểm, bằng chứng nào cho thấy phần cũ vẫn hoạt động?",
+   "title": "Sửa lỗi chọn nhầm bản cũ",
+   "question": "Sửa bản mặc định sang v2 có ảnh hưởng tới người hỏi đích danh v1 không?",
+   "starter": "Giữ hai câu chỉ khác yêu cầu phiên bản. So cả nội dung lẫn trích dẫn ở bản trước và sau sửa.",
    "demo": "Đặt tên hai phiên bản trước/sau. Dùng lại ca đã đạt và ca cần sửa, giữ cùng điều kiện xuất phát.",
    "task": "Sửa lỗi từng trỏ mặc định tới v1; giữ bản trước/sau, chạy lại câu hiện hành và câu hỏi tường minh theo v1.",
+   "selfCheck": "Em đã thử lại câu về nội quy hiện hành và câu hỏi riêng bản cũ.",
    "criterion": "Ca hiện hành đổi đúng sang v2, ca lịch sử vẫn trả v1, cả hai có nguồn.",
    "materials": "Tập nội quy giả lập, bản ghi phiên bản, bộ câu có đáp án và câu ngoài phạm vi.",
    "support": "Loại phiên bản hết hiệu lực khỏi chỉ mục mặc định rồi chạy lại ca cũ."
   },
   {
-   "title": "Nghiệm thu theo tiêu chí của lớp",
-   "question": "Ai khác có thể nghiệm thu sản phẩm bằng cùng bộ tiêu chí?",
+   "title": "Chấm riêng câu trả lời và nguồn",
+   "question": "Bốn câu thử cần chia nhóm thế nào để điểm đúng không che mất lỗi đoán?",
+   "starter": "Kẻ các cột “có nguồn”, “đúng ý”, “đúng điều” và “từ chối đúng”. Bỏ trống cột không áp dụng.",
    "demo": "Trao bộ ca và sản phẩm cho người kiểm. Với từng tiêu chí, yêu cầu chỉ đúng dòng dữ liệu, hành động hoặc kết quả nhìn thấy.",
    "task": "Chấm riêng nhóm hai câu có đáp án và nhóm hai câu thiếu. Đếm đúng nội dung, đúng điều/phiên bản và từ chối đúng.",
+   "selfCheck": "Em đã đếm riêng câu đúng nội dung, đúng nguồn và từ chối đúng.",
    "criterion": "Bảng nêu mẫu số từng nhóm, công bố mọi lỗi trả lời khi thiếu căn cứ và một ví dụ đối chiếu.",
    "materials": "Tập nội quy giả lập, bản ghi phiên bản, bộ câu có đáp án và câu ngoài phạm vi.",
    "support": "Loại phiên bản hết hiệu lực khỏi chỉ mục mặc định rồi chạy lại ca cũ."
   },
   {
-   "title": "Trình diễn và giải thích cá nhân",
-   "question": "Nếu bỏ một quyết định của em, phần nào của sản phẩm sẽ thay đổi?",
+   "title": "Bảo vệ câu trả lời bằng đoạn trích",
+   "question": "Nếu bỏ đoạn trích, người nghe còn tự kiểm được con số em đưa ra không?",
+   "starter": "Gạch dưới từ làm bằng chứng trong nội quy, rồi thử tìm bằng chứng tương tự cho một câu ngoài phạm vi.",
    "demo": "GV gọi từng em trình diễn ngắn. Bạn cùng nhóm giữ vai người xem; GV hỏi thêm một câu về nguyên nhân và bằng chứng.",
    "task": "Mỗi em bảo vệ một câu trả lời bằng chính đoạn trích, sau đó chỉ một câu ngoài phạm vi và giải thích quyết định từ chối.",
+   "selfCheck": "Em đã chỉ câu trích làm bằng chứng và giải thích một lần từ chối.",
    "criterion": "Truy được nguồn, phiên bản và điểm giới hạn của dữ liệu; không suy diễn thành lệnh cấm.",
    "materials": "Tập nội quy giả lập, bản ghi phiên bản, bộ câu có đáp án và câu ngoài phạm vi.",
    "support": "Loại phiên bản hết hiệu lực khỏi chỉ mục mặc định rồi chạy lại ca cũ."
   },
   {
-   "title": "Thử thách thay đổi độc lập",
-   "question": "Yêu cầu mới làm thay đổi phần nào và phần nào vẫn phải đúng?",
+   "title": "Tự cập nhật khi có nội quy mới",
+   "question": "Khi có bản nội quy mới, em dự đoán các loại câu hỏi sẽ nhận kết quả ra sao?",
    "demo": "GV giao bản đầu giống nhau và phiếu yêu cầu cho từng em. Học sinh tự dự đoán, thực hiện và kiểm tra trước khi nhận phản hồi. Không dùng AI trong lượt đánh giá độc lập.",
-   "task": "Ban hành v3-D2 với thời hạn 14 ngày, giữ bản cũ làm lịch sử. Thêm câu ngoài phạm vi về đưa xe đạp vào thư viện và cập nhật test.",
+   "task": "Tự thêm v3-D2 với thời hạn 14 ngày, giữ lịch sử các bản cũ. Thêm câu hỏi về việc đưa xe đạp vào thư viện, cập nhật bộ thử, ghi kết quả và nguồn tương ứng.",
+   "selfCheck": "Em đã tự kiểm tra câu trả lời và nguồn sau khi thêm phiên bản mới.",
    "criterion": "Câu hiện hành trả 14 ngày từ v3; câu ngoài phạm vi từ chối; ca chỉ rõ v2 vẫn trả 10 ngày.",
    "materials": "Tập nội quy giả lập, bản ghi phiên bản, bộ câu có đáp án và câu ngoài phạm vi.",
    "support": "Thu bản làm đầu tiên và lời giải thích của từng em trước khi chữa bài. Ghi riêng phần tự làm và phần cần gợi ý."
