@@ -148,6 +148,81 @@
 @media (prefers-reduced-motion:no-preference) {
   .tutor .t-clock line { transition:transform 400ms ease-out }
 }
+.tutor #tLost {
+  margin-block:14px 4px;
+  color:#71440d;
+  background:#fff1d4;
+  border-color:#ce9545;
+}
+.tutor .tc-memory {
+  padding:16px 20px;
+  margin:16px 0;
+  border-left:5px solid #167568;
+  border-radius:16px;
+  background:#eaf6ed;
+}
+.tutor .tc-memory h2,.tutor #tCoach h2 { margin:6px 0 }
+.tutor .tc-paths {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(215px,100%),1fr));
+  gap:10px;
+  margin-block:14px;
+}
+.tutor .tc-paths button { text-align:left; background:var(--paper); min-height:50px }
+.tutor .tc-line {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:12px;
+  padding:12px;
+  margin:10px 0;
+  background:var(--paper);
+  border-radius:14px;
+}
+.tutor .tc-line > div { flex:1 1 175px; min-width:0 }
+.tutor .tc-line .pictos { max-width:90px }
+.tutor .tc-line .pictos img { width:40px }
+.tutor .tm-list {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(302px,100%),1fr));
+  gap:16px;
+}
+.tutor .tm-list article { padding:18px; border-radius:18px; border:1px solid var(--line); background:#fffefa }
+.tutor .tm-list .tm-pick { background:#eff9ee; border-color:#318270 }
+.tutor .tm-list .t-kicker { margin-top:0 }
+.tutor .tm-list h2 { font-size:21px; line-height:1.32; margin:8px 0 }
+.tutor .tm-list p { font-size:16px; line-height:1.55 }
+.tutor .tm-list details { margin-top:12px }
+.tutor .tm-lesson { display:block; margin-top:9px; text-align:left; width:100% }
+.tutor .tm-result { padding-inline-start:24px }
+.tutor .tm-result li { margin:12px 0; padding-left:5px }
+.tutor .td-choices {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+  margin-bottom:16px;
+}
+.tutor .td-choices button {
+  display:grid;
+  place-items:center;
+  gap:6px;
+  color:var(--deep);
+  padding:12px 6px;
+  min-height:56px;
+  font-size:19px;
+}
+.tutor .td-choices .pictos { font-size:44px }
+.tutor .td-choices img { max-width:58px }
+.tutor .td-route { margin-block:12px; font-size:16px }
+.tutor #tdLine { scroll-margin-top:12px }
+.tutor .td-live { position:sticky; top:6px; z-index:2; margin-top:10px }
+.tutor #tdStop { background:#943422; border-color:#943422; color:white; width:100% }
+.tutor #tdReply:empty,.tutor #tdNote:empty { display:none }
+.tutor #tdOptions,.tutor #tdText { margin:16px 0 }
+.tutor #tdOptions summary { color:var(--deep); font-weight:700 }
+.tutor #tdMic:has([data-take][hidden]) [data-record]:not(.recording) { margin-top:2px }
+.tutor #tdLive:not([hidden]) ~ #tdRecorder [data-record]:not(.recording):not([data-waiting]),
+.tutor #tdLive:not([hidden]) ~ #tdText { display:none }
 .tutor .t-response { margin-top:12px; padding:4px 0; border-top:1px solid var(--line) }
 .tutor .t-observe { margin:14px 0 }
 .tutor #tDevice { margin-top:18px; font-size:16px }
@@ -184,19 +259,22 @@
   .t-young .t-panel > .t-pictures .pictos { font-size:24px }
 }
 @media(min-width:490px) and (max-width:700px) {
-  .tutor .t-tabs button { flex-basis:17% }
+  .tutor .t-tabs button { flex-basis:30% }
 }
 @media print {
   body:has(.tutor) header, body:has(.tutor) nav, .tutor button, .tutor .t-section .t-row, .tutor .row { display:none !important }
   body:has(.tutor) { background:white; min-height:0; font-size:11pt; line-height:1.35 }
-  body:has(.tutor) main { padding:10mm; margin:0; max-width:none }
+  body:has(.tutor) main { padding:8mm 10mm; margin:0; max-width:none }
+  .tutor:has(#tSkillMap) details { display:none }
   .tutor .t-panel { box-shadow:none; border:0; padding:0 }
   .tutor .t-panel h1 { font-size:21pt; margin:0 0 6px }
   .tutor .t-panel h2 { font-size:15pt; margin:6px 0 }
   .tutor .t-panel p { margin:6px 0 }
-  .tutor .t-numbers { margin-bottom:10px }
-  .tutor .t-numbers div, .tutor td, .tutor th { font-size:11pt; padding:6px }
-  .tutor .t-bubble, .tutor .t-section { margin:10px 0; padding:8px; break-inside:avoid }
+  .tutor .t-numbers { margin-bottom:6px }
+  .tutor .t-numbers strong { display:inline; font-size:14pt; margin-right:6px }
+  .tutor .t-numbers div, .tutor td, .tutor th { font-size:10.5pt; padding:3px 6px }
+  .tutor table { margin:6px 0 }
+  .tutor .t-bubble, .tutor .t-section { margin:6px 0; padding:6px; break-inside:avoid }
   .tutor .t-panel .small { font-size:10pt }
   .tutor .t-panel details:not([open]), .tutor #tConfirm, .tutor .t-bubble a { display:none }
 }

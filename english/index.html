@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="../assets/photo-input.css">
     <link rel="stylesheet" href="../assets/extra-practice.css">
     <link rel="stylesheet" href="tutor.css">
+    <link rel="stylesheet" href="tutor-map.css">
     <style>
       :root {
         color-scheme: light;
@@ -960,6 +961,7 @@
     <script src="../assets/assessment.js"></script>
     <script src="../assets/photo-input.js"></script>
     <script src="tutor-plan.js"></script>
+    <script src="tutor-map.js"></script>
     <script src="tutor-topics.js"></script>
     <script src="tutor-guides.js"></script>
     <script src="guides/grade-0.js"></script>
@@ -972,8 +974,24 @@
     <script src="guides/grade-7.js"></script>
     <script src="guides/grade-8.js"></script>
     <script src="guides/grade-9.js"></script>
+    <script src="tutor-checks.js"></script>
+    <script src="tutor-coach.js"></script>
     <script src="tutor-help.js"></script>
     <script src="tutor-mic.js"></script>
+    <script src="tutor-dialogue.js"></script>
+    <script src="dialogues/grade-0.js"></script>
+    <script src="dialogues/grade-1.js"></script>
+    <script src="dialogues/grade-2.js"></script>
+    <script src="dialogues/grade-3.js"></script>
+    <script src="dialogues/grade-4.js"></script>
+    <script src="dialogues/grade-5.js"></script>
+    <script src="dialogues/grade-6.js"></script>
+    <script src="dialogues/grade-7.js"></script>
+    <script src="dialogues/grade-8.js"></script>
+    <script src="dialogues/grade-9.js"></script>
+    <script src="tutor-missions.js"></script>
+    <script src="missions.js"></script>
+    <script src="tutor-conversation.js"></script>
     <script src="tutor.js"></script>
     <script>
       const artwork = {
@@ -1236,7 +1254,11 @@
           return enter(...profile.cursor);
         }
         showHome();
-        if (profile && location.hash === "#gia-su" && TutorPlan.enabled(profile.cursor[0])) {
+        const map = /^#ban-do-([0-9])-(listen|words|talk|ask|transfer)$/.exec(location.hash);
+        if (map && profile && profile.id === K12Family.subjectId("english")) {
+          history.replaceState(null,"",location.pathname+location.search);
+          EnglishTutor.open(+map[1],map[2]);
+        } else if (profile && location.hash === "#gia-su" && TutorPlan.enabled(profile.cursor[0])) {
           history.replaceState(null, "", location.pathname + location.search);
           EnglishTutor.open(profile.cursor[0]);
         }
@@ -1358,7 +1380,7 @@
         if (takeUrl) URL.revokeObjectURL(takeUrl);
         takeUrl = "";
       }
-      function say(text, lang = "en-US", rate = 0.91, onFail, onStart) {
+      function say(text, lang = "en-US", rate = 0.91, onFail, onStart, onEnd) {
         if (recorder || waitingMic) return;
         stopSpeech();
         $("player")?.pause();
@@ -1380,6 +1402,9 @@
           const u = new SpeechSynthesisUtterance(text);
           if (onStart) u.onstart = () => {
             if (version === speechVersion) onStart();
+          };
+          if (onEnd) u.onend = () => {
+            if (version === speechVersion) onEnd();
           };
           u.lang = lang;
           u.rate = rate;
@@ -2997,6 +3022,9 @@
         },
         true,
       );
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) EnglishTutor.pause();
+      });
       window.addEventListener("pagehide", () => clearMedia());
       window.addEventListener("pageshow", (e) => {
         if (e.persisted) location.reload();

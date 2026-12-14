@@ -75,15 +75,43 @@ const FamilyBackup = (() => {
     const only = (obj, keys) => object(obj) && Object.keys(obj).every(k => keys.includes(k));
     const lesson = i => integer(i,0,23);
     const day = n => integer(n,0,1000000);
-    const issues = ["","meaning","reason","words","grammar","fluency"];
-    const actions = ["listen","talk","use","recall","voice","ask","verify","transfer","extra"];
+    const issues = ["","hearing","meaning","reason","words","grammar","fluency"];
+    const actions = ["listen","talk","use","recall","voice","ask","verify","transfer","extra","dialogue","question","mission"];
     const validHelp = w => (w.aid === undefined || integer(w.aid,1,3)) &&
       (w.issue === undefined || issues.includes(w.issue));
     if (!object(tutor)) fail();
     for (const [grade, state] of Object.entries(tutor)) {
-      if (!/^\d$/.test(grade) || !lessons[grade] || !only(state,["base","cards","log","work","role","practice","checks"]) ||
+      if (!/^\d$/.test(grade) || !lessons[grade] || !only(state,["base","cards","log","work","role","practice","checks","memory","dialogues","missions"]) ||
           !Array.isArray(state.base) || state.base.length > 5 || !state.base.every((m,n) => integer(m,0,2) || (m === null && (n === 0 || n === 2))) ||
           !object(state.cards) || !Array.isArray(state.log) || state.log.length > 2000) fail();
+      if (state.missions !== undefined) {
+        if (!object(state.missions)) fail();
+        const validMarks = ms => Array.isArray(ms) && ms.every(v=>integer(v,0,2));
+        for (const [key,v] of Object.entries(state.missions)) {
+          if (!/^[0-5]$/.test(key) || !only(v,["marks","aid","issue","done"]) ||
+              !validMarks(v.marks) || v.marks.length>4 || !validHelp(v) ||
+              (v.done!==undefined && (!only(v.done,["day","marks"]) || !day(v.done.day) ||
+                !validMarks(v.done.marks) || v.done.marks.length!==5))) fail();
+        }
+      }
+      if (state.dialogues !== undefined) {
+        if (!object(state.dialogues)) fail();
+        for (const [key,d] of Object.entries(state.dialogues)) {
+          if (String(+key)!==key || !lesson(+key) || !only(d,["branch","marks","aid","issue"]) ||
+              !integer(d.branch,0,1) || !validHelp(d) || !Array.isArray(d.marks) ||
+              d.marks.length >= (+grade<3 ? 4 : +grade<6 ? 5 : 6) || !d.marks.every(m=>integer(m,0,2))) fail();
+        }
+      }
+      if (state.memory !== undefined) {
+        if (!object(state.memory)) fail();
+        for (const [key,m] of Object.entries(state.memory)) {
+          const [n,issue] = key.split("-");
+          if (!lesson(+n) || !issue || !issues.includes(issue) || key !== (+n)+"-"+issue ||
+              !only(m,["kind","day","days","checked","solo"]) || !actions.includes(m.kind) ||
+              !day(m.day) || !integer(m.days,1,Number.MAX_SAFE_INTEGER) ||
+              [m.checked,m.solo].some(d=>d !== undefined && !day(d))) fail();
+        }
+      }
       for (const [key,c] of Object.entries(state.cards)) {
         if (String(+key) !== key || !lesson(+key) || !only(c,["stage","due"]) ||
             !day(c.due) || !integer(c.stage,0,3)) fail();
@@ -95,9 +123,13 @@ const FamilyBackup = (() => {
               e.mark !== null || e.issue !== "" || e.ai !== false) fail();
           continue;
         }
-        if (!only(e,["day","i","kind","mark","issue","ai","aid","adult","variant","repeat"]) ||
+        if (!only(e,["day","i","kind","mark","issue","ai","aid","adult","variant","repeat","local","part","seen","unheard"]) ||
             !actions.includes(e.kind) || !integer(e.mark,0,2) || !issues.includes(e.issue) ||
             typeof e.ai !== "boolean" || !validHelp(e) || (e.aid && e.mark === 2) ||
+            (e.unheard !== undefined && (e.unheard !== true || e.kind !== "listen" || e.mark === 2 || e.ai)) ||
+            (e.local !== undefined && (e.local !== true || e.ai || e.adult || !["dialogue","question","mission"].includes(e.kind))) ||
+            (e.kind==="mission" ? !integer(e.part,0,4) || e.i%4!==Math.min(3,e.part) ||
+              (e.seen!==undefined && e.seen!==true) : e.part!==undefined || e.seen!==undefined) ||
             (e.adult !== undefined && (e.adult !== true || e.ai || ["listen","voice","recall"].includes(e.kind))) ||
             (["ask","verify","transfer"].includes(e.kind) ? !integer(e.variant,0,1) : e.variant !== undefined) ||
             (e.repeat !== undefined && (e.repeat !== true || e.kind !== "transfer"))) fail();

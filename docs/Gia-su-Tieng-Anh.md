@@ -2,7 +2,7 @@
 
 Từ **Bàn học**, chọn hồ sơ rồi mở **Gia sư Tiếng Anh 1 kèm 1**. Trong [English Studio](../english/index.html), chọn **Học cùng gia sư**. Muốn đổi khối, vào **Đổi bài**, mở một bài của khối cần học rồi trở về **Trang học**. Mỗi khối có sổ tay và lịch hẹn riêng.
 
-Cả **240 bài** thuộc 10 khối, mỗi khối 24 bài. Mỗi bài có hai câu gỡ vướng, gợi ý từng bước, một nhiệm vụ vận dụng, hai lượt đổi vai và hai tình huống dành cho buổi sau. Có thể học trọn bài bằng cách nói trực tiếp và đối chiếu cùng người lớn. Micro, bàn phím và nhận xét AI đều là tùy chọn.
+Cả **240 bài** thuộc 10 khối, mỗi khối 24 bài. Mỗi bài có hai câu gỡ vướng, gợi ý từng bước, một nhiệm vụ vận dụng, hai lượt đổi vai và hai tình huống dành cho buổi sau. Ngoài ra, mỗi bài có một câu thử có hỗ trợ và một câu chuyện có hai hướng. Mỗi khối có sáu nhiệm vụ thực tế, tổng cộng **60 nhiệm vụ**. Có thể học trọn bài bằng cách nói trực tiếp và đối chiếu cùng người lớn. Micro, bàn phím và nhận xét AI đều là tùy chọn.
 
 ## Chọn một bài để thử trong mục Giao tiếp
 
@@ -38,22 +38,53 @@ Cả **240 bài** thuộc 10 khối, mỗi khối 24 bài. Mỗi bài có hai c�
 
 Có thể thử cách học tương tự với lớp 4 bài 2 (chia việc), lớp 5 bài 8 (đổi món) hoặc lớp 7 bài 24 (phân biệt điều nghe thấy, nhìn thấy và phỏng đoán).
 
-## Năm khu vực
+## Sáu khu vực
 
 | Khu vực | Cách dùng |
 | --- | --- |
 | Hôm nay | Câu đến hẹn hiện trước phần ôn từ. Có thể chọn **Để sau**, tiếp tục lượt đổi vai hoặc học tiếp buổi đang dở. Năm lượt làm quen ban đầu là tùy chọn. |
-| Giao tiếp | Chọn bất kỳ bài nào, trả lời rồi vận dụng hoặc đổi vai ngay. Cú giữ bước đang tập theo bài. Nếu đổi sang một lượt đổi vai khác khi đang làm dở, ứng dụng sẽ hỏi trước. |
+| Giao tiếp | Chọn bài, vào hội thoại nhiều lượt, luyện nhanh hai lượt hoặc đổi vai. Cú giữ riêng tiến độ theo bài. Nếu đổi sang một lượt đổi vai khác khi đang làm dở, ứng dụng sẽ hỏi trước. |
 | Phát âm | Nghe từng cụm hoặc cả mẫu, che chữ, thu thử rồi nghe lại. Tính năng chép lời so thứ tự từ và có thể nghe nhầm. Máy chưa chấm từng âm. |
+| Nhiệm vụ | Mỗi nhóm bốn bài có một việc cần hoàn thành. Mở **4 bài liên quan** để xem bài nào đã luyện. Có thể thử ngay hoặc đợi Cú gợi ý khi đã luyện đủ nhóm. |
 | Sổ tay | Mỗi cụm mới đến lịch sau 1 ngày. Tự nhớ vào ngày ôn giúp tăng khoảng cách lên 3, 7 rồi 14 ngày. Nếu cần ôn lại, ngày mai thử tiếp. Ôn sớm không tăng khoảng cách. |
-| Tiến bộ | So sánh hai tuần liền nhau, xem mức giúp theo kỹ năng và in báo cáo. Gia đình có hồ sơ liên kết cũng xem được tóm tắt tại **Dành cho phụ huynh** trên Bàn học. |
+| Tiến bộ | Xem bản đồ 28 ngày, luyện theo kỹ năng, so sánh hai tuần liền nhau và in tóm tắt. Gia đình có hồ sơ liên kết cũng xem được bản đồ tại **Dành cho phụ huynh** trên Bàn học. |
 
 ## Khi em cần giúp
 
+- Bấm **Cú ơi, con chưa hiểu** rồi chọn **Nghe không kịp**, **Chưa hiểu từ**, **Chưa biết ghép câu**, **Hiểu rồi nhưng khó nói** hoặc **Thử cách dễ hơn**. Sau lời giải thích, chọn **Thử câu khác**. Nếu vẫn khó, chọn **Giảng cách khác**. Câu thử giúp em luyện thêm, không tính như một lần tự làm hoặc thay đề hẹn.
+- **Hôm nay → Ôn riêng với Cú** nhắc một chỗ từng vướng, ưu tiên khó khăn lặp lại qua nhiều ngày. Nhiều lần bấm trong cùng ngày chỉ tính một ngày. Cú giữ riêng việc đã làm được câu có hỗ trợ và lần tự làm được cùng loại hoạt động sau đó. Phần ôn riêng giữ nguyên bài chính đang dở.
 - **Cùng gỡ vướng** (với trẻ nhỏ là **Chơi đoán tranh**) ở lượt trả lời đầu tiên giúp em phân biệt khó khăn về nghĩa với việc ghép dữ kiện. Em có thể nghe lại, chọn **Em chưa chắc**, thử lại hoặc chuyển thẳng sang tập nói. Khi học bằng lời nói trực tiếp, em tự chọn cách gỡ vướng. Ứng dụng không tự nghe và đoán lỗi của em.
 - **Gợi ý từng bước** đưa ra một manh mối, vài từ đầu rồi mới đến câu mẫu. Em có thể dừng ở bất kỳ nấc nào. Khi đã tự làm được hai đề khác nhau, các nút này nằm trong **Em cần giúp**.
 - **Em đã nói · Tự đối chiếu** (với trẻ nhỏ là **Con đã nói · Nghe mẫu**) dành cho lúc em đã thử. Đánh giá câu vừa nói trước khi mở mẫu. Nếu sửa sau khi thấy mẫu hoặc thử lại, lượt tiếp theo được ghi là có trợ giúp. Khi chưa nói đủ, chọn **Cần luyện thêm**.
 - Nếu không nghe được, chọn **Em không nghe được** để học bằng chữ hoặc thử lần khác. Khi đang hội thoại, mở **Thiết bị gặp trục trặc?** để chuyển sang gõ hoặc dừng lượt. Lần gián đoạn được ghi riêng và không tính như một câu sai.
+
+## Thử một cuộc trò chuyện
+
+Chọn **Giao tiếp → Bài 20 lớp 6 → Vào hội thoại**. Em làm đội trưởng, chọn đi bộ hoặc xe buýt. Hỏi Cú quy định có mặt, tính giờ đi và sửa tin nhắn khi cả đội muốn dự phòng thêm năm phút. Với trận đấu lúc 9 giờ và yêu cầu có mặt trước 15 phút, đi bộ 20 phút thì cần đi lúc 8 giờ 20, còn đi xe buýt 10 phút thì đi lúc 8 giờ 30.
+
+- Mỗi câu chuyện có 5 lượt ở mẫu giáo lớn đến lớp 2, 6 lượt ở lớp 3–5 và 7 lượt ở lớp 6–9. Lượt đầu chọn hướng câu chuyện, các lượt sau mới tính kết quả. Em có thể nghe lại lời Cú, hỏi, trả lời hoặc sửa thông tin.
+- Nói trước khi bấm **Tự đối chiếu**. Nếu đã nghe trực tiếp, người lớn có thể xác nhận. Nói khác mẫu vẫn có thể đúng. Bấm **Thử lại** sau khi mở mẫu thì Cú ghi nhận đã có gợi ý.
+- Có thể gõ hoặc sửa lời chép rồi **So với mẫu trên máy**. Nếu máy chưa nhận ra, em tự đối chiếu hoặc chọn gửi riêng câu này cho AI. Khi học tiếp, chọn lại đúng bài rồi bấm **Tiếp tục**. Em có thể thử hướng khác khi hoàn thành.
+
+## Từ bốn bài đến một nhiệm vụ
+
+Trong **Nhiệm vụ**, chọn một việc muốn thử. Bốn lượt đầu mỗi lượt dùng lại một bài. Ở lượt cuối, một điều kiện thay đổi và em cần điều chỉnh sản phẩm, chẳng hạn báo lại phòng họp hoặc sửa lời mời. Khi quay lại một thử thách cuối đã mở, em vẫn làm tiếp được. Bản đồ chỉ lấy lần gặp đầu. Màn hình tổng kết có từng tiêu chí, bài nên tập thêm khi cần và một việc để làm cùng gia đình. Nhiệm vụ không thay đổi lịch hẹn của bài chính.
+
+## Đọc bản đồ năng lực
+
+Mở **Tiến bộ → Bản đồ năng lực** hoặc chọn hồ sơ trên **Bàn học → Dành cho phụ huynh**. Nếu em đã học nhiều khối, chọn khối muốn xem. Mở từng dòng để thấy ngày luyện, bài, nguồn nhận xét, gợi ý cho gia đình và đường vào luyện. Dấu bên trái là lượt gần nhất.
+
+| Kỹ năng | Hoạt động được tính |
+| --- | --- |
+| Nghe hiểu | Chọn đáp án sau khi phát tiếng. |
+| Từ vựng | Tự nhớ nghĩa trước khi mở thẻ. |
+| Phản xạ giao tiếp | Đáp lời trong hội thoại, luyện nhanh hoặc lượt nói thêm. |
+| Đặt câu hỏi | Đổi vai hoặc hỏi trong câu chuyện. |
+| Vận dụng vào tình huống mới | Đề hẹn mới hoặc thử thách cuối nhiệm vụ lần đầu. |
+
+Mỗi dòng lấy lượt hợp lệ cuối cùng của tối đa **5 bài khác nhau trong 28 ngày**, tính cả hôm nay. Dưới hai bài sẽ hiện **Chưa đủ dữ liệu**. Khi tất cả đều tự làm, dòng đó hiện **Tự làm**. Khi ít nhất một nửa còn cần hỗ trợ, dòng đó hiện **Cần hỗ trợ**. Các trường hợp còn lại hiện **Cần gợi ý**. Đây là quy tắc gợi ý luyện tập cho gia đình. Phản xạ thể hiện khả năng tự đáp, chưa đo tốc độ hoặc chấm phát âm.
+
+Bảng 7 ngày bên dưới đếm từng lượt, nên số liệu có thể khác bản đồ. Ví dụ, luyện một bài ba lần có thể tạo ba lượt trong tuần nhưng chỉ một bài trên bản đồ. Kết quả nghe bỏ qua lỗi thiết bị và các lượt chọn khi chưa phát tiếng có đánh dấu. Nhật ký cũ không có dấu này nên không thể phân biệt hồi tố. Bản in tóm tắt cả năm kỹ năng và phần so sánh tuần.
 
 ## Lịch hẹn và kết quả
 
@@ -63,12 +94,13 @@ Mỗi bài có hai tình huống dành riêng cho lượt hẹn. Khi em tự là
 
 Gia sư điều chỉnh riêng từng kỹ năng dựa trên hai đề khác nhau gần nhất. Lặp lại cùng một đề không tạo thành hai bằng chứng. Khi cả hai lượt cần trợ giúp, Cú tăng hỗ trợ và ưu tiên chỗ vướng chung. Khi cả hai đều tự làm được, em tự thử trước. Nếu chưa đủ dữ liệu, Cú dùng phần làm quen tương ứng hoặc mức vừa sức.
 
-Bảng ghi **số lượt tự làm / số lượt đã thử**, gồm cả lượt chưa nói được. Nghe độc lập yêu cầu âm thanh đã phát, em chọn đúng ngay lần đầu và chưa mở lời nghe. Với hội thoại, báo cáo tách tự đánh giá, người lớn xác nhận và AI nhận xét. Mức gợi ý là mức cao nhất đã dùng trong một lượt. Câu AI hỏi thêm là tùy chọn và không tạo thêm lượt vận dụng. Gia đình có thể đổi một chi tiết rồi mời em giải thích để kiểm tra lại nhận xét.
+Bảng ghi **số lượt tự làm / số lượt đã thử**, gồm cả lượt chưa nói được. Nghe độc lập yêu cầu âm thanh đã phát, em chọn đúng ngay lần đầu và chưa mở lời nghe. Với phần nói, báo cáo tách tự đánh giá, người lớn xác nhận, khớp mẫu trên máy và AI nhận xét chữ. Mức gợi ý là mức cao nhất đã dùng trong một lượt. Câu AI hỏi thêm là tùy chọn và không tạo thêm lượt vận dụng. Gia đình có thể đổi một chi tiết rồi mời em giải thích để kiểm tra lại nhận xét.
 
 ## Micro, AI và dữ liệu
 
+- Trong hội thoại nhiều lượt và nhiệm vụ, mở **Trò chuyện bằng giọng nói → Bật micro cho cuộc trò chuyện này**. Cú đọc trước, rồi mới mở micro. Nói xong, dừng một chút để máy chép. Khớp lựa chọn hoặc câu mẫu thì chuyển lượt. Nếu máy chưa chắc, em có thể xem lại. Nút **Dừng trò chuyện và tắt micro**, đổi màn hình hoặc ẩn thẻ trình duyệt đều dừng thu. Nếu thiết bị thiếu giọng đọc hoặc bộ chép, hãy nói trực tiếp rồi tự đối chiếu.
 - Bật **Tự đọc lời Cú và chép sau khi em dừng thu** nếu muốn. Bấm **Thu thử → Dừng thu**. Mỗi bản thu tối đa 45 giây. Trình duyệt cần quyền dùng micro trên HTTPS hoặc localhost. Lần đầu chép lời có thể cần mạng để tải bộ nhận dạng.
-- Chỉ khi em bấm **Gửi cho gia sư AI**, ứng dụng gửi chữ trong ô, lớp, thông tin bài tập và gợi ý hỗ trợ. Hãy kiểm tra bản chép và bỏ thông tin cá nhân. Tên hồ sơ, mã hồ sơ, lịch sử và tệp âm thanh không được đính kèm. Nếu dịch vụ không hoạt động, em vẫn tự đối chiếu được.
-- Góc gia sư giữ tiến độ riêng cho từng hồ sơ và khối trên thiết bị, gồm bước đang học, lịch hẹn, sổ tay và tối đa 2.000 lượt gần nhất mỗi khối. Bản sao lưu gia đình mang theo tiến độ này. Ứng dụng không lưu bản thu thử, câu gõ, bản chép hay đoạn hội thoại vào lịch sử gia sư. Đặt lại hồ sơ Tiếng Anh sẽ xóa cả tiến độ gia sư.
+- Chỉ khi em bấm **Gửi cho gia sư AI** hoặc **Gửi câu này cho AI**, ứng dụng gửi chữ trong ô, lớp, thông tin bài tập và gợi ý hỗ trợ. Trong câu chuyện, ngữ cảnh có lựa chọn đầu và các lời Cú đã soạn cho nhánh đó. Hãy kiểm tra bản chép và bỏ thông tin cá nhân. Tên hồ sơ, mã hồ sơ, lịch sử và tệp âm thanh không được đính kèm. Nếu dịch vụ không hoạt động, em vẫn tự đối chiếu được.
+- Góc gia sư giữ tiến độ riêng cho từng hồ sơ và khối trên thiết bị, gồm bước đang học, nhánh đã chọn, mức trợ giúp, kết quả từng bước, những chỗ từng vướng, lịch hẹn, sổ tay và tối đa 2.000 lượt gần nhất mỗi khối. Bản sao lưu gia đình mang theo tiến độ này. Ứng dụng không lưu bản thu thử, câu gõ, bản chép hay đoạn hội thoại vào lịch sử gia sư. Đặt lại hồ sơ Tiếng Anh sẽ xóa cả tiến độ gia sư.
 
 [Phiếu học thử theo khối](Phieu-Tieng-Anh.pdf) dùng khi muốn quan sát thêm ngoài ứng dụng. [Đề xuất và phiếu quan sát ban đầu](De-xuat-gia-su-Tieng-Anh.pdf) cùng [bản thử bốn bài](Thu-gia-su-Tieng-Anh.html) là tài liệu tham khảo trước khi mở rộng. Bản thử không ghi tiến độ học.

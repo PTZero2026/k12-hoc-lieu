@@ -27,6 +27,27 @@
     pending = null; el("family-import").value = "";
     el("family-preview").hidden = true;
   }
+  function showTutorMap(child,en) {
+    const levels=[...new Set([en.cursor[0],...Object.keys(en.tutor || {}).map(Number)])].filter(TutorPlan.enabled);
+    if (!levels.length) return;
+    const label=g=>g===0 ? "Mẫu giáo lớn" : gradeName(g);
+    text(report,"h4","Bản đồ năng lực Tiếng Anh · 28 ngày"+(levels.length===1 ? " · "+label(levels[0]) : ""));
+    const host=document.createElement("div");
+    const draw=g=>{
+      const state=en.tutor?.[g] || TutorPlan.empty();
+      const next=TutorPlan.recommend(en,g,state,lessons[g].length).i;
+      TutorMap.render(host,g,state,{next,
+        href:key=>defaultEn+"?ho-so="+encodeURIComponent(child.id)+"#ban-do-"+g+"-"+key});
+    };
+    if (levels.length>1) {
+      const select=text(text(report,"label","Khối lớp · "),"select","");
+      select.className="tm-select";
+      options(select,levels.map(g=>[g,label(g)]));
+      select.onchange=()=>draw(+select.value);
+    }
+    report.append(host);
+    draw(levels[0]);
+  }
   function practiceMetrics() {
     const total = {viewed:0,started:0,answered:0,correct:0};
     for (const person of K12Family.people()) {
@@ -82,16 +103,20 @@
       text(report,"h4","Bé đã làm được gì?");
       const evidence = [];
       for (const {grade,week,due,pending} of tutorWeeks) {
-        const labels = {use:"vận dụng",ask:"đặt câu hỏi",verify:"kiểm tra lời Cú",transfer:"đề mới sau 48 giờ"};
+        const labels = {use:"vận dụng",ask:"đặt câu hỏi",verify:"kiểm tra lời Cú",transfer:"đề mới sau 48 giờ",
+          dialogue:"hội thoại dài",question:"hỏi trong hội thoại",mission:"các bước nhiệm vụ"};
         const skills = week.stats.filter(row=>row.total && labels[row.kind])
           .map(row=>labels[row.kind]+" "+row.solo+"/"+row.total).join(", ");
-        const {self,adult,ai} = week.sources;
+        const {self,adult,ai,local=0} = week.sources;
         const totalHelp = week.aids.reduce((sum,n)=>sum+n,0);
         text(report,"p","Gia sư Tiếng Anh " + (grade === "0" ? "mẫu giáo lớn" : "lớp " + grade) + " · " + week.days + " ngày luyện riêng. " +
           (skills ? "Số lượt tự làm theo kỹ năng gồm " + skills + ". " : "") +
-          (self+adult+ai ? "Hội thoại có " + self + " lượt tự đánh giá, " + adult + " lượt người lớn xác nhận và " + ai + " lượt AI nhận xét. " : "") +
+          (self+adult+ai+local ? "Phần nói có " + self + " lượt tự đánh giá, " + adult + " lượt người lớn xác nhận, " +
+            ai + " lượt AI nhận xét chữ và " + local + " lượt khớp mẫu trên máy. " : "") +
           (totalHelp ? "Đã dùng gợi ý trong " + totalHelp + " lượt. " : "") +
           (week.devices ? "Có " + week.devices + " lần gián đoạn do thiết bị. " : "") +
+          (week.unheard ? "Đã bỏ qua "+week.unheard+" lượt chưa phát tiếng. " : "") +
+          (week.seen ? "Đã tách "+week.seen+" bước nhiệm vụ đã xem. " : "") +
           (week.repeated ? "Đã tách " + week.repeated + " lượt làm lại đề hẹn. " : "") +
           (pending ? "Có " + pending + " bài đến hẹn. Mời bé thử trước khi ôn. " : "") +
           (due ? "Có " + due + " cụm từ đến lịch ôn. " : "") +
@@ -160,6 +185,7 @@
         };
       }
     }
+    showTutorMap(child,en);
     practiceMetrics();
   }
   async function refresh() {

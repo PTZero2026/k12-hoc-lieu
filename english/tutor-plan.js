@@ -4,15 +4,16 @@
 // Calendar days are local to the learner, so tomorrow stays tomorrow across DST boundaries.
 const TutorPlan = (() => {
   const intervals = [1, 3, 7, 14];
-  const kinds = ["listen","talk","use","ask","verify","transfer","recall","voice"];
+  const kinds = ["listen","talk","use","ask","verify","transfer","recall","voice","dialogue","question","mission"];
   const delay = 48 * 60 * 60 * 1000;
   const enabled = grade => Number.isInteger(grade) && grade >= 0 && grade <= 9;
   const empty = () => ({ base: [], cards: {}, log: [] });
   function day(date = new Date()) {
     return Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 86400000;
   }
+  const eligible = e => e.kind !== "device" && !e.repeat && !e.seen && !e.unheard;
   function level(state) {
-    const marks = state.log.filter(e => e.kind !== "voice" && e.kind !== "device" && !e.repeat).slice(-6).map(e => e.mark);
+    const marks = state.log.filter(e => e.kind !== "voice" && eligible(e)).slice(-6).map(e => e.mark);
     if (marks.length < 2 && state.base.length < 5) return 1;
     // Each recent activity has twice the weight of an initial observation.
     const sample = state.base.filter(v => v != null).concat(marks,marks);
@@ -25,7 +26,7 @@ const TutorPlan = (() => {
     const sample = [], seen = new Set();
     for (let n=state.log.length-1; n>=0 && sample.length<2; n--) {
       const e = state.log[n];
-      if (e.kind !== kind || e.repeat) continue;
+      if (e.kind !== kind || !eligible(e)) continue;
       const key = e.i + (kind === "transfer" ? "-" + e.variant : "");
       if (seen.has(key)) continue;
       seen.add(key);
@@ -76,6 +77,52 @@ const TutorPlan = (() => {
     checkpoint(state,i).opened = true;
     return attempt;
   }
+  // Compact per-lesson memory survives the 2,000-row activity window.
+  // A guided mini-check never counts as an independent answer.
+  const difficulties = {
+    hearing:"nghe từng cụm", words:"nhớ nghĩa của từ", grammar:"ghép câu",
+    fluency:"mở lời", reason:"ghép dữ kiện", meaning:"hiểu ý chính",
+  };
+  function updateMemory(items,e) {
+    if (!eligible(e)) return;
+    if (e.mark === 2) {
+      for (const issue of Object.keys(difficulties)) {
+        const item = items[e.i+"-"+issue];
+        if (item?.kind === e.kind && item.solo == null && e.day >= item.day) item.solo = e.day;
+      }
+    } else if (e.issue && Object.hasOwn(difficulties,e.issue)) {
+      const key = e.i+"-"+e.issue, prev = items[key];
+      const days = (prev?.days || 0) + (prev?.day === e.day ? 0 : 1);
+      const item = items[key] = {kind:e.kind,day:e.day,days};
+      if (prev?.checked === e.day) item.checked = e.day;
+    }
+  }
+  function memory(state) {
+    if (state.memory) return state.memory;
+    const items = {};
+    for (const e of state.log) updateMemory(items,e);
+    return items;
+  }
+  function noteHelp(state,i,kind,issue,today = day()) {
+    state.memory ??= memory(state);
+    updateMemory(state.memory,{i,kind,issue,mark:1,day:today});
+  }
+  function checked(state,i,issue,today = day()) {
+    state.memory ??= memory(state);
+    const item = state.memory[i+"-"+issue];
+    if (item) item.checked = today;
+  }
+  function memories(state) {
+    return Object.entries(memory(state)).map(([key,item])=>{
+      const [i,issue] = key.split("-");
+      return {...item,i:+i,issue,label:difficulties[issue]};
+    }).sort((a,b)=>b.day-a.day || b.days-a.days || a.i-b.i);
+  }
+  function revisit(state,now = Date.now()) {
+    const due = new Set(pending(state,now));
+    return memories(state).filter(m=>m.solo == null && m.checked == null && !due.has(m.i))
+      .sort((a,b)=>Math.min(3,b.days)-Math.min(3,a.days))[0];
+  }
   function append(state,e) {
     state.log.push(e);
     if (state.log.length > 2000) state.log.shift();
@@ -100,7 +147,18 @@ const TutorPlan = (() => {
     if (aid && mark === 2) mark = 1;
     const row = {day:today,i,kind,mark,issue:mark === 2 ? "" : issue,ai};
     if (aid) row.aid = aid;
+    if (kind === "listen" && details.unheard) {
+      row.unheard = true;
+      row.mark = Math.min(1,mark);
+      append(state,row);
+      return;
+    }
     if (details.adult && !ai) row.adult = true;
+    if (details.local && !ai && !row.adult) row.local = true;
+    if (kind === "mission") {
+      row.part = details.part;
+      if (details.seen) row.seen = true;
+    }
     if (kind === "ask" || kind === "verify") row.variant = details.variant ?? 0;
     if (kind === "use" || kind === "verify") {
       const check = checkpoint(state,i);
@@ -117,8 +175,12 @@ const TutorPlan = (() => {
       state.checks ??= {};
       state.checks[i] = {round:check.round+1,due:complete ? 0 : now+delay};
     }
+    if (row.issue || state.memory || state.log.some(e=>e.issue)) {
+      state.memory ??= memory(state);
+      updateMemory(state.memory,row);
+    }
     append(state,row);
-    if (["ask","verify","transfer","extra"].includes(kind)) return true;
+    if (["ask","verify","transfer","extra","dialogue","question","mission"].includes(kind)) return true;
     if (kind === "recall") {
       const card = state.cards[i];
       // Early voluntary practice cannot advance the schedule.
@@ -159,6 +221,7 @@ const TutorPlan = (() => {
   }
   function advice(issue,grade) {
     if (grade < 3) return ({
+      hearing:"Đọc chậm từng đoạn để con chỉ tranh. Đọc lại cả câu rồi đổi tranh.",
       meaning:"Đọc một từ, cho con chọn giữa hai tranh rồi đổi chỗ tranh và thử lại.",
       reason:"Cùng con làm động tác hoặc xếp hai đồ vật theo lời nghe, rồi để con nói lại.",
       words:"Chỉ một hình quen thuộc, chờ con gọi tên rồi đổi sang hình khác.",
@@ -168,6 +231,7 @@ const TutorPlan = (() => {
     if (grade >= 8 && issue === "reason")
       return "Mời em chỉ ra chi tiết làm căn cứ, rồi hỏi có cách giải thích nào khác cũng phù hợp không.";
     return ({
+      hearing:"Nghe từng phần, dừng để nhắc lại, sau đó ghép hai phần ở tốc độ thường.",
       meaning:"Cho em nghe lại một cụm rồi hỏi cụm đó thay đổi ý câu thế nào.",
       reason:"Để em ghép hai chi tiết bằng tiếng Việt, vẽ hoặc chỉ lên đồng hồ trước khi nói tiếng Anh.",
       words:"Mời em giải thích một cụm trong sổ tay rồi đổi một từ và hỏi nghĩa thay đổi thế nào.",
@@ -178,25 +242,28 @@ const TutorPlan = (() => {
   function report(state, today = day()) {
     const period = state.log.filter(e => e.day <= today && e.day > today - 7);
     const week = period.filter(e => e.kind !== "device");
-    const before = state.log.filter(e => e.kind !== "device" && e.day <= today - 7 && e.day > today - 14);
+    const valid = week.filter(eligible);
+    const before = state.log.filter(e => eligible(e) && e.day <= today - 7 && e.day > today - 14);
     const count = rows => ({ total: rows.length, solo: rows.filter(e => e.mark === 2).length });
     const stats = kinds.map(kind => ({
-      kind, ...count(week.filter(e => e.kind === kind && !e.repeat)), previous: count(before.filter(e => e.kind === kind && !e.repeat))
+      kind, ...count(valid.filter(e => e.kind === kind)), previous: count(before.filter(e => e.kind === kind))
     }));
     const needs = {};
-    for (const e of week.slice().reverse()) {
-      if (e.issue && e.mark < 2 && !e.repeat) needs[e.issue] = (needs[e.issue] || 0) + 1;
+    for (const e of valid.slice().reverse()) {
+      if (e.issue && e.mark < 2) needs[e.issue] = (needs[e.issue] || 0) + 1;
     }
     const focus = Object.keys(needs).sort((a,b) => needs[b] - needs[a])[0];
-    const spoken = week.filter(e => ["talk","use","ask","verify","transfer","extra"].includes(e.kind));
+    const spoken = week.filter(e => ["talk","use","ask","verify","transfer","extra","dialogue","question","mission"].includes(e.kind));
     const fresh = spoken.filter(e => e.kind === "transfer" && !e.repeat);
     const sources = rows => ({
       ai:rows.filter(e => e.ai).length, adult:rows.filter(e => e.adult).length,
-      self:rows.filter(e => !e.ai && !e.adult).length,
+      self:rows.filter(e => !e.ai && !e.adult && !e.local).length,
+      ...(rows.some(e=>e.local) ? {local:rows.filter(e=>e.local).length} : {}),
     });
     return { stats, focus, needs, devices:period.length-week.length, repeated:week.filter(e=>e.repeat).length,
+      seen:week.filter(e=>e.seen).length, unheard:week.filter(e=>e.unheard).length,
       sources:sources(spoken), checks:sources(fresh), soloChecks:sources(fresh.filter(e=>e.mark===2)),
-      last:week.at(-1)?.i, focusLesson:focus && week.findLast(e=>!e.repeat && e.issue === focus)?.i,
+      last:week.at(-1)?.i, focusLesson:focus && valid.findLast(e=>e.issue === focus)?.i,
       aids:[1,2,3].map(n=>spoken.filter(e=>e.aid===n).length),
       days: new Set(week.map(e => e.day)).size,
       topics: [...new Set(week.map(e => e.i).reverse())], ai: week.filter(e => e.ai).length };
@@ -218,6 +285,6 @@ const TutorPlan = (() => {
     return missing;
   }
   return { enabled, empty, day, level, support, diagnostic, addCard, record, due, cards, recommend, report, advice, wordCheck,
-    checks, pending, checkpoint, beginCheck, device };
+    checks, pending, checkpoint, beginCheck, device, difficulties, memories, revisit, noteHelp, checked };
 })();
 if (typeof module !== "undefined" && module.exports) module.exports = TutorPlan;

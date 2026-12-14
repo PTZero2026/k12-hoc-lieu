@@ -38,6 +38,11 @@ const TutorGuides = (() => {
     const words = first.split(/\s+/);
     // Offer a longer frame when a short reply would give away the target word.
     const frame = kind === "talk" && unit.opening;
+    if (words.length === 1 && ["dialogue","question","mission"].includes(kind)) {
+      const letter=first[0].toUpperCase(), asking=first.endsWith("?");
+      const spoken=(asking ? "Từ để hỏi" : "Từ cần nói")+" bắt đầu bằng chữ "+letter+".";
+      return {cue:t.task,start:letter+"…"+(asking ? "?" : ""),spoken};
+    }
     const request = grade < 3 && words.length === 2 && /^please[.!]?$/i.test(words[1]);
     const start = frame ? frame + " …" :
       request ? "… please." :

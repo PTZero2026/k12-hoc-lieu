@@ -1,7 +1,7 @@
 "use strict";
 
 // Recordings live only inside this turn. Recognition uses the same local model as English Studio.
-function mountTutorMic(host, target, input, voiceMode = () => false) {
+function mountTutorMic(host, target, input, voiceMode = () => false, call) {
   host.innerHTML = '<div class="t-row"><button data-record>' + icon("mic") + 'Thu thử</button>' +
     '<span class="small muted">Tùy chọn · tối đa 45 giây</span></div>' +
     '<div hidden data-take><audio controls aria-label="Nghe lại giọng của em"></audio>' +
@@ -16,6 +16,7 @@ function mountTutorMic(host, target, input, voiceMode = () => false) {
   function idle() {
     record.innerHTML = icon("mic") + (clip ? "Thu lại" : "Thu thử");
     record.classList.remove("recording");
+    delete record.dataset.waiting;
     player.hidden = false;
     read.disabled = false;
   }
@@ -23,6 +24,7 @@ function mountTutorMic(host, target, input, voiceMode = () => false) {
     if (session?.recorder?.state === "recording") session.recorder.stop();
     stopTracks(session?.stream);
     clearTimeout(session?.timer);
+    session?.release?.();
     session = null;
     idle();
   }
@@ -44,13 +46,15 @@ function mountTutorMic(host, target, input, voiceMode = () => false) {
     if (session) {
       if (session.recorder) {
         if (session.recorder.state === "recording") session.recorder.stop();
-      } else pause();
+      } else if (session.auto) call.interrupt();
+      else pause();
       return;
     }
     stopSpeech();
     player.pause();
-    const job = session = {};
+    const job = session = {auto:!!call?.active()};
     record.textContent = "Hủy mở micro";
+    record.dataset.waiting="true";
     read.disabled = true;
     player.hidden = true;
     status.textContent = "Cho phép dùng micro nếu em muốn thu thử.";
@@ -58,19 +62,23 @@ function mountTutorMic(host, target, input, voiceMode = () => false) {
       const stream = await navigator.mediaDevices.getUserMedia({audio:true});
       if (session !== job || !host.isConnected) return stopTracks(stream);
       job.stream = stream;
-      const r = job.recorder = new MediaRecorder(stream);
-      const chunks = [];
-      r.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
-      r.onerror = () => {
+      const failed = () => {
         if (session !== job) return;
         stop();
         status.textContent = "Chưa thu được. Em có thể tự nói rồi đối chiếu.";
+        if (job.auto) call.interrupt();
       };
+      stream.getAudioTracks().forEach(track=>track.addEventListener("ended",failed,{once:true}));
+      const r = job.recorder = new MediaRecorder(stream);
+      const chunks = [];
+      r.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
+      r.onerror = failed;
       r.onstop = () => {
         if (session !== job) return;
         stop();
         if (!chunks.length) {
           status.textContent = "Bản thu quá ngắn. Thử lại nhé.";
+          if (job.auto) call.interrupt();
           return;
         }
         if (url) URL.revokeObjectURL(url);
@@ -83,20 +91,34 @@ function mountTutorMic(host, target, input, voiceMode = () => false) {
         if (voiceMode()) read.click();
       };
       r.start();
+      if (job.auto) {
+        // Stop after speech followed by a pause. If Web Audio is unavailable
+        // the stop button and hard recording limit still work.
+        job.release = watchTutorSpeech(stream,()=> {
+          if (session === job && r.state === "recording") r.stop();
+        },()=> {
+          if (session !== job) return;
+          stop();
+          call.interrupt("Cú chưa nghe thấy tiếng. Thử lại khi con sẵn sàng nhé.");
+        });
+      }
       job.timer = setTimeout(() => { if (r.state === "recording") r.stop(); }, 45000);
+      delete record.dataset.waiting;
       record.classList.add("recording");
       record.innerHTML = icon("stop") + "Dừng thu";
-      status.textContent = "Đang thu. Nói xong thì bấm Dừng thu.";
+      status.textContent = job.release ? "Đang nghe. Ngừng nói một chút để chuyển lượt." : "Đang thu. Nói xong thì bấm Dừng thu.";
     } catch {
       if (job !== session) return;
       stop();
       status.textContent = "Chưa mở được micro. Em vẫn có thể nói trực tiếp hoặc gõ câu trả lời.";
+      if (job.auto) call.interrupt();
     }
   };
   cancel.onclick = () => pending?.abort();
   read.onclick = async () => {
     if (!clip || session || pending) return;
     const controller = pending = new AbortController();
+    const auto = call?.active();
     clearTimeout(releaseTimer);
     read.disabled = record.disabled = true;
     cancel.hidden = false;
@@ -128,11 +150,15 @@ function mountTutorMic(host, target, input, voiceMode = () => false) {
             input.focus();
           };
           heard.append(use);
-          if (voiceMode() && !input.value.trim()) use.click();
+          if (auto && call.active()) {
+            input.value = text.slice(0,input.maxLength);
+            call.heard(input.value);
+          } else if (voiceMode() && !input.value.trim()) use.click();
         }
       }
     } catch (err) {
       status.textContent = controller.signal.aborted ? "Đã hủy chép lời." : err.message;
+      if (auto && call.active()) call.interrupt();
     } finally {
       pending = null;
       read.disabled = record.disabled = false;
@@ -140,5 +166,36 @@ function mountTutorMic(host, target, input, voiceMode = () => false) {
       releaseModelLater();
     }
   };
-  return { dispose, pause, playing: () => !!session, silence: () => player.pause() };
+  return { dispose, pause, playing: () => !!session, silence: () => player.pause(),
+    listen: () => { if (!session && !pending && host.isConnected) record.click(); } };
+}
+
+// Measure sound energy only. The audio graph has no output and closes with the take.
+function watchTutorSpeech(stream,done,quiet) {
+  let context;
+  try {
+    context = new AudioContext();
+    const analyser = context.createAnalyser();
+    context.createMediaStreamSource(stream).connect(analyser);
+    analyser.fftSize = 2048;
+    const frame = new Float32Array(analyser.fftSize);
+    const start = performance.now();
+    let last = start, voiced = 0, floor = .003;
+    const timer = setInterval(()=>{
+      if (context.state !== "running") return;
+      analyser.getFloatTimeDomainData(frame);
+      const volume = Math.sqrt(frame.reduce((sum,x)=>sum+x*x,0)/frame.length);
+      const now = performance.now();
+      if (volume > Math.max(.009,floor*3)) {
+        voiced++;
+        last = now;
+      } else floor = .9*floor+.1*volume;
+      if (voiced>=3 && now-last>=1450) done();
+      else if (voiced<3 && now-start>=9500) quiet();
+    },60);
+    return ()=>{clearInterval(timer); void context.close().catch(()=>{});};
+  } catch {
+    void context?.close().catch(()=>{});
+    return null;
+  }
 }

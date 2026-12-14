@@ -32,6 +32,9 @@ test("tutor roles, interrupted checks and help levels round trip without learner
   const entry={day:21001,i:2,mark:1,issue:"reason",ai:false,variant:1};
   const profile={
     base:[null,0,2,1,1], cards:{},
+    missions:{4:{marks:[1,2,1,0],aid:3,issue:"grammar",done:{day:21001,marks:[2,1,2,2,2]}}},
+    dialogues:{1:{branch:0,marks:[2,1,0,1,2],aid:1,issue:"hearing"}},
+    memory:{"2-hearing":{day:21001,kind:"listen",days:2,checked:21002,solo:21003}},
     work:{i:2,step:"listen",help:true,miss:0,read:true},
     practice:{3:{step:"use",aid:3,issue:"fluency"}},
     role:{i:3,step:"verify",variant:0,aid:1,issue:"meaning"},
@@ -39,11 +42,24 @@ test("tutor roles, interrupted checks and help levels round trip without learner
     log:[{...entry,kind:"transfer",aid:1,adult:true},{...entry,kind:"ask",ai:true},
       {...entry,kind:"verify",aid:2},{...entry,kind:"transfer",repeat:true},
       {day:21001,i:5,kind:"device",phase:"listen",mark:null,issue:"",ai:false},
-      {day:21001,i:5,kind:"extra",mark:2,issue:"",ai:false}],
+      {day:21001,i:5,kind:"extra",mark:2,issue:"",ai:false},
+      {day:21001,i:2,kind:"listen",mark:1,issue:"",ai:false,unheard:true},
+      {day:21001,i:19,kind:"mission",part:4,mark:2,issue:"",ai:false,local:true,seen:true},
+      {day:21001,i:1,kind:"dialogue",mark:2,issue:"",ai:false,local:true}],
   };
   input.english.tutor={7:profile};
   assert.deepEqual(JSON.parse(JSON.stringify(backup.parse(JSON.stringify(input)).data.english.tutor)),input.english.tutor);
   for (const edit of [
+    s=>s.log.at(-3).unheard=1, s=>s.log.at(-3).mark=2, s=>s.log.at(-1).unheard=true,
+    s=>s.missions[6]=s.missions[4], s=>s.missions[4].marks.push(2), s=>s.missions[4].done.marks.pop(),
+    s=>s.missions[4].done.text="private", s=>s.missions[4].done.day=-1, s=>s.missions[4].answer="private",
+    s=>s.log.at(-2).part=0, s=>s.log.at(-2).seen=1, s=>s.log.at(-1).seen=true,
+    s=>s.dialogues[1].recording="data:", s=>s.dialogues[1].marks.push(2),
+    s=>s.dialogues[1].branch=2, s=>s.dialogues[1].marks[0]=-1, s=>s.log.at(-1).ai=true,
+    s=>s.log.at(-1).adult=true, s=>s.log.at(-1).kind="talk",
+    s=>s.memory["2-hearing"].transcript="private", s=>s.memory["2-hearing"].days=0,
+    s=>s.memory["2-hearing"].kind="device", s=>s.memory["24-grammar"]=s.memory["2-hearing"],
+    s=>s.memory["0-secret"]=s.memory["2-hearing"], s=>s.memory["2-hearing"].solo="never",
     s=>s.role.i=-1, s=>s.role.step="use", s=>s.role.variant=2, s=>s.role.aid=4,
     s=>s.role.answer="secret", s=>s.role.transcript="secret", s=>s.checks[2].prompt="secret",
     s=>s.checks[2].due=-3, s=>s.checks[2].round=1.5, s=>s.checks[2].opened=1, s=>s.checks[0].opened=true,
