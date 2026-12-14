@@ -1,8 +1,112 @@
 "use strict";
 
-// Lessons 4–5: English invitation for the original task, then an independent transfer turn.
-// A null turn reuses a linked role play from situations.js. Grades 6–7 share a scene per pair.
+// Each row gives the opening prompt, then a variation, its task and a model.
+// Grades 6–7 use one row per listening/reply pair. English reply prompts come from the curriculum.
 const tutorTopics = {
+  0: [
+    ["Call the little one!", "Here comes Mum. Say hello!", "Con gọi và chào mẹ nhé.", "Hi, Mum!"],
+    ["Say hello at the door.", "Knock, knock! It’s Mum.", "Con mở cửa nhà đồ chơi và chào người vừa tới.", "Hello, Mum!"],
+    ["What did you find?", "A pencil is in the bag. What is it?", "Con gọi tên món trong túi.", "A pencil!"],
+    ["Ask me for a pen.", "You need a book. Ask me nicely.", "Con hỏi mượn sách thật lễ phép.", "A book, please."],
+    ["How does the bear feel?", "Look at my smile! I’m happy.", "Con nói bạn đang cảm thấy thế nào.", "You’re happy!"],
+    ["Invite me to play.", "Here’s my train. Let’s play!", "Con mời bạn chơi tàu hỏa.", "Let’s play trains!"],
+    ["Which fruit did you pick?", "Here is a pear for Bear.", "Con nói tên quả vừa lấy cho gấu.", "A pear!"],
+    ["What would you like to drink?", "We have juice today. Would you like some?", "Con gọi một cốc nước quả.", "Juice, please."],
+    ["What colour is the hat?", "My hat is blue now. What colour is it?", "Con nói màu mũ mới.", "It’s blue."],
+    ["What does Bunny need?", "It’s sunny. Bunny needs a cap.", "Con đưa cho thỏ món để đội.", "A cap!"],
+    ["Who says meow?", "Quack, quack! Who’s behind the curtain?", "Nghe tiếng kêu và gọi con vật mới.", "A duck!"],
+    ["Is the puppet a dog?", "Moo! Am I a cat?", "Rối kêu như bò. Con sửa tên con vật nhé.", "No, a cow!"],
+    ["Which room is it?", "It’s bedtime. Go to the bedroom.", "Con gọi tên phòng đi ngủ.", "The bedroom!"],
+    ["Tell me where the toy is.", "The toy is in the box now. Where is it?", "Nói chỗ giấu mới của đồ chơi.", "In the box."],
+    ["What would Bear like to buy?", "The shop has bananas. Ask for one.", "Con xin mua một quả chuối.", "A banana, please."],
+    ["What do you say to the toy car?", "Green light! The toy car can go.", "Con hô cho xe đồ chơi đi.", "Go now!"],
+    ["What’s the weather today?", "The snow is falling. What’s the weather?", "Con nói trời có tuyết.", "It’s snowy."],
+    ["Look up! How’s the weather?", "I see rain outside. Is it sunny?", "Con sửa lời Cú và nói thời tiết ngoài trời.", "No, it’s rainy."],
+    ["Show me and say the action!", "Jump like a bunny!", "Con giả vờ làm thỏ và hô lệnh nhảy.", "Let’s jump!"],
+    ["You’re the coach. What do we do?", "Now stand like a tree!", "Con ra lệnh đứng lên cho rối.", "Stand up!"],
+    ["Which ride did you hear?", "Choo-choo! Here comes the train.", "Con gọi tên phương tiện chạy trên đường ray.", "A train!"],
+    ["Where would you like to go?", "Let’s see the sea. Ask for a ticket to the beach.", "Con xin vé đi biển.", "The beach, please."],
+    ["What does the hungry dragon want?", "The rabbit wants a carrot. Feed the rabbit.", "Con đưa và gọi tên món thỏ muốn ăn.", "A carrot!"],
+    ["How shall we end the story?", "The dragon wakes up. Let’s play!", "Con rủ rồng chơi khi đã ngủ dậy.", "Let’s play, dragon!"],
+  ],
+  1: [
+    ["Who has the kite?", "My brother has a ball. Introduce him.", "Con giới thiệu bạn trai cầm bóng là anh hoặc em trai của con trong trò chơi.", "This is my brother."],
+    ["Introduce the boy to me.", "Look! She’s my sister. Who’s this?", "Đóng vai bạn nhỏ và giới thiệu chị hoặc em gái.", "This is my sister."],
+    ["Which pencil did you find?", "Find the red pencil. Tell me what you found.", "Nói tên và màu bút chì vừa tìm.", "A red pencil."],
+    ["Can you ask for a different colour?", "The blue pencils are gone. We have green ones.", "Con xin bút chì màu còn lại.", "A green pencil, please."],
+    ["Can you greet the boy with the ball?", "I’m Kim. I have a kite.", "Con chào bạn cầm diều.", "Hi, Kim!"],
+    ["Pretend you’re Mai. Introduce yourself and ask my name.", "Now you’re Tom. Meet a new friend.", "Con đóng vai Tom, giới thiệu mình rồi hỏi tên bạn.", "I’m Tom. What’s your name?"],
+    ["What two things are on your tray?", "My tray has rice and fish. What’s on it?", "Con kể lại hai món ăn.", "Rice and fish."],
+    ["It’s your turn. What would you like?", "The cafe has milk or juice. Choose one.", "Con gọi một món uống con thích.", "Juice, please."],
+    ["Which socks did you take?", "Take the blue socks this time.", "Con nói tên và màu đồ vừa lấy.", "Blue socks."],
+    ["Can you name both things in the bag?", "My bag has shoes and a hat now.", "Kể lại hai món mới trong túi.", "Shoes and a hat."],
+    ["Which animal is it? Make its sound!", "It says meow. Name it and make the sound.", "Gọi tên con vật rồi giả tiếng kêu.", "A cat. Meow!"],
+    ["Give me a clue about the bird.", "A fish swims in the pond. Give me a clue.", "Gợi ý cho bạn bằng việc cá làm được.", "It can swim."],
+    ["Where is the ball now?", "The ball is under the chair. Tell Teddy.", "Nói cho gấu bóng ở đâu.", "Under the chair."],
+    ["Where should Teddy hide it?", "Hide the ball on the bed this time.", "Chỉ cho gấu chỗ giấu mới.", "On the bed."],
+    ["Invite me to play outside.", "Let’s read. The library is open.", "Rủ bạn đến thư viện.", "Let’s go to the library."],
+    ["Where can we buy bread? Invite me.", "We have bread now. Let’s play on the swings.", "Rủ bạn đến công viên chơi đu.", "Let’s go to the park."],
+    ["Can you count the flowers aloud?", "Three yellow flowers are on the table. Count them.", "Con đếm từng bông đến đúng số.", "One, two, three!"],
+    ["How many flowers would you like?", "Two flowers for Dad. Ask the florist.", "Con xin đúng số hoa tặng bố.", "Two flowers, please."],
+    ["What do you tell your team to do with the ball?", "Catch the ball with your hands. Give the order.", "Con hô lệnh bắt bóng.", "Catch the ball!"],
+    ["Give the puppet a different action!", "The puppet is running. Tell it to clap instead.", "Đổi từ chạy sang vỗ tay.", "Clap your hands!"],
+    ["What colour is the bus?", "The train is red today. What colour is it?", "Con nói màu tàu hỏa.", "It’s red."],
+    ["Can you buy tickets for both friends?", "Three friends want to ride. Get a ticket for each.", "Con mua đủ vé cho ba bạn.", "Three tickets, please."],
+    ["What did you find in the box?", "There’s a toy duck in the basket. What did you find?", "Con gọi tên món đồ tìm được.", "A toy duck!"],
+    ["Who has feathers? What can it do?", "It has long ears and can jump. It’s a rabbit!", "Con giới thiệu con vật và nói nó làm được gì.", "It’s a rabbit. It can jump."],
+  ],
+  2: [
+    ["Who is the cake for?", "It’s Grandpa’s birthday. He likes green. Who gets the cake?", "Con nói bánh tặng ai.", "It’s for Grandpa."],
+    ["Who gets the card? What does he like?", "This card is for Mum. She likes music.", "Nói người nhận thiệp và sở thích.", "For Mum. She likes music."],
+    ["What do we do next?", "Open your book. Then draw a cat. What comes next after opening the book?", "Con nhắc việc thứ hai.", "Draw a cat."],
+    ["Can you ask a friend to help?", "There are books on the floor. Ask me to pick them up.", "Con nhờ Cú nhặt sách.", "Can you pick up the books?"],
+    ["What does Tom like doing?", "Tom likes drawing now. May likes singing. What about May?", "Con nói sở thích mới của May.", "May likes singing."],
+    ["Invite me to sing with you.", "I don’t like singing. I like dancing.", "Rủ Cú làm việc Cú thích.", "Let’s dance!"],
+    ["Please repeat the fruit order.", "One banana and two apples for the picnic, please.", "Nhắc lại đơn mới với số lượng từng loại.", "One banana and two apples."],
+    ["What can you order instead?", "No pears left. We still have apples. You need three pieces of fruit.", "Con mua ba quả loại còn hàng.", "Three apples, please."],
+    ["How can you tell which jacket is mine?", "My new jacket is blue with one pocket. Name one clue.", "Con nói một dấu hiệu của áo mới.", "It has one pocket."],
+    ["Check if this bag belongs to me.", "My hat is red. You found a red hat. Check with me.", "Con hỏi mũ đỏ có phải của Cú không.", "Is this your hat?"],
+    ["Give me one clue about the rabbit.", "A cat has a long tail and small ears. Give one clue.", "Nói một đặc điểm của mèo.", "It has a long tail."],
+    ["Give me two clues about the frog.", "It’s small and yellow. It swims in the pond. Give two clues.", "Nói màu và việc bạn nhỏ làm được.", "It’s yellow. It can swim."],
+    ["Tell me where the lamp is.", "The lamp is on the desk. The book is next to the bed. Where’s the lamp?", "Con nói vị trí mới của đèn.", "It’s on the desk."],
+    ["Where did you find the treasure?", "Is it next to the door? No, it’s in the basket!", "Con báo chỗ giấu mới.", "It’s in the basket."],
+    ["Can you give both directions?", "Go straight. Turn right at the tree.", "Con chỉ đường theo hướng rẽ mới.", "Go straight. Turn right at the tree."],
+    ["Guide the little postman.", "Walk straight to the bridge. Then turn left.", "Chỉ đường cho bạn đưa thư qua mốc mới.", "Go straight to the bridge. Turn left."],
+    ["What will keep you dry?", "It’s very sunny. You need something for your head.", "Con xin một món che nắng cho đầu.", "A sun hat, please."],
+    ["What’s the weather today and tomorrow?", "Today it’s rainy. Tomorrow it will be sunny.", "Con nói thời tiết hôm nay rồi ngày mai.", "It’s rainy today and sunny tomorrow."],
+    ["What does Ben do on Monday?", "Ben swims on Friday and draws on Monday. Tell me about Friday.", "Nói hoạt động và ngày bơi mới của Ben.", "He swims on Friday."],
+    ["Can we play on Tuesday? Suggest a better day.", "You’re busy on Friday and free on Sunday. Can we play on Friday?", "Đóng vai bạn bận thứ Sáu, đề nghị ngày rảnh.", "No. How about Sunday?"],
+    ["What two things go in the bag?", "Pack your socks and boots. Leave your hat at home.", "Con nhắc hai món cho vào túi.", "Socks and boots."],
+    ["Ask your friend for the missing thing.", "We have a hat, but we forgot the towel. Ask me for it.", "Con nhờ Cú lấy món quên mang.", "A towel, please."],
+    ["Can you tell the two steps in order?", "First, find the bear. Then cross the bridge.", "Con kể lại theo thứ tự mới.", "Find the bear. Then cross the bridge."],
+    ["How can the puppet get across?", "The bridge is gone. There’s a boat here. How can we cross?", "Con đề nghị cách qua sông cho rối khi không còn cầu.", "Let’s take the boat!"],
+  ],
+  3: [
+    ["Does Dad feed the cat? Tell me what each person does.", "Mai makes breakfast today. Dad feeds the cat. Is Mai feeding the cat?", "Sửa câu nhầm bằng hai việc hôm nay.", "Dad feeds the cat. Mai makes breakfast."],
+    ["Who makes soup? Ask me a question too.", "My uncle makes noodles. Tell your friend and ask about another dish.", "Giới thiệu người nấu và món ăn, rồi hỏi về món khác.", "My uncle makes noodles. Who makes rice in your story?"],
+    ["Can you pass on all three art club details?", "Art club is in Room Two before lunch. Bring a brush.", "Nhắn lại phòng, thời điểm và đồ mới.", "Room Two before lunch. Bring a brush."],
+    ["How do you know it’s the right box?", "The new box holds two rulers and one pen.", "Nêu dấu hiệu để chọn hộp mới.", "It has two rulers and one pen."],
+    ["Tell me where to meet and why the plan changed.", "The tree is gone. Our new meeting place is the school gate.", "Nhắn nơi hẹn mới và lý do.", "Meet at the school gate because the tree is gone."],
+    ["How do we play tag?", "In freeze tag, you stop when a friend taps you. Tell the new player.", "Em giải thích khi nào bạn phải đứng yên.", "Stop when a friend taps you."],
+    ["How do we make the snack? Give me all three steps.", "Put fruit in a cup. Add milk and stir. Teach me.", "Hướng dẫn ba bước làm món mới.", "First put fruit in a cup. Then add milk. Finally, stir."],
+    ["Did I get the drink right? Repeat your order.", "I ordered soup and juice. The waiter says soup and water.", "Em đóng vai khách và sửa đơn.", "Juice, please. I ordered soup and juice."],
+    ["What can I wear in the morning and take off later?", "It’s warm now but cold after sunset. What should I pack?", "Khuyên bạn mang đồ cho buổi tối và nói lý do.", "Pack a jacket because it gets cold after sunset."],
+    ["Ask me for a shirt that fits better.", "These shoes are too big. Ask the shop for another size.", "Em xin đôi giày vừa hơn.", "Do you have smaller shoes?"],
+    ["What does the owl do in the day and at night?", "The fox sleeps in the morning and plays in the evening.", "Kể hai hoạt động của cáo kèm thời điểm.", "It sleeps in the morning and plays in the evening."],
+    ["You’re the reporter. Tell us two facts about the fruit bat.", "The panda eats bamboo and sleeps under a tree. Report both facts.", "Làm phóng viên nói món ăn và chỗ ngủ.", "The panda eats bamboo and sleeps under a tree."],
+    ["Compare your clock with Ben’s.", "My clock is above the door. Ben’s is above the desk. Compare them.", "Đóng vai người nói, so sánh hai vị trí mới.", "Mine is above the door. Ben’s is above the desk."],
+    ["Is the chair really under the desk? Correct me.", "Put the box between the chairs. Mia says it goes behind them.", "Sửa lời Mia và chỉ đúng vị trí hộp.", "Put it between the chairs, not behind them."],
+    ["Where do you think I am? Give me one clue.", "People buy fruit here. I hear sellers calling. Where am I?", "Đoán nơi và nêu một dấu hiệu.", "I think it’s a market because people buy fruit there."],
+    ["How can I get to the park from the shop?", "Turn right at the shop. The cafe is beside the park.", "Chỉ đường cho bạn tới quán.", "Turn right at the shop. The cafe is next to the park."],
+    ["What was the weather like before? What’s it like now?", "It was windy. Now it’s sunny and warm.", "Kể thời tiết trước và sau khi thay đổi.", "It was windy, but now it’s sunny and warm."],
+    ["Where should we eat? Give me a reason.", "The rain has stopped. The hall is closed and the garden is dry.", "Đề nghị chỗ ăn theo tình hình mới và giải thích.", "Let’s eat in the garden because it’s dry and the hall is closed."],
+    ["Tell us the score. Who’s ahead?", "Red has two points. Blue scores a second point to make it two as well.", "Thông báo tỉ số mới và ai dẫn trước.", "It’s two to two. The teams are level."],
+    ["You’re the referee. Explain both rules.", "Stand inside the circle. Roll the ball to the cone.", "Em hô hai luật khi đổi trò chơi.", "Stand inside the circle and roll the ball to the cone."],
+    ["Choose a train. Where and when does it leave?", "The zoo train now leaves at twelve. The beach train still leaves at eleven. You want the zoo.", "Em nói chuyến đã chọn và giờ mới.", "I’ll take the zoo train at twelve."],
+    ["Ask about the time, then repeat the bus details.", "The bus leaves at ten from stop four. Check the stop and repeat both details.", "Em hỏi số bến rồi tự nhắc cả giờ và bến.", "Which stop is it? Stop four at ten."],
+    ["Can you tell the frog story in order?", "First we heard a splash. Then we saw wet footprints. A duck ran past.", "Kể lại cả ba sự việc theo trình tự mới.", "First we heard a splash, then we saw wet footprints. A duck ran past."],
+    ["Be the cat, then the dragon. What do they say?", "The rabbit lost a scarf. The duck found it. Give them a line each.", "Em đóng vai vịt hỏi và thỏ nhận lại khăn.", "Is this your scarf? Yes, thank you!"],
+  ],
   4: [
     ["When can Mum and Dad come?", "School ends at five today. Dad is free at five. Who can pick Mia up?", "Trường tan lúc năm giờ. Ai đón Mia được ngay?", "Dad can pick her up at five."],
     ["How can we share the jobs?", null],
@@ -83,18 +187,73 @@ const tutorTopics = {
     ["You have no bags today and need to read quietly. Which seat would you prefer?", "Chọn ghế theo nhu cầu mới và nêu lý do.", "I’d prefer the window seat because it’s quiet and I have no bags."],
     ["Nina now says she heard a cat. Leo still saw only a shadow. What can we say for sure?", "Ghép hai lời kể và nêu điều còn chưa chắc.", "Nina heard a cat and Leo saw a shadow. We don’t know if it was the cat."],
   ],
+  8: [
+    ["How did Grandma travel, and what is different today?", "Grandma used to cycle to school. A tram now stops nearby, but traffic is heavier. Report the changes.", "Kể cách bà đi học trước kia và hai thay đổi hiện nay.", "Grandma cycled to school. Now there’s a tram nearby and more traffic."],
+    [null, "A bike ride takes fifteen minutes. The bus ride takes ten, but the wait varies. Which journey is quicker overall?", "So sánh hai cách đi và hỏi dữ kiện còn thiếu để biết tổng thời gian.", "The ride on the bus is shorter, but waiting adds time. How long is the wait?"],
+    ["What were the two vote counts, and who was missing?", "Fourteen pupils voted for chess, nine for drama and three did not answer. Give a short report.", "Báo số phiếu từng lựa chọn và số bạn chưa trả lời.", "Chess received fourteen votes and drama nine. Three pupils didn’t answer."],
+    [null, "Drama has fifteen votes. Music has thirteen. Six pupils still have to vote. Can we announce a winner?", "Nêu nhóm đang dẫn, cách biệt và lý do chưa thể chốt.", "Drama leads by two, but six votes are still missing. Music could still win."],
+    ["What did the speaker do, and what did they not realise?", "I read your poem aloud because I admired it. I didn’t know you wanted it kept in our group.", "Tóm tắt việc xảy ra, động cơ và mong muốn của tác giả.", "The speaker liked the poem and read it aloud without realising the writer wanted it kept in the group."],
+    [null, "A friend has put your unfinished comic on the class board. They meant to celebrate it. Respond to your friend.", "Nói cảm xúc, yêu cầu xử lý bây giờ và đề nghị cho lần sau.", "I appreciate the thought, but I feel uncomfortable. Please take it down and ask me before showing my work next time."],
+    ["What changed about the first serving? What could students do next?", "The canteen offered half bowls of soup with free refills. Less soup was thrown away. Report the plan and result.", "Tóm tắt cách phát súp, lựa chọn của người ăn và điều quan sát được.", "The canteen served half bowls and offered free refills. Less soup was wasted."],
+    [null, "After switching to smaller first portions, we found less food left. We also served a popular dish. Explain cautiously.", "Nêu một nguyên nhân có thể và một cách kiểm tra vai trò của món ăn.", "Smaller portions may help, but the favourite dish could matter too. Can we compare portions on days with the same dish?"],
+    ["What is the benefit of borrowing, and what are pupils worried about?", "The club lends boots for free. Some families worry the small sizes may be gone by Friday.", "Nêu lợi ích và điều gia đình đang lo.", "Families can borrow boots for free. Some worry that small sizes may be gone by Friday."],
+    [null, "Eight pupils need six calculators at different times. Suggest a fair way to lend them.", "Nêu quy tắc và giải thích cách giúp nhiều bạn được dùng.", "I’d ask when each pupil needs one and use time slots. That way pupils can share the six calculators."],
+    ["What happened to both the bird count and the observation time?", "We recorded more butterflies on Saturday. We also spent three hours outside instead of one.", "Tóm tắt hai thay đổi, không kết luận số bướm trong vườn đã tăng.", "We saw more butterflies and watched for three hours instead of one."],
+    [null, "We saw eight birds in ten minutes and twelve in thirty. Compare equal periods or propose a fair new count.", "So theo cùng thời lượng hoặc đề xuất đếm lại công bằng hơn.", "The first rate was eight per ten minutes and the second was four. We could repeat both counts over ten minutes."],
+    ["What did people do with the lamps? What happened to the bill?", "In April the class closed windows while the air conditioner was on. The electricity bill fell. School ended early that month.", "Nêu việc lớp làm, thay đổi trên hóa đơn và một thay đổi khác trong tháng.", "The class closed the windows. The bill was lower, and school ended early that month."],
+    [null, "The bill fell after we fitted new lights. The classroom was also empty for a week. What might have helped?", "Nêu hai cách giải thích có thể cho khoản giảm.", "The new lights may use less power. An empty room may also need less lighting."],
+    ["Where does each group want the new crossing?", "Teachers want a shelter at the gate. Drivers prefer the bus stop near the corner. Report both views.", "Tường thuật địa điểm từng nhóm đề nghị cho nhà chờ.", "Teachers prefer the gate, while drivers want the shelter by the bus stop near the corner."],
+    [null, "Pupils want a quiet reading room. The drama club wants rehearsal space in the same room.", "Nêu hai nhu cầu và một cách chia phòng hợp lý.", "Readers need quiet and actors need space. Could we reserve the room for reading in the morning and rehearsals after school?"],
+    ["What did the stream look like before and after the storm?", "A photo from Monday shows a dry path. After Tuesday’s rain, we saw puddles. Give a short report.", "Tả hai thời điểm và cho biết đâu là thông tin từ ảnh.", "Monday’s photo shows a dry path. We saw puddles after Tuesday’s rain."],
+    [null, "A morning photo shows a clear lake. At sunset it looks orange. What should we check before explaining the change?", "Tả điều thay đổi và nêu một điều cần kiểm tra.", "The lake looked clear in the morning and orange at sunset. Could the different light explain the colour?"],
+    ["What does each candidate do for the team?", "Rae organises practice. Tim helps nervous players relax. Both want to be team leaders.", "Giới thiệu việc mỗi ứng viên đã làm và vai trò cả hai muốn.", "Rae organises practice and Tim helps nervous players relax. Both want to lead."],
+    [null, "Jo plans every practice. Lee helps players settle arguments. The team keeps missing practice. Recommend a leader.", "Em chọn người dẫn dắt, nêu tiêu chí và dẫn chứng.", "I’d choose Jo because regular practice matters now. Jo already plans every session."],
+    ["What went well? What did the group miss, and why?", "The guide answered every question, but rain stopped the outdoor tour. Report what went well and what changed.", "Tóm tắt điểm tốt, phần bị gián đoạn và lý do.", "The guide answered every question, but rain stopped the outdoor tour."],
+    [null, "The workshop was fun, but we had only five minutes to try the tools. Give feedback to the organiser.", "Nêu điểm tốt, điều chưa thuận lợi và một cải tiến khả thi.", "I enjoyed the workshop, but five minutes was too short for practice. Could we have a longer hands-on session?"],
+    ["What did the narrator and the second witness each say?", "The caretaker says the hall was empty at three. A singer says she entered at four. Retell both reports.", "Gắn đúng người với điều họ kể và giờ tương ứng.", "The caretaker said the hall was empty at three. The singer said she entered at four."],
+    [null, "One pupil saw the door shut. Another opened it after lunch. Ask about the order of events.", "Đặt câu hỏi phân biệt thời điểm nhìn thấy và lúc mở cửa.", "Did the first pupil see the closed door before or after the other pupil opened it?"],
+  ],
+  9: [
+    ["What are the two costs, and what can’t the mechanic promise?", "A second-hand laptop costs half as much as a new one. Its battery life is unknown. A new one would use our savings.", "Tóm tắt khác biệt chi phí và điều chưa biết, chưa cần chọn mua.", "The used laptop costs half as much, but we don’t know how long the battery lasts. A new one would use our savings."],
+    [null, "A camera repair is thirty dollars with no warranty. A replacement is eighty with a year of cover. How would you decide?", "So lợi ích trước mắt với rủi ro và nêu điều có thể làm em đổi quyết định.", "Repair saves fifty dollars now, but we could pay again if it fails. I’d ask how reliable the repair is before choosing."],
+    ["Who took part in the later-start trial, how long was it and what did they think?", "One class tested longer breaks for ten days. Only pupils who signed up were interviewed, and most enjoyed them.", "Báo thời gian, nhóm được phỏng vấn và ý kiến của nhóm đó.", "The class tested longer breaks for ten days. Most of the volunteers interviewed enjoyed them."],
+    [null, "A voluntary reading period helped twelve keen readers for a week. Should every class adopt it? What would you check?", "Nêu giới hạn của bằng chứng và thiết kế một bước kiểm tra rộng hơn.", "The group was small and keen on reading. I’d include reluctant readers and compare participation over a term before deciding."],
+    ["What do both teams want? What supports each claim?", "Two groups need the recording room at noon. The choir reserved it on Monday. The podcast deadline is tonight.", "Tóm tắt điều trùng nhau và lý do của từng nhóm, chưa phân xử.", "Both need the studio at noon. The choir booked it on Monday and the podcast is due tonight."],
+    [null, "Team Red booked the hall. Team Blue has its only dress rehearsal today. Propose a fair plan and answer an objection.", "Nêu nguyên tắc, giải pháp cụ thể và cách trả lời nếu đội đỏ phản đối.", "I’d keep Red’s booking and ask if they can share. If Red needs the whole slot, I’d help Blue find a similar room today."],
+    ["What costs more initially, and what must happen for savings to be possible?", "Reusable lunch boxes cost more to buy. They can save money only if most are returned undamaged.", "Tóm tắt chi phí đầu và hai yêu cầu đối với hộp được trả.", "The boxes cost more up front. Most need to come back in good condition for savings to be possible."],
+    [null, "A cafeteria wants to replace disposable forks with metal ones. Design a pilot that tests whether it saves money.", "Nêu phạm vi, thời gian, chi phí cần tính và tiêu chí thành công.", "Try metal forks in one class for a month. Include purchase, losses and washing. Compare cost per meal with disposable forks and continue only if it is lower."],
+    ["What does the advert say about the package, and what is left out?", "An advert describes shoes as green because the box uses recycled paper. It gives no details about the soles.", "Tóm tắt điều quảng cáo nói và chi tiết còn thiếu về giày.", "The advert mentions recycled paper in the box but gives no information about the soles."],
+    [null, "A shirt is labelled “responsible” because the factory uses solar power. The fibre source isn’t listed. What can you check?", "Phân biệt điều có thể kiểm tra, phần chưa biết và nguồn cần tìm thêm.", "I can check the factory’s energy records, but solar power says little about the fibres. I’d request a materials list and sourcing information."],
+    ["What would visitors gain, and what would change for the birds?", "A viewing deck could help families see the wetlands. It would place groups near a heron nesting site.", "Nêu hai tác động dự kiến, giữ đúng mức độ chắc chắn.", "The deck could give families a view of the wetlands and bring groups near nesting herons."],
+    [null, "A riverside path gives a clear view but passes a nest. A hillside route is longer and farther from the nest. Defend one option.", "Chọn lối đi, nêu lý do, bất lợi và một cách giảm bất lợi.", "I’d choose the hillside route to leave space around the nest. It takes longer, so I’d add resting places along the way."],
+    ["What do the residents want, and how often does the group need to practise?", "Neighbours need a quiet lunch break. Our choir needs one rehearsal each school day.", "Tóm tắt mong muốn của hàng xóm và tần suất tập hát của nhóm.", "The neighbours want quiet at lunchtime. The choir needs to rehearse once every school day."],
+    [null, "The choir needs a weekly practice. The reading room must be quiet from five. Today is 2 May. Can we try sharing the building?", "Đề xuất lịch thử phù hợp, nêu lợi ích cho hai bên và hẹn ngày cùng đánh giá.", "Could we try Fridays from four to four forty-five for three weeks? The choir can meet weekly and finish before quiet time. Let’s review noise and attendance on 24 May."],
+    ["What can the council fund, and which groups have different needs?", "Our school can buy one large screen or six reading lamps. The film club and evening readers both need equipment.", "Nêu hai phương án có số lượng cụ thể và hai nhóm có nhu cầu.", "The school can buy one large screen or six lamps. The film club and evening readers both need equipment."],
+    [null, "We can fund a late bus for shift workers or shaded seats for people waiting at midday. Which should come first?", "Chọn một phương án có lý do, chỉ ra nhu cầu bị bỏ ngỏ và đề xuất bước tiếp theo.", "I’d fund the late bus so shift workers can get home. People waiting at midday would still lack shade. I’d ask the council to price a smaller shelter for the next round."],
+    ["What made the headlines, and what did the longer record show?", "A town had a very dry April. Its average annual rainfall over the last thirty years was higher than in the previous thirty.", "Nêu hiện tượng ngắn hạn và kết quả so sánh dài hạn, giữ đúng mốc thời gian.", "April was very dry, but average annual rainfall was higher in the last thirty years than in the previous thirty."],
+    [null, "Yesterday was colder than usual, but this winter’s average is higher than last winter’s. Does the cold day disprove the report?", "Giải thích cách hai nhận xét cùng đúng và nêu mốc so sánh của mỗi nhận xét.", "No. Yesterday was colder than a typical day at this time of year. The report compares two whole winters. Other warmer days can raise the average even with a cold day."],
+    ["What improved, and what else changed when the new coach arrived?", "Our runners recorded faster times after moving to a new track. They also began training in smaller groups that week.", "Tóm tắt kết quả và cả hai thay đổi cùng thời điểm, giữ thái độ thận trọng về nguyên nhân.", "The runners got faster after moving to a new track. They also started training in smaller groups that week."],
+    [null, "Our team made fewer mistakes after watching match videos. It also got more practice time. What can we conclude?", "Phân biệt điều quan sát được với hai cách giải thích và nêu cách đối chiếu.", "We made fewer mistakes. Videos might have helped, but extra practice might have mattered too. I’d compare similar matches after equal practice time with and without video review."],
+    ["How does tourism help the village, and what happens on the paths at weekends?", "Visitors support local bakers, but tour buses block the village square on Sundays. Staggered stops might help.", "Tóm tắt lợi ích và khó khăn ở địa điểm cụ thể. Nếu nhắc giải pháp, nói rõ đó mới là dự kiến.", "Visitors bring business to local bakers. Tour buses block the square on Sundays. Staggered stops might help."],
+    [null, "The island’s cafes depend on tourists, but the ferry queue blocks a lane every Sunday. Propose a trial and a fair way to assess it.", "Đề xuất thử một biện pháp, nêu rủi ro và cách đo cả lợi ích lẫn rủi ro.", "I’d test timed ferry tickets for four Sundays. Fewer visitors might hurt cafes, so I’d compare queue lengths and cafe sales with similar Sundays before the trial."],
+    ["What does the second voice reveal, and what do listeners still disagree about?", "In a radio play, a child opens a box and finds a torn map. The audience still debates who put it there.", "Tóm tắt điều được phát hiện và điều khán giả vẫn tranh luận.", "A child finds a torn map in a box. The audience disagrees about who put it there."],
+    [null, "A torn note appears in a library book. The librarian knows the last line without looking. Give the story a different ending and defend it.", "Kể một kết thúc mới, viện dẫn một dấu hiệu và cân nhắc một cách hiểu khác.", "In my ending, the librarian wrote the note. She knows the last line without reading it. She might have seen it before, but I like the idea that she has finally found her own words."],
+  ],
 };
 function tutorTurn(g, i, apply) {
   const a = activity(g,i);
-  const row = tutorTopics[g][g < 6 ? i : Math.floor(i/2)];
+  const paired = g === 6 || g === 7;
+  const row = tutorTopics[g][paired ? Math.floor(i/2) : i];
   if (!apply) return {
-    prompt: g < 6 ? row[0] : a.englishPrompt ? a.speak : "Tell me two important details you heard.",
+    prompt: a.englishPrompt ? a.speak : paired ? "Tell me two important details you heard." : row[0],
     task: a.translation || a.speak, example: a.model, situation: a.audio,
   };
-  // In a listening/reply pair, the first turn asks for a retelling and the next one for a decision.
-  if (g >= 6 && i % 2 === 0) return tutorTurn(g,i+1,false);
-  const linked = speakingSituations[g].find(s => s.lesson === i+1);
-  if (linked) return { prompt: linked.audio, task: linked.task, example: linked.example, situation: linked.audio };
-  const [prompt,task,example] = g < 6 ? row.slice(1) : row;
-  return { prompt, task, example, situation: a.audio };
+  // In the original pairs the second activity continues the same scene.
+  if (paired && i % 2 === 0) return tutorTurn(g,i+1,false);
+  if (g >= 4 && g <= 7) {
+    const linked = speakingSituations[g].find(s => s.lesson === i+1);
+    if (linked) return { prompt: linked.audio, task: linked.task, example: linked.example, situation: linked.audio };
+  }
+  const [prompt,task,example] = paired ? row : row.slice(1);
+  return { prompt, task, example, situation: g < 4 || g >= 8 ? prompt : a.audio };
 }

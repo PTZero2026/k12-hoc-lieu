@@ -6,7 +6,7 @@ const TutorPlan = (() => {
   const intervals = [1, 3, 7, 14];
   const kinds = ["listen","talk","use","ask","verify","transfer","recall","voice"];
   const delay = 48 * 60 * 60 * 1000;
-  const enabled = grade => Number.isInteger(grade) && grade >= 4 && grade <= 7;
+  const enabled = grade => Number.isInteger(grade) && grade >= 0 && grade <= 9;
   const empty = () => ({ base: [], cards: {}, log: [] });
   function day(date = new Date()) {
     return Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 86400000;
@@ -86,7 +86,9 @@ const TutorPlan = (() => {
   // Repeat each skill with a more accessible or more demanding listening text.
   function diagnostic(g, base) {
     const n = base.length;
-    const grade = (n === 2 || n === 3) && base[n-2] != null ? g + (base[n-2] === 2 ? 1 : -1) : g;
+    const step = (n === 2 || n === 3) && base[n-2] != null ? (base[n-2] === 2 ? 1 : -1) : 0;
+    // Keep the youngest learners in picture-based activities.
+    const grade = Math.max(0,Math.min(g < 3 ? 2 : 9, g + step));
     return { grade, i: [0, 4, 10, 18, 1][n], kind: ["listen", "words", "listen", "words", "talk"][n] };
   }
   function addCard(state, i, today = day()) {
@@ -155,7 +157,16 @@ const TutorPlan = (() => {
     const oldest = [...recent.values()].sort((a,b) => a.day - b.day)[0];
     return { i: oldest.i, reason: "Em đã thử đủ các chủ đề. Ôn lại bài lâu nhất nhé." };
   }
-  function advice(issue) {
+  function advice(issue,grade) {
+    if (grade < 3) return ({
+      meaning:"Đọc một từ, cho con chọn giữa hai tranh rồi đổi chỗ tranh và thử lại.",
+      reason:"Cùng con làm động tác hoặc xếp hai đồ vật theo lời nghe, rồi để con nói lại.",
+      words:"Chỉ một hình quen thuộc, chờ con gọi tên rồi đổi sang hình khác.",
+      grammar:"Nói một mẫu thật ngắn. Cùng con đổi tên đồ vật hoặc người trong mẫu.",
+      fluency:"Cùng con nói chậm một lần, rồi mời con tự nói một từ hoặc một cụm ngắn.",
+    })[issue] || "Đổi một bức tranh và mời con nói lại.";
+    if (grade >= 8 && issue === "reason")
+      return "Mời em chỉ ra chi tiết làm căn cứ, rồi hỏi có cách giải thích nào khác cũng phù hợp không.";
     return ({
       meaning:"Cho em nghe lại một cụm rồi hỏi cụm đó thay đổi ý câu thế nào.",
       reason:"Để em ghép hai chi tiết bằng tiếng Việt, vẽ hoặc chỉ lên đồng hồ trước khi nói tiếng Anh.",

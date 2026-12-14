@@ -87,7 +87,7 @@
           .map(row=>labels[row.kind]+" "+row.solo+"/"+row.total).join(", ");
         const {self,adult,ai} = week.sources;
         const totalHelp = week.aids.reduce((sum,n)=>sum+n,0);
-        text(report,"p","Gia sư Tiếng Anh lớp " + grade + " · " + week.days + " ngày luyện riêng. " +
+        text(report,"p","Gia sư Tiếng Anh " + (grade === "0" ? "mẫu giáo lớn" : "lớp " + grade) + " · " + week.days + " ngày luyện riêng. " +
           (skills ? "Số lượt tự làm theo kỹ năng gồm " + skills + ". " : "") +
           (self+adult+ai ? "Hội thoại có " + self + " lượt tự đánh giá, " + adult + " lượt người lớn xác nhận và " + ai + " lượt AI nhận xét. " : "") +
           (totalHelp ? "Đã dùng gợi ý trong " + totalHelp + " lượt. " : "") +
@@ -95,7 +95,7 @@
           (week.repeated ? "Đã tách " + week.repeated + " lượt làm lại đề hẹn. " : "") +
           (pending ? "Có " + pending + " bài đến hẹn. Mời bé thử trước khi ôn. " : "") +
           (due ? "Có " + due + " cụm từ đến lịch ôn. " : "") +
-          (week.focus ? "Ở bài " + (week.focusLesson+1) + ", gia đình có thể cùng con tập thêm. " + TutorPlan.advice(week.focus) :
+          (week.focus ? "Ở bài " + (week.focusLesson+1) + ", gia đình có thể cùng con tập thêm. " + TutorPlan.advice(week.focus,+grade) :
             "Mở mục Tiến bộ trong góc gia sư để xem từng kỹ năng."));
       }
       if (runs.length) {

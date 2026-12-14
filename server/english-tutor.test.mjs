@@ -6,38 +6,64 @@ import plan from "../english/tutor-plan.js";
 import english from "../english/curriculum.js";
 
 const read = file => readFileSync(new URL("../" + file, import.meta.url),"utf8");
+const grades = Array.from({length:10},(_,g)=>g);
+const added = [0,1,2,3,8,9];
+const invalidGrades = [-1,10,12,1.5,"4",null,undefined,NaN];
 const context = vm.createContext({});
 for (const file of ["english/curriculum.js","english/situations.js","english/tutor-topics.js",
-    "english/tutor-guides.js",...[4,5,6,7].map(g => "english/guides/grade-"+g+".js")])
+    "english/tutor-guides.js",...grades.map(g => "english/guides/grade-"+g+".js")])
   vm.runInContext(read(file), context, {filename:file});
 const {activity, lessons} = english;
 
-test("each grade 4–7 lesson has a second conversation task, a Vietnamese instruction and a new model", () => {
+test("English Studio loads all tutor grades in the curriculum and excludes unsupported values", () => {
+  const html = read("english/index.html");
+  const scripts = [...html.matchAll(/<script src="guides\/grade-(\d+)\.js"><\/script>/g)];
+  assert.deepEqual(scripts.map(match=>Number(match[1])),grades);
+  assert.deepEqual([...lessons.keys()],grades);
+  for (const g of invalidGrades) assert.equal(plan.enabled(g),false);
+});
+
+test("all lessons have a second conversation task, a Vietnamese instruction and a new model", () => {
+  const variations = new Set(), openings = new Set();
   let count=0;
   for (const [g,grade] of lessons.entries()) {
-    assert.equal(plan.enabled(g), g >= 4 && g <= 7);
-    if (!plan.enabled(g)) continue;
+    assert.equal(plan.enabled(g),true);
     for (const i of grade.keys()) {
       const first = context.tutorTurn(g,i,false), next = context.tutorTurn(g,i,true);
       for (const t of [first,next]) {
         for (const key of ["prompt","task","situation","example"]) assert.ok(t[key]?.trim(),g+"-"+i+key);
         assert.match(t.task,/[^\x00-\x7F]/);
       }
-      assert.equal(first.example,activity(g,i).model);
+      const a = activity(g,i);
+      assert.equal(first.situation,a.audio);
+      assert.equal(first.example,a.model);
+      if (a.englishPrompt) assert.equal(first.prompt,a.speak);
+      if (added.includes(g)) {
+        assert.equal(next.situation,next.prompt);
+        assert.notEqual(next.situation,a.audio);
+        openings.add(first.prompt);
+        variations.add(next.prompt);
+      }
       assert.notEqual(first.prompt,next.prompt);
       assert.notEqual(first.example,next.example);
       count++;
     }
   }
-  assert.equal(count,96);
+  assert.equal(count,240);
+  assert.equal(variations.size,144);
+  assert.deepEqual([...variations].filter(x=>openings.has(x)),[]);
 });
 
 test("initial questions adapt separately for listening and words and later independent work reduces support", () => {
-  for (let g=4;g<=7;g++) for (let n=0;n<5;n++) {
+  for (const g of grades) for (let n=0;n<5;n++) {
     for (const score of [0,1,2]) {
       const diagnostic=plan.diagnostic(g,Array(n).fill(score));
       assert.ok(activity(diagnostic.grade,diagnostic.i).audio);
-      assert.equal(diagnostic.grade,n === 2 || n === 3 ? g+(score===2?1:-1) : g);
+      const target = n === 2 || n === 3 ? g+(score===2?1:-1) : g;
+      assert.equal(diagnostic.grade,Math.max(0,Math.min(g<3 ? 2 : 9,target)));
+      assert.equal(diagnostic.kind,["listen","words","listen","words","talk"][n]);
+      if (g < 3 && diagnostic.kind === "listen")
+        assert.ok(activity(diagnostic.grade,diagnostic.i).options.every(o=>o.art));
     }
   }
   const s=plan.empty();
@@ -114,7 +140,7 @@ test("tutor feedback sends just this turn and validates the structured reply",as
       return Response.json({status:"completed",output_text:JSON.stringify(output)});
     },
   });
-  const ask=(answer,extend=false)=>window.K12Assessment.tutorFeedback({...context.tutorTurn(4,2,false),grade:4,extend,
+  const ask=(answer,extend=false,turn={...context.tutorTurn(4,2,false),grade:4})=>window.K12Assessment.tutorFeedback({...turn,extend,
     name:"Private",recording:"Private",history:"Private",studentAnswer:answer,support:"Luyện vừa sức",retry:false},new AbortController());
   const res=await ask("In the hall.");
   assert.equal(res.focus,"meaning");
@@ -122,7 +148,20 @@ test("tutor feedback sends just this turn and validates the structured reply",as
   assert.doesNotMatch(sent[0].input[0].content,/Private/);
   assert.equal(JSON.parse(sent[0].input[0].content).studentAnswer,"In the hall.");
   await assert.rejects(ask("a".repeat(601)));
+  for (const grade of invalidGrades) await assert.rejects(ask("Yes.",false,{grade}));
   assert.equal(sent.length,1);
+  const guides = vm.runInContext("TutorGuides",context);
+  for (const grade of added) {
+    const turn = guides.turn(grade,0,"ask");
+    await ask(turn.example,false,{...turn,grade,kind:"ask"});
+    const request = sent.at(-1), content = request.input[0].content;
+    assert.equal(JSON.parse(content).grade,grade);
+    assert.equal(JSON.parse(content).prompt,turn.prompt);
+    assert.match(request.instructions,grade < 3 ? /một từ đúng ý/ : grade === 3 ? /kể chuyện/ : /dẫn chứng/);
+    assert.match(request.instructions,/không tự điền/);
+    assert.doesNotMatch(content,/Private/);
+    assert.ok(!content.includes(guides.get(grade,0).verify[0]));
+  }
   for(const bad of [{reply:""},{verdict:"complete"},{focus:"pronunciation"},{reply:"visit https://example.org"},{nextStep:" "}]){
     const original=output;
     output={...output,...bad};await assert.rejects(ask("yes"));output=original;
@@ -135,11 +174,11 @@ test("tutor feedback sends just this turn and validates the structured reply",as
   assert.equal((await ask("Yes.",true)).followUp,undefined);
 });
 
-test("all 96 tutor guides use the original audio, two probes and a real information gap", () => {
+test("all 240 tutor guides use the original audio, two probes and a real information gap", () => {
   const guides = vm.runInContext("TutorGuides",context);
   const original = new Set(), delayed = new Set(), roleScenes = new Set();
   const key = str => str.toLowerCase().replace(/[^a-z0-9]/g,"");
-  for (let g=4;g<=7;g++) {
+  for (const g of grades) {
     assert.equal(lessons[g].length,24);
     assert.equal(guides.get(g,24),undefined);
     for (const i of lessons[g].keys()) {
@@ -160,8 +199,8 @@ test("all 96 tutor guides use the original audio, two probes and a real informat
       assert.equal(yes.prompt,u.verify[0]+" "+u.verify[1]);
       assert.equal(no.prompt,u.verify[0]+" "+u.verify[2]);
       assert.notEqual(yes.prompt,no.prompt);
-      assert.match(yes.example,/^That’s right\. .+/);
-      assert.match(no.example,/^Not quite\. .+/);
+      assert.match(yes.example,g < 3 ? /^Yes! .+/ : /^That’s right\. .+/);
+      assert.match(no.example,g < 3 ? /^No\. .+/ : /^Not quite\. .+/);
       roleScenes.add(key(ask.prompt));
       assert.equal(u.later.length,2);
       for (const [kind,v] of [["talk",0],["use",0],["ask",0],["verify",0],["verify",1],["transfer",0],["transfer",1]]) {
@@ -172,7 +211,9 @@ test("all 96 tutor guides use the original audio, two probes and a real informat
         assert.match(cue,/[^\x00-\x7f]/);
         assert.notEqual(cue,turn.task);
         assert.ok(!cue.includes(turn.example));
-        assert.match(start,/ …$/);
+        if (g < 3 && /^\S+ please[.!]?$/i.test(kind === "verify" ? u.verify[4] : turn.example))
+          assert.equal(start,"… please.",label);
+        else assert.match(start,/ …$/);
         assert.ok(!start.includes(turn.example));
         if (kind === "transfer") {
           assert.equal(turn.prompt,u.later[v][0]);
@@ -185,10 +226,38 @@ test("all 96 tutor guides use the original audio, two probes and a real informat
       }
     }
   }
-  assert.equal(roleScenes.size,96);
-  assert.equal(delayed.size,192);
+  assert.equal(roleScenes.size,240);
+  assert.equal(delayed.size,480);
   assert.deepEqual([...delayed].filter(x=>original.has(x)),[]);
   assert.equal(guides.hints(6,19,"talk",guides.turn(6,19,"talk")).start,"At …");
+});
+
+test("all 72 early lessons offer picture clues and withhold one-word solutions until the model",()=>{
+  const guides = vm.runInContext("TutorGuides",context);
+  for (const g of [0,1,2]) for (const i of lessons[g].keys()) {
+    const unit = guides.get(g,i);
+    assert.ok(unit.probes[0].art);
+    for (const {art,choices} of unit.probes) {
+      if (!art) continue;
+      assert.equal(art.length,choices.length);
+      assert.equal(new Set(art).size,choices.length);
+      assert.ok(art.every(s=>s.trim().length>0));
+    }
+    assert.ok(activity(g,i).options.every(o=>o.art));
+    const first = guides.turn(g,i,"talk");
+    if (!first.example.includes(" ")) {
+      assert.ok(unit.opening);
+      const {start} = guides.hints(g,i,"talk",first);
+      assert.equal(start,unit.opening+" …");
+      assert.ok(!start.toLowerCase().includes(first.example.toLowerCase().replace(/[^a-z]/g,"")));
+    }
+  }
+});
+
+test("advice for the same reasoning difficulty fits the age of the learner",()=>{
+  for (const g of [0,1,2]) assert.match(plan.advice("reason",g),/động tác/);
+  for (const g of [8,9]) assert.match(plan.advice("reason",g),/căn cứ/);
+  assert.equal(plan.advice("reason",6),plan.advice("reason"));
 });
 
 test("skill support uses two different prompts, fades separately and ignores technical incidents",()=>{

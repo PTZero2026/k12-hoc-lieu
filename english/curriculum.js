@@ -1823,7 +1823,7 @@ const practice = [
       "🌼 Lily",
       ["🌿 Ben", "Tên con chọn chỉ có một tiếng. Con nghe rồi vỗ tay theo từng tiếng của tên bạn nhé."],
       ["🌟 Tom", "Con vừa chọn tên của bạn có hình ngôi sao. Nghe lại xem tên bạn có mấy tiếng nhé."],
-      "Con tự giới thiệu rồi hỏi lại bạn.",
+      "Con đóng vai Mai, giới thiệu mình rồi hỏi tên bạn.",
       [
         ["I’m Mai.", "Mình là Mai."],
         ["What’s your name?", "Bạn tên gì?"],

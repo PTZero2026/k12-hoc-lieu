@@ -37,7 +37,9 @@ Phản ánh của học sinh là lý do rà soát. Các nhận định dưới �
 
 #### Đợt cải tiến riêng cho Tiếng Anh
 
-Các hồ sơ đang học lớp 4–7 có thêm [Gia sư Tiếng Anh 1 kèm 1](Gia-su-Tieng-Anh.md). Cả 96 bài đều có hai câu gỡ vướng, gợi ý theo từng bước và lượt đổi vai để em đặt câu hỏi rồi kiểm tra lời Cú. Sau 48 giờ, mục **Hôm nay** mời em thử tình huống mới trước khi ôn từ. Mỗi bài có hai đề dành riêng cho buổi sau. Mức hỗ trợ được điều chỉnh riêng theo từng kỹ năng. Báo cáo tuần phân biệt tự đánh giá, người lớn xác nhận và AI nhận xét, đồng thời tách lượt lỗi thiết bị và đề hẹn đã gặp. Buổi gia sư giữ nguyên vị trí bài chính.
+[Gia sư Tiếng Anh 1 kèm 1](Gia-su-Tieng-Anh.md) có đủ **240 bài từ mẫu giáo lớn đến lớp 9**, mỗi khối 24 bài. Trẻ đến lớp 2 có thể nghe hướng dẫn, chọn tranh và nói cùng người lớn. Lớp 3 tập kể chuyện và đổi vai. Lớp 4–7 luyện giao tiếp khi dữ kiện thay đổi. Lớp 8–9 phân biệt quan sát với suy đoán và nêu căn cứ cho ý kiến.
+
+Mỗi bài có hai câu gỡ vướng, gợi ý theo từng bước và lượt đổi vai để em đặt câu hỏi rồi kiểm tra lời Cú. Sau 48 giờ, mục **Hôm nay** mời em thử tình huống mới trước khi ôn từ. Mỗi bài có hai đề dành riêng cho buổi sau. Mức hỗ trợ được điều chỉnh riêng theo từng kỹ năng. Báo cáo tuần phân biệt tự đánh giá, người lớn xác nhận và AI nhận xét, đồng thời tách lượt lỗi thiết bị và đề hẹn đã gặp. Buổi gia sư giữ nguyên vị trí bài chính.
 
 | Khi học sinh gặp khó | Cách thử trên trang học |
 | --- | --- |
@@ -79,7 +81,7 @@ Mỗi khối có 6 câu **Thử thêm** trong danh sách chủ đề. Các câu 
 | --- | --- | --- |
 | Thêm tình huống ngắn vào bài hiện có | Cao, đã có 398 câu | Chọn một hiểu nhầm thường gặp. Đổi một dữ kiện, viết hai lựa chọn có lý, giải thích cả cách tìm ra đáp án. Không cần đổi mã bài hay bản sao lưu. |
 | Thêm chuyên đề AI có sản phẩm | Cao trong khung [ngoại khóa](../ai/index.html#ngoai-khoa) hiện có | Dùng mã chuyên đề mới trong [danh sách ngoại khóa](../ai/workshops.js) và khóa tương ứng trong [phần luyện](../ai/practice.js). Chuẩn bị dữ liệu giả, hướng dẫn giáo viên, ví dụ tại chỗ và kiểm tra lưu, khôi phục. |
-| Thêm bài Tiếng Anh trong khối hiện có | Có thể làm theo cụm | Nối bài vào cuối danh sách. Từ lớp 6, soạn theo cặp nghe hiểu và phản hồi. Kiểm tra chỉ mục, bài tiếp theo, lịch sử, nhãn số lượng và bản ghi âm cũ. |
+| Thêm bài Tiếng Anh trong khối hiện có | Có thể làm theo cụm | Nối bài vào cuối danh sách. Từ lớp 6, soạn theo cặp nghe hiểu và phản hồi. Bổ sung chủ đề, gỡ vướng, đổi vai và hai tình huống hẹn vào gia sư. Kiểm tra giới hạn 24 bài trong bản sao lưu, lịch ôn, chỉ mục, nhãn số lượng và bản ghi âm cũ. |
 | Mở Tiếng Anh lớp 10–12 | Cần thiết kế chương trình mới | Xác định mục tiêu giao tiếp, độ khó và mẫu đánh giá. Hiện [hồ sơ](../assets/family.js) giới hạn lớp mặc định ở 9, [bản sao lưu](../assets/home/backup.js) dùng mã khối một chữ số. Cần cập nhật cả phần chọn lớp, giới thiệu, dữ liệu và kiểm thử chuyển tiếp. |
 | Tăng số tiết Tin học | Cần thay đổi nhiều thành phần | Mỗi khối có 35 tiết, 6 giai đoạn kiểm tra. Cần cập nhật chia chủ đề, số tiết, quyền tự làm ở tiết cuối, tiến độ, đề kiểm tra, tài liệu in và giới hạn sao lưu. Nên thử một biến thể đồ án trước. |
 | Tăng số bài AI chính khóa | Cần bảo toàn dự án cũ | Hiện [trang học](../ai/app.js) dùng 4 bài và dự án ở vị trí 5. Hồ sơ lưu ba dấu tự kiểm của dự án, đủ ba tương ứng giá trị 7. Cần mã ổn định cho bài mới, xử lý dữ liệu cũ, cập nhật sổ tay và kiểm thử sao lưu. |

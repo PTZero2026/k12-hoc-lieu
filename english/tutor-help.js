@@ -1,13 +1,14 @@
 "use strict";
 
 // Mounted inside one conversation turn. No transcript or answer is kept here.
-function mountTutorGuide({grade,i,kind,turn,on,button,sound,orderChoices,remember,focus,history}) {
+function mountTutorGuide({grade,i,kind,turn,on,button,sound,orderChoices,remember,focus,history,readTask}) {
   const guide = TutorGuides.get(grade,i);
   const {cue,start} = TutorGuides.hints(grade,i,kind,turn);
   const area = document.getElementById("tHelp");
   const byId = id => document.getElementById(id);
   const isClock = grade === 6 && i === 19 && kind === "talk";
   const isFirst = kind === "talk";
+  const young = grade < 3;
   const intro = byId("tHelpButtons"), menu = byId("tMoreHelp") || intro;
   const tools = (...buttons) => `<div class="t-row">${buttons.join("")}</div>`;
   const sample = words => `<p class="t-sample" lang="en">${esc(words)}</p>`;
@@ -35,13 +36,15 @@ function mountTutorGuide({grade,i,kind,turn,on,button,sound,orderChoices,remembe
     stopSpeech();
     await remember(level,level === 1 ? "" : "fluency");
     const example = level === 3;
-    const title = level === 1 ? "Gợi ý về nội dung" : example ? "Một cách nói" : "Thử bắt đầu thế này";
-    const content = level === 1 ? `<p>${esc(cue)}</p>` :
+    const title = level === 1 ? "Gợi ý về nội dung" : example ? "Một cách nói" :
+      start.startsWith("…") ? "Con thêm một từ trước lời nhờ nhé" :
+      young && isFirst && guide.opening ? "Con có thể nói thêm vài từ" : "Thử bắt đầu thế này";
+    const content = level === 1 ? `<p>${esc(cue)}</p>${readTask(cue,"Nghe gợi ý")}` :
       example ? sample(turn.example) : sample(start);
     show(label(title)+content+tools(
       success(),
-      level === 1 ? button("tOpening","Gợi ý mở đầu") : "",
-      level === 2 ? sound(start.replace(" …",""),"Nghe mở đầu",.68) : "",
+      level === 1 ? button("tOpening",young ? "Gợi ý cách nói" : "Gợi ý mở đầu") : "",
+      level === 2 ? sound(start.replace("…","").trim(),young ? "Nghe gợi ý" : "Nghe mở đầu",.68) : "",
       level === 2 && isClock ? button("tTimeWords","Tách cụm giờ") : "",
       example ? sound(turn.example,"Nghe mẫu",.75) : button("tExample","Xem câu mẫu")
     ));
@@ -61,10 +64,12 @@ function mountTutorGuide({grade,i,kind,turn,on,button,sound,orderChoices,remembe
     await remember(1,"");
     const item = guide.probes[index];
     const clip = index ? turn.situation : guide.clip;
-    const title = index ? "2 / 2 · Ghép các chi tiết" : "1 / 2 · Nghe lại một ý";
+    const title = young ? (index ? "2 / 2 · Thử đoán nhé" : "1 / 2 · Nghe và chạm") :
+      index ? "2 / 2 · Ghép các chi tiết" : "1 / 2 · Nghe lại một ý";
     show(label(title)+`<p lang="en">${esc(clip)}</p>${sound(clip,"Nghe chậm",.68)}
-      <h2>${esc(item.question)}</h2>${orderChoices(item.choices)}
-      ${tools(button("tUnsure","Em chưa chắc"),button("tSayIt","Em hiểu rồi, giúp em nói"))}`);
+      <h2>${esc(item.question)}</h2>${readTask(item.question,"Nghe câu hỏi")}
+      ${orderChoices(item.choices,item.art)}
+      ${tools(button("tUnsure",young ? "Con chưa chắc" : "Em chưa chắc"),button("tSayIt",young ? "Giúp con nói" : "Em hiểu rồi, giúp em nói"))}`);
     on("tUnsure",()=>respond(index,false));
     on("tSayIt",()=>hints(2));
     for (const b of area.querySelectorAll("[data-pick]")) {
@@ -77,10 +82,12 @@ function mountTutorGuide({grade,i,kind,turn,on,button,sound,orderChoices,remembe
     if (!ok) await remember(1,index ? "reason" : "meaning");
     if (index && isClock && !ok) return clock();
     if (!index && ok) return probe(1);
-    show(label(ok ? "Em đã ghép đúng ý" : index ? "Cùng suy luận" : "Hiểu cụm từ")+
-      `<p>${esc(item.why)}</p>`+(ok ? `<p><strong>${esc(item.choices[0])}</strong></p>` : "")+
+    show(label(young ? (ok ? "Con chọn đúng rồi!" : "Cùng Cú xem lại nhé") :
+      ok ? "Em đã ghép đúng ý" : index ? "Cùng suy luận" : "Hiểu cụm từ")+
+      `<p>${esc(item.why)}</p>${readTask(item.why,"Nghe giải thích")}`+(ok ? `<p><strong>${esc(item.choices[0])}</strong></p>` : "")+
       tools(ok ? success() : button("tProbeAgain","Thử chọn lại",true),
-        !index ? button("tGoReason","Sang ý thứ hai") : button("tSayIt","Giúp em mở lời")));
+        !index ? button("tGoReason",young ? "Chơi tiếp" : "Sang ý thứ hai") :
+          button("tSayIt",young ? "Giúp con nói" : "Giúp em mở lời")));
     on("tProbeAgain",()=>probe(index));
     on("tGoReason",()=>probe(1));
     on("tSayIt",()=>hints(2));
@@ -125,7 +132,7 @@ function mountTutorGuide({grade,i,kind,turn,on,button,sound,orderChoices,remembe
     update();
   }
   const phrase = history === "fluency" || history === "grammar";
-  intro.innerHTML = tools(isFirst ? button("tProbe","Cùng gỡ vướng") : "",
+  intro.innerHTML = tools(isFirst ? button("tProbe",young ? "Chơi đoán tranh" : "Cùng gỡ vướng") : "",
     button("tHint","Gợi ý từng bước"), phrase ? button("tPhrase","Giúp em mở lời") : "");
   on("tProbe",()=>probe());
   on("tHint",()=>hints(1));

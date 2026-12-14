@@ -81,7 +81,7 @@ const FamilyBackup = (() => {
       (w.issue === undefined || issues.includes(w.issue));
     if (!object(tutor)) fail();
     for (const [grade, state] of Object.entries(tutor)) {
-      if (!/^[4-7]$/.test(grade) || !only(state,["base","cards","log","work","role","practice","checks"]) ||
+      if (!/^\d$/.test(grade) || !lessons[grade] || !only(state,["base","cards","log","work","role","practice","checks"]) ||
           !Array.isArray(state.base) || state.base.length > 5 || !state.base.every((m,n) => integer(m,0,2) || (m === null && (n === 0 || n === 2))) ||
           !object(state.cards) || !Array.isArray(state.log) || state.log.length > 2000) fail();
       for (const [key,c] of Object.entries(state.cards)) {

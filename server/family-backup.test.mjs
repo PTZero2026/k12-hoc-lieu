@@ -152,6 +152,32 @@ test("final exams can restore practice on a missed project lesson and an earlier
   assert.throws(()=>backup.parse(JSON.stringify(input)),/định dạng/);
 });
 
+test("tutor backups retain preschool through grade nine with separate checkpoints and strict grade keys", () => {
+  const input = saved();
+  input.english.grade = 0;
+  input.english.cursor = [0,23];
+  const tutor = input.english.tutor = {};
+  for (let g=0; g<=9; g++) {
+    tutor[g] = {
+      base:[2,1], cards:{}, log:[],
+      role:{i:23,step:"verify",variant:g%2,issue:"reason",aid:1},
+      checks:{23:{round:0,due:1797300000000+g}},
+    };
+  }
+  const restored = backup.parse(JSON.stringify(input)).data.english;
+  assert.deepEqual(JSON.parse(JSON.stringify(restored)),input.english);
+  for (const key of ["-1","10","01"," 2","2.0","1x",""]) {
+    const copy=structuredClone(input);
+    copy.english.tutor[key] = tutor[0];
+    assert.throws(()=>backup.parse(JSON.stringify(copy)),/định dạng/);
+  }
+  for (const grade of [0,1,2,3,8,9]) {
+    const copy=structuredClone(input);
+    copy.english.tutor[grade].role.transcript = "private";
+    assert.throws(()=>backup.parse(JSON.stringify(copy)),/định dạng/);
+  }
+});
+
 test("tutor records round trip by grade without conversation or recordings and reject invalid checkpoints", () => {
   const input = saved();
   const state = {base:[2,1,0,2,1],cards:{"3":{stage:1,due:20501}},

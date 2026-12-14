@@ -84,6 +84,32 @@
 .tutor .t-choices [aria-pressed="true"] { background:#fff2df; border:2px solid #b26224 }
 .tutor [data-heard] button { margin:0 6px 5px 0 }
 .tutor [role="status"]:empty { display:none }
+.t-young .t-choices button { display:flex; align-items:center; gap:12px; min-height:64px }
+.t-young .t-pictures { grid-template-columns:repeat(auto-fit,minmax(min(128px,100%),1fr)) }
+.t-young .t-pictures button { flex-direction:column; justify-content:center; text-align:center; gap:6px }
+.t-young .t-number {
+  display:inline-grid;
+  place-items:center;
+  flex:none;
+  width:28px;
+  height:28px;
+  border-radius:50%;
+  background:#12594d;
+  color:white;
+  font-size:17px;
+}
+.t-young .pictos { font-size:32px }
+.t-young button[data-say] + button[data-say]:not(.t-row *) { margin-top:8px }
+.t-young #baseRead { margin:0 0 10px }
+.t-young .t-pictures .pictos { display:flex; justify-content:center; flex-wrap:wrap; gap:2px }
+.t-young .t-choices .pictos img { width:56px }
+.t-young .t-choices .pictos img:not(:only-child) { width:29px }
+.t-young .t-match { padding:12px 16px; margin:14px 0; border-radius:16px; background:#fff1d4 }
+.t-young .t-match strong { display:block; margin-bottom:8px }
+.t-young #tTools { margin-top:12px }
+.t-young #tTools summary { font-size:16px }
+.t-young #tSelf { min-height:54px; font-size:19px }
+.t-young .t-row button { min-height:48px }
 .tutor .t-path, .tutor .t-numbers { display:grid; gap:7px; grid-template-columns:repeat(4,minmax(0,1fr)); padding:0 }
 .tutor .t-path { list-style:decimal inside }
 .tutor .t-path li, .tutor .t-numbers div { padding:10px; border-radius:12px; text-align:center; background:#f0f3e7; font-size:15px }
@@ -141,6 +167,21 @@
   .tutor .t-path { grid-template-columns:repeat(2,minmax(0,1fr)) }
   .tutor .t-numbers div { padding:7px 4px; font-size:14px }
   .tutor td,.tutor th { padding:8px 4px; font-size:14px }
+}
+@media(max-width:490px) {
+  .t-young .t-guide .t-pictures { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .t-young .t-panel > .t-pictures { grid-template-columns:1fr }
+  .t-young .t-panel > .t-pictures button {
+    display:grid;
+    grid-template-columns:auto 30% minmax(0,1fr);
+    padding:8px;
+    gap:8px;
+    text-align:left;
+  }
+  .t-young .t-pictures button { padding:10px 6px }
+  .t-young .t-choices .pictos img:not(:only-child) { width:24px }
+  .t-young .t-panel > .t-pictures .pictos img:only-child { width:46px }
+  .t-young .t-panel > .t-pictures .pictos { font-size:24px }
 }
 @media(min-width:490px) and (max-width:700px) {
   .tutor .t-tabs button { flex-basis:17% }

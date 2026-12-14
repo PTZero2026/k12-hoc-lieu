@@ -19,11 +19,12 @@ const EnglishTutor = (() => {
     <path d="M15 51V64M97 51V64" stroke="#6ac9aa" stroke-width="4" stroke-linecap="round"/>
   </svg>`;
   let grade, mic, request, voiceMode = false;
+  const young = () => grade < 3;
   const current = () => profile.tutor?.[grade] || plan.empty();
   const lessonTitle = i => esc(lessons[grade][i][0]);
   const recommend = () => plan.recommend(profile, grade, current(), lessons[grade].length);
   const support = kind => plan.support(current(),kind);
-  const rate = (kind = "listen") => [0.7,0.84,0.95][support(kind).level];
+  const rate = (kind = "listen") => (young() ? [0.65,0.74,0.84] : [0.7,0.84,0.95])[support(kind).level];
   const appointment = due => new Date(due).toLocaleString("vi-VN",{
     day:"numeric",month:"numeric",hour:"2-digit",minute:"2-digit"
   });
@@ -31,6 +32,20 @@ const EnglishTutor = (() => {
     `<button type="button" id="${id}"${primary ? ' class="primary"' : ''}>${label}</button>`;
   const sound = (text,label = "Nghe",speed = rate(),lang = "en-US") =>
     `<button type="button" data-say="${esc(text)}" data-rate="${speed}" data-lang="${lang}">${icon("hear")}${label}</button>`;
+  const readTask = (task,label = "Nghe hướng dẫn") => young() ? sound(task,label,0.87,"vi-VN") : "";
+  function optionalMic() {
+    const panel = '<div id="tMic"></div>';
+    return young() ? '<details id="tTools"><summary>Cùng người lớn · Thu thử</summary>'+panel+'</details>' : panel;
+  }
+  function attachMic(target,input) {
+    const session = mountTutorMic($("tMic"),target,input,input ? () => voiceMode : undefined);
+    mic = session;
+    const tools = $("tTools");
+    if (tools) tools.ontoggle = () => {
+      // A recording or pending microphone request must never be left hidden.
+      if (!tools.open) session.pause();
+    };
+  }
   const on = (id, fn) => {
     if ($(id)) $(id).onclick = e => perform(fn, e.currentTarget);
   };
@@ -61,6 +76,7 @@ const EnglishTutor = (() => {
       <p>${checks ? "Có " + checks + " bài đến hẹn. Em thử trước khi ôn nhé." :
         state.role ? "Cú đang đợi em tiếp tục đổi vai ở bài " + (state.role.i+1) + "." :
         state.work ? "Tiếp tục buổi học riêng của em." : count ? "Hôm nay em có " + count + " cụm từ đến lịch ôn." :
+        g < 3 ? "Con nghe, chọn tranh rồi tập nói với Cú nhé." :
         "Em trả lời, đặt câu hỏi và thử một tình huống mới cùng Cú."}</p></div>
       ${button("openTutor","Học cùng gia sư →")}`;
     $("app").prepend(card);
@@ -80,8 +96,8 @@ const EnglishTutor = (() => {
       ["today","Hôm nay",today], ["talk","Giao tiếp",() => choose("talk")],
       ["voice","Phát âm",() => choose("voice")], ["book","Sổ tay",book], ["report","Tiến bộ",report],
     ];
-    $("app").innerHTML = `<div class="tutor">
-      <div class="row spread"><button id="back" class="subtle">← Trang học</button><span class="tag">Gia sư 1 kèm 1 · Lớp ${grade}</span></div>
+    $("app").innerHTML = `<div class="tutor${young() ? " t-young" : ""}">
+      <div class="row spread"><button id="back" class="subtle">← Trang học</button><span class="tag">Gia sư 1 kèm 1 · ${gradeName(grade)}</span></div>
       <nav aria-label="Góc gia sư" class="t-tabs">${tabs.map(([key,label]) =>
         `<button data-tab="${key}" ${tab === key ? 'aria-current="page"' : ''}>${label}</button>`).join("")}</nav>
       <section class="card t-panel"><h1 id="tTitle">${title}</h1>${html}
@@ -101,10 +117,11 @@ const EnglishTutor = (() => {
       mic?.silence();
       $("tNotice").textContent = "";
       const script = root.querySelector("[data-transcript]");
-      const listening = script?.querySelector("p").textContent === b.dataset.say;
+      const listening = b.dataset.lang === "en-US" && script?.querySelector("p").textContent === b.dataset.say;
       say(b.dataset.say,b.dataset.lang,Number(b.dataset.rate),() => {
         if (!root.isConnected) return;
-        $("tNotice").textContent = "Chưa phát được giọng đọc. Em có thể đọc lời trên màn hình.";
+        $("tNotice").textContent = young() ? "Chưa phát được tiếng. Con nhờ người lớn đọc cùng nhé." :
+          "Chưa phát được giọng đọc. Em có thể đọc lời trên màn hình.";
         if (listening) {
           script.dataset.failed = "true";
           script.open = true;
@@ -146,7 +163,8 @@ const EnglishTutor = (() => {
       <ol class="t-path">${Object.entries(steps).map(([key,label]) => `<li ${s.work?.step === key ? 'aria-current="step"' : ''}>${label}</li>`).join("")}</ol>
       <div class="t-row">${button("tStart",startLabel,primary)}${button("tBook","Sổ tay · "+due.length+" cần ôn")}</div></div>
       ${later ? `<p class="t-kicker">Hẹn thử tình huống tiếp theo vào ${appointment(later)}.</p>` : ""}
-      <p class="small muted">Bài chính vẫn ở chỗ cũ. Em có thể nói trực tiếp hoặc gõ. Cú chỉ gửi chữ khi em chọn gửi cho AI.</p>`);
+      <p class="small muted">${young() ? "Con có thể học bằng cách nghe, chỉ tranh và nói. Khi cần thu âm hoặc gõ, con nhờ người lớn nhé." :
+        "Bài chính vẫn ở chỗ cũ. Em có thể nói trực tiếp hoặc gõ. Cú chỉ gửi chữ khi em chọn gửi cho AI."}</p>`);
     on("tChallenge",() => beginTransfer(next));
     on("tLater",() => {
       if (pending.length > 1) {
@@ -166,13 +184,23 @@ const EnglishTutor = (() => {
   function progress(n,max) {
     return `<div class="t-kicker">Lượt ${n} / ${max}</div><progress value="${n}" max="${max}"></progress>`;
   }
-  function orderChoices(labels) {
+  function orderChoices(labels,art,lang = "vi-VN") {
     const order = labels.map((_,i) => i);
     for (let j=order.length-1;j>0;j--) {
       const at = Math.floor(Math.random()*(j+1));
       [order[j],order[at]] = [order[at],order[j]];
     }
-    return `<div class="t-choices">${order.map(n=>`<button data-pick="${n}">${esc(labels[n])}</button>`).join("")}</div>`;
+    // Read in displayed order. The spoken number must follow its picture after shuffling.
+    const numbered = young();
+    const pictures = numbered && art?.every(Boolean);
+    const read = numbered ? sound(order.map((n,j)=>(j+1)+". "+labels[n]).join(". "),
+      "Nghe các lựa chọn",lang === "vi-VN" ? 0.84 : 0.73,lang) : "";
+    const tiles = order.map((n,j)=>`<button type="button" data-pick="${n}">
+      ${numbered ? '<span class="t-number">'+(j+1)+'</span>' : ""}
+      ${pictures ? pictos({art:art[n]}) : ""}
+      <span lang="${lang === "en-US" ? "en" : "vi"}">${esc(labels[n])}</span>
+    </button>`);
+    return read+`<div class="t-choices${pictures ? " t-pictures" : ""}">${tiles.join("")}</div>`;
   }
   function transcript(text) {
     return `<details data-transcript><summary>Đọc lời nghe</summary><p lang="en">${esc(text)}</p></details>`;
@@ -185,20 +213,21 @@ const EnglishTutor = (() => {
     const talk = test.kind === "talk", words = test.kind === "words";
     const labels = words ? [a.clue[1],a.contrast[1]] : a.options.map(o => o.label);
     const prompt = words ? a.clue[0] : a.audio;
+    const task = talk ? a.translation || a.speak : words ? "Chọn nghĩa phù hợp nhất." : a.question;
     let helped = false;
     page("today",talk ? "Thử nói một lượt" : words ? "Cụm này có nghĩa gì?" : "Nghe và chọn",`
       ${progress(n+1,5)}
-      <p>${talk ? esc(a.translation || a.speak) : words ? "Chọn nghĩa phù hợp nhất." : esc(a.question)}</p>
-      <div class="t-row">${sound(prompt,"Nghe tiếng Anh",0.86)}${sound(prompt,"Nghe chậm",0.68)}</div>
+      <p>${esc(task)}</p>
+      <div class="t-row">${sound(prompt,"Nghe tiếng Anh",young() ? 0.76 : 0.86)}${sound(prompt,"Nghe chậm",0.68)}${readTask(task)}</div>
       ${words || talk ? `<p class="t-quote" lang="en">${esc(prompt)}</p>` :
-        transcript(prompt) + button("baseRead","Em không nghe được · Học bằng chữ") +
+        transcript(prompt) + button("baseRead",young() ? "Nhờ người lớn đọc" : "Em không nghe được · Học bằng chữ") +
         '<p id="tReadNote" class="small muted" hidden>Lượt này không tính vào kết quả nghe.</p>'}
-      ${talk ? `<p>${esc(a.englishPrompt ? a.speak : "Em thử nói bằng tiếng Anh nhé.")}</p>
-        <div id="tMic"></div>
+      ${talk ? `<p>${esc(a.englishPrompt ? a.speak : young() ? "Con thử nói với Cú nhé." : "Em thử nói bằng tiếng Anh nhé.")}</p>
+        ${optionalMic()}
         <details id="baseHelp"><summary>Xem một câu mẫu</summary><p lang="en">${esc(a.model)}</p>${sound(a.model)}</details>
-        <p>Em tự thấy thế nào?</p><div class="t-row">${button("baseSolo","Em tự nói được",true)}
-        ${button("baseSome","Em cần gợi ý")}${button("baseMore","Em chưa nói được")}</div>` :
-        orderChoices(labels) + '<div role="status" id="tResult"></div>'}`);
+        <p>${young() ? "Con thấy thế nào?" : "Em tự thấy thế nào?"}</p><div class="t-row">${button("baseSolo",young() ? "Con tự nói được" : "Em tự nói được",true)}
+        ${button("baseSome",young() ? "Con cần gợi ý" : "Em cần gợi ý")}${button("baseMore",young() ? "Con chưa nói được" : "Em chưa nói được")}</div>` :
+        orderChoices(labels,words ? null : a.options.map(o=>o.art),words ? "vi-VN" : "en-US") + '<div role="status" id="tResult"></div>'}`);
     const help = $("baseHelp") || document.querySelector("[data-transcript]");
     if (help) help.ontoggle = () => { if (help.open) helped = true; };
     if (test.kind === "listen") {
@@ -232,12 +261,12 @@ const EnglishTutor = (() => {
         <p>${esc(!mark && !words ? a.options[choice].hint : "")}</p>
         <p><span lang="en">${esc(a.clue[0])}</span> · ${esc(a.clue[1])}</p>
         ${!words && !mark ? "<p>Đáp án đúng là <b>"+esc(labels[0])+"</b>.</p>" : ""}
-        <div class="t-row">${sound(a.clue[0],"Nghe lại",0.68)}${button("baseNext","Tiếp tục →",true)}</div></div>`;
+        <div class="t-row">${sound(a.clue[0],"Nghe lại",0.68)}${readTask(a.clue[1],"Nghe nghĩa")}${button("baseNext","Tiếp tục →",true)}</div></div>`;
       on("baseNext",diagnostic);
       $("baseNext").focus();
     }
     if (talk) {
-      mic = mountTutorMic($("tMic"));
+      attachMic();
       on("baseSolo",() => submit(2));
       on("baseSome",() => submit(1));
       on("baseMore",() => submit(0));
@@ -282,10 +311,10 @@ const EnglishTutor = (() => {
   function listenStep(i) {
     const a = activity(grade,i), w = current().work;
     page("today",lessonTitle(i),`${track("listen")}<h2>${esc(a.question)}</h2>
-      <div class="t-row">${sound(a.audio,"Nghe",rate())}${sound(a.audio,"Nghe chậm",0.65)}</div>
+      <div class="t-row">${sound(a.audio,"Nghe",rate())}${sound(a.audio,"Nghe chậm",0.65)}${readTask(a.question)}</div>
       ${transcript(a.audio)}
       <p id="tReadNote" class="small muted" hidden>Em đọc để học tiếp. Cú sẽ bỏ qua kết quả nghe của lượt bị lỗi thiết bị này.</p>
-      ${orderChoices(a.options.map(o => o.label))}
+      ${orderChoices(a.options.map(o=>o.label),a.options.map(o=>o.art),"en-US")}
       <details id="tDevice"><summary>Em không nghe được</summary>
         ${button("tRead","Đọc để học tiếp")} ${button("tDefer","Thử nghe lúc khác")}</details>
       <div id="tResult" role="status"></div>`);
@@ -318,7 +347,7 @@ const EnglishTutor = (() => {
     function retry(n) {
       for (const b of choices) b.setAttribute("aria-pressed",String(+b.dataset.pick === n));
       $("tResult").innerHTML = `<div class="t-bubble"><b>Thử lại nhé</b><p>${esc(a.options[n].hint)}</p>
-        <p><span lang="en">${esc(a.clue[0])}</span> · ${esc(a.clue[1])}</p>${sound(a.clue[0],"Nghe manh mối",0.68)}</div>`;
+        <p><span lang="en">${esc(a.clue[0])}</span> · ${esc(a.clue[1])}</p>${sound(a.clue[0],"Nghe manh mối",0.68)} ${readTask(a.options[n].hint,"Nghe gợi ý")}</div>`;
       $("tResult").scrollIntoView({block:"nearest"});
     }
     if (w.miss) retry(w.miss);
@@ -346,6 +375,7 @@ const EnglishTutor = (() => {
       <div class="t-quote" id="tPreview"></div>
       <div class="t-row">${button("tGo",talk ? "Bắt đầu trò chuyện" : "Nghe và tập nói",true)}
         ${talk ? button("tRole","Đổi vai với Cú") : ""}</div>
+      ${talk && grade >= 8 ? "<p>Thử đặt một câu hỏi để kiểm tra thông tin. Em có thể bảo vệ ý kiến khác với mẫu nếu có lý do phù hợp.</p>" : ""}
       ${talk ? '<p class="small muted">Khi đổi vai, em hỏi để tìm chi tiết còn thiếu rồi kiểm tra lời Cú. Đôi khi Cú cũng nhầm đấy!</p>' : ""}`);
     const index = () => Number($("tSelect").value);
     const preview = () => {
@@ -394,20 +424,20 @@ const EnglishTutor = (() => {
     const last = index === parts.length - 1;
     page(daily ? "today" : "voice",lessonTitle(i),`
       ${daily ? track("phrase") + '<p>Đúng rồi! <strong lang="en">'+esc(a.options[0].label)+'</strong> · '+esc(a.clue[1])+'</p>' : ''}
-      <p>Nghe phần tô màu, bắt chước nhịp rồi thử nói khi che mẫu.</p>
+      <p>${young() ? "Con nghe rồi nói theo Cú. Che mẫu và thử lại nhé." : "Nghe phần tô màu, bắt chước nhịp rồi thử nói khi che mẫu."}</p>
       <div class="t-bubble">
         <p id="tScript" class="t-sample" lang="en" ${hidden ? "hidden" : ""}>${parts.map(([part],n)=>
           n === index ? "<mark>"+esc(part)+"</mark>" : esc(part)).join(" ")}</p>
         <div class="t-kicker">Cụm ${index+1} / ${parts.length}</div>
-        <strong>${esc(vi)}</strong>
+        <strong>${esc(vi)}</strong> ${readTask(vi,"Nghe nghĩa")}
         <div class="t-row">${sound(en,"Nghe cụm",0.68)}${sound(a.model,"Nghe cả mẫu",0.87)}${button("tHide",hidden ? "Hiện mẫu" : "Che mẫu")}</div>
         ${parts.length > 1 ? `<div class="t-row">${button("tPrev","← Cụm trước")}${button("tNext","Cụm sau →")}</div>` : ""}
       </div>
-      <div id="tMic"></div><p class="muted small">Bản thu sẽ mất khi em đổi cụm. Em có thể tự nghe và so với mẫu.</p>
-      <div class="t-section"><b>Em đã nói thử chưa?</b>
-        <div class="t-row">${button("tVoiceOk","Em tự nói được",true)}${button("tVoiceHelp","Còn cần mẫu")}</div>
+      ${optionalMic()}${young() ? "" : '<p class="muted small">Bản thu sẽ mất khi em đổi cụm. Em có thể tự nghe và so với mẫu.</p>'}
+      <div class="t-section"><b>${young() ? "Con đã nói thử chưa?" : "Em đã nói thử chưa?"}</b>
+        <div class="t-row">${button("tVoiceOk",young() ? "Con tự nói được" : "Em tự nói được",true)}${button("tVoiceHelp","Còn cần mẫu")}</div>
         ${daily ? button("tSkip","Bỏ qua để trò chuyện") : ""}</div>`);
-    mic = mountTutorMic($("tMic"),en);
+    attachMic(en);
     on("tHide",() => {
       const node = $("tScript");
       node.hidden = !node.hidden;
@@ -457,15 +487,24 @@ const EnglishTutor = (() => {
     };
     page(daily || delayed ? "today" : "talk",lessonTitle(i),`
       ${heading ? `<div class="t-kicker">${heading}</div>` : daily ? track(kind) : progress(apply ? 2 : 1,2)}
+      ${grade >= 8 && (apply || checking || delayed) ? `<p class="small muted">${i%2 === 0 ?
+        "Nói ngắn gọn, giữ đúng các chi tiết trong đề. Nếu em suy đoán, hãy nói rõ đó là dự đoán." :
+        "Thử nói trong 30–45 giây. Chọn chi tiết trong đề để giải thích ý của em."}</p>` : ""}
       ${turn.situation !== prompt ? `<details ${!apply || level === 0 ? "open" : ""}>
         <summary>${apply ? "Nhắc lại tình huống trước" : "Tình huống"}</summary>
         <p lang="en">${esc(turn.situation)}</p>${sound(turn.situation,"Nghe tình huống",rate(kind))}</details>` : ""}
       <div class="t-chat">${mascot}<div class="t-bubble">
         <p class="t-sample" lang="en">${esc(prompt)}</p>
-        ${checking ? "<p>Câu cuối của Cú có hợp lý không? Em đồng ý hoặc sửa lại và giải thích nhé.</p>" : ""}
-        ${strong && kind === "talk" ? `<details><summary>Đọc yêu cầu tiếng Việt</summary><p>${esc(turn.task)}</p></details>` : `<p>${esc(turn.task)}</p>`}
-        <div class="t-row">${sound(prompt,"Nghe Cú",rate(kind))}${sound(prompt,"Nghe chậm",0.65)}</div>
+        ${checking && !young() ? "<p>Câu cuối của Cú có hợp lý không? Em đồng ý hoặc sửa lại và giải thích nhé.</p>" : ""}
+        ${strong && !young() && kind === "talk" ? `<details><summary>Đọc yêu cầu tiếng Việt</summary><p>${esc(turn.task)}</p></details>` : `<p>${esc(turn.task)}</p>`}
+        <div class="t-row">${sound(prompt,"Nghe Cú",rate(kind))}${sound(prompt,"Nghe chậm",0.65)}${readTask(turn.task)}</div>
       </div></div>
+      ${checking && young() ? `<div id="tMatch" class="t-match">
+        <strong>Câu cuối của Cú đúng không?</strong>
+        ${readTask("Câu cuối của Cú đúng không? Con chọn rồi nói lại bằng tiếng Anh nhé.","Cách chơi")}
+        <div class="t-row">${button("tRight","✓ Đúng rồi")}${button("tWrong","↻ Cú nhầm rồi")}</div>
+        <div id="tMatchResult" role="status"></div>
+      </div>` : ""}
       ${directRole ? `<div class="t-row">${button("tRoleNow","Em muốn đổi vai ngay")}<span class="small muted">Cú giữ lượt vận dụng cho em.</span></div>` : ""}
       ${delayed && !replay && !aid ? "<p>Thử tự nói trước. Khi cần, em vẫn có thể mở gợi ý.</p>" : ""}
       ${aid ? "<p class='small muted'>Lượt này đã có gợi ý. Em thử lại bằng lời của mình nhé.</p>" :
@@ -475,7 +514,8 @@ const EnglishTutor = (() => {
       ${strong ? "</details>" : ""}
       <div id="tHelp" class="t-guide" hidden tabindex="-1" aria-live="polite"></div>
       <div class="t-response">
-        <div class="t-row">${button("tSelf","Em đã nói · Tự đối chiếu",true)}</div>
+        <div class="t-row">${button("tSelf",young() ? "Con đã nói · Nghe mẫu" : "Em đã nói · Tự đối chiếu",true)}</div>
+        ${young() ? '<details id="tTools"'+(voiceMode ? ' open' : '')+'><summary>Cùng người lớn · Thu âm, gõ hoặc hỏi AI</summary>' : ""}
         <div id="tMic"></div>
         <label class="check"><input id="tVoiceMode" type="checkbox" ${voiceMode ? "checked" : ""}>Tự đọc lời Cú và chép sau khi em dừng thu</label>
         <p id="tVoiceNote" class="small muted" ${voiceMode ? "" : "hidden"}>Lần đầu cần mạng để tải bộ nhận dạng. Bấm Thu thử để bắt đầu. Em kiểm tra chữ và tự chọn gửi.</p>
@@ -484,6 +524,7 @@ const EnglishTutor = (() => {
         </label>
         <p class="small muted">Khi em gửi, AI nhận chữ trong ô, bài tập, lớp, mức hỗ trợ và kỹ năng cần luyện. Đừng ghi tên thật, địa chỉ hay số liên lạc. Hồ sơ không lưu đoạn trò chuyện.</p>
         ${button("tSend","Gửi cho gia sư AI")}
+        ${young() ? "</details>" : ""}
       </div>
       <div id="tFeedback" aria-live="polite" tabindex="-1"></div>
       <details id="tDevice"><summary>Thiết bị gặp trục trặc?</summary>
@@ -491,7 +532,7 @@ const EnglishTutor = (() => {
         <div class="t-row">${button("tType","Chuyển sang gõ")}${button("tDefer","Dừng lượt này")}</div></details>`);
     const input = $("tInput"), result = $("tFeedback"), send = $("tSend"), self = $("tSelf");
     const owner = profile.id;
-    mic = mountTutorMic($("tMic"),null,input,() => voiceMode);
+    attachMic(null,input);
     function readAloud(text) {
       if (!voiceMode || mic?.playing() || !result.isConnected) return;
       mic?.silence();
@@ -529,6 +570,7 @@ const EnglishTutor = (() => {
       await save(st => plan.device(st,i,kind));
       if (defer) return today();
       $("tDevice").hidden = true;
+      if ($("tTools")) $("tTools").open = true;
       input.focus();
     }
     on("tType",() => device(false));
@@ -556,9 +598,24 @@ const EnglishTutor = (() => {
       aid = next;
       issue = diagnosis;
     }
-    const help = mountTutorGuide({grade,i,kind,turn,on,button,sound,orderChoices,history,
+    // Deciding whether Owl is right is an oral warm-up. Only a spoken
+    // response confirmed below or a submitted answer completes this turn.
+    async function judge(agrees) {
+      stopSpeech();
+      resetReply();
+      const correct = agrees === (variant === 0);
+      if (!correct) await remember(1,"reason");
+      const message = correct ? "Đúng rồi! Con nói lại bằng tiếng Anh nhé." :
+        "Con nghe lại lời Cú rồi thử chọn lần nữa nhé.";
+      $("tMatchResult").innerHTML = `<p>${message}</p>${readTask(message,"Nghe Cú nhắc")}`;
+      if (correct) $("tRight").disabled = $("tWrong").disabled = true;
+    }
+    on("tRight",() => judge(true));
+    on("tWrong",() => judge(false));
+    const trySpeaking = () => young() && !$("tTools").open ? self.focus() : input.focus();
+    const help = mountTutorGuide({grade,i,kind,turn,on,button,sound,orderChoices,history,readTask,
       remember:(n,why) => { resetReply(); return remember(n,why); },
-      focus:() => input.focus(),
+      focus:trySpeaking,
     });
     async function finishTurn(mark,trial,ai = false,followUp) {
       if (mark === 2 && trial.aid) mark = 1;
@@ -586,7 +643,7 @@ const EnglishTutor = (() => {
       retrying = true;
       resetReply();
       help.hide();
-      input.focus();
+      trySpeaking();
     }
     function showReply() {
       result.focus({preventScroll:true});
@@ -603,10 +660,11 @@ const EnglishTutor = (() => {
       await remember(3,"");
       if (revision !== before) return;
       self.disabled = true;
-      const label = trial.aid ? "Đã nói đủ với gợi ý" : "Em tự nói đủ ý";
+      const label = young() ? (trial.aid ? "Con nói được khi có gợi ý" : "Con tự nói được") :
+        (trial.aid ? "Đã nói đủ với gợi ý" : "Em tự nói đủ ý");
       result.innerHTML = `<div class="t-bubble">
-        <h2>Em đã nói đủ ý chưa?</h2>
-        <p>${esc(turn.task)} Câu của em có thể khác mẫu.</p>
+        <h2>${young() ? "Con nói được chưa?" : "Em đã nói đủ ý chưa?"}</h2>
+        <p>${esc(turn.task)} ${young() ? "Con có thể nói khác Cú nhé." : "Câu của em có thể khác mẫu."}</p>
         <p class="t-sample" lang="en">${esc(turn.example)}</p>${sound(turn.example,"Nghe mẫu",0.78)}
         <label class="check t-observe"><input id="tAdult" type="checkbox">Người lớn đã nghe và xác nhận kết quả này</label>
         <div class="t-row">${button("tSolo",label,true)}
@@ -615,6 +673,7 @@ const EnglishTutor = (() => {
       on("tNeed",() => finishTurn(0,trial));
       on("tRetry",retry);
       showReply();
+      if (young()) result.querySelector("[data-say]").click();
     });
     // Serialize the click with pending saves, but leave the learner free to
     // edit, self-check or leave while the network request is in flight.
@@ -686,7 +745,7 @@ const EnglishTutor = (() => {
     const note = [
       "Cú đã ghi lại phần em muốn luyện thêm.",
       "Em đã nói được với gợi ý. Lần tới thử nói trước khi mở nhé.",
-      role ? "Em đã tự kiểm tra lời Cú và giải thích." :
+      role ? (young() ? "Con đã tự kiểm tra và nói lại với Cú." : "Em đã tự kiểm tra lời Cú và giải thích.") :
         transfer ? "Em đã tự dùng tiếng Anh trong tình huống này." :
         apply ? "Em đã tự trả lời khi nhiệm vụ thay đổi." : "Em đã tự trả lời câu hỏi thêm.",
     ][mark];
@@ -744,12 +803,13 @@ const EnglishTutor = (() => {
     const i = keys[index], a = activity(grade,i);
     const last = index === keys.length-1;
     page(daily ? "today" : "book","Ôn trước khi xem nghĩa",`
-      ${progress(index+1,keys.length)}<p>Nhớ lại nghĩa của cụm này rồi nói một câu có dùng cụm đó nhé.</p>
+      ${progress(index+1,keys.length)}<p>${young() ? "Con nghe rồi nói xem từ này có nghĩa gì nhé." :
+        "Nhớ lại nghĩa của cụm này rồi nói một câu có dùng cụm đó nhé."}</p>
       <div class="t-bubble"><p class="t-sample" lang="en">${esc(a.clue[0])}</p>
         <div class="t-row">${sound(a.clue[0],"Nghe chậm",0.68)}${button("tReveal","Xem nghĩa",true)}</div>
       </div>
       <div id="tAnswer" hidden>
-        <h2>${esc(a.clue[1])}</h2><p>Dễ nhầm với <span lang="en">${esc(a.contrast[0])}</span> · ${esc(a.contrast[1])}</p>
+        <h2>${esc(a.clue[1])}</h2>${readTask(a.clue[1],"Nghe nghĩa")}<p>Dễ nhầm với <span lang="en">${esc(a.contrast[0])}</span> · ${esc(a.contrast[1])}</p>
         ${sound(a.contrast[0],"Nghe để phân biệt",0.75)}
         <p class="t-quote" lang="en">${esc(a.audio)}</p>
         <div class="t-row">${button("tKnow","Em đã nhớ",true)}${button("tForget","Em cần ôn lại")}</div>
@@ -784,7 +844,7 @@ const EnglishTutor = (() => {
     const fresh = counts.filter(([key])=>r.checks[key]).map(([key,label])=>
       label+" "+r.soloChecks[key]+"/"+r.checks[key]).join(" · ");
     page("report","Tiến bộ trong 7 ngày",`
-      <p class="t-student"><strong>${esc(profile.name)} · Lớp ${grade}</strong> · ${dates}</p>
+      <p class="t-student"><strong>${esc(profile.name)} · ${gradeName(grade)}</strong> · ${dates}</p>
       <div class="t-numbers">${[[r.days,"ngày luyện"],[r.topics.length,"bài đã luyện"],[due.length,"cụm đến hạn"]].map(([n,l]) =>
         `<div><strong>${n}</strong><span>${l}</span></div>`).join("")}</div>
       <h2>Lượt tự làm / tổng số lượt</h2>
@@ -800,7 +860,7 @@ const EnglishTutor = (() => {
       <div class="t-bubble"><h2>Cùng gia đình và giáo viên</h2>
         ${r.topics.length ? "<p>Bài luyện gần nhất · "+lessonTitle(r.topics[0])+"</p>" : ""}
         ${r.focus ? `<p>Em cần giúp về <strong>${issues[r.focus]}</strong> trong ${r.needs[r.focus]} lượt.</p>
-          <p>Bài ${r.focusLesson+1} · ${lessonTitle(r.focusLesson)}. ${plan.advice(r.focus)}</p>${r.needs[r.focus] >= 3 ? "<p><b>Nên cùng giáo viên xem lại phần này.</b> Thử một câu dễ hơn để tìm chỗ em vướng.</p>" : ""}` :
+          <p>Bài ${r.focusLesson+1} · ${lessonTitle(r.focusLesson)}. ${plan.advice(r.focus,grade)}</p>${r.needs[r.focus] >= 3 ? "<p><b>Nên cùng giáo viên xem lại phần này.</b> Thử một câu dễ hơn để tìm chỗ em vướng.</p>" : ""}` :
           "<p>Sau buổi học, đổi một chi tiết nhỏ rồi mời em trả lời mà không nhìn mẫu.</p>"}
         <a href="../docs/Phieu-Tieng-Anh.html" target="_blank" rel="noopener">Mở phiếu học thử theo khối</a>
       </div>
