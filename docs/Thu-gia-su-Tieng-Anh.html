@@ -1,0 +1,1044 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6ed">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="data:,">
+  <title>Gia sư Tiếng Anh 1 kèm 1 · Bản thử cùng Cú</title>
+  <style>
+* { box-sizing:border-box }
+:root {
+  color-scheme: light;
+  --ink:#183931; --muted:#456459; --teal:#075e50; --deep:#0d493f; --line:#cddbd0;
+  --paper:#fffef9; --mint:#e2f3e7; --warm:#fff1ce; --accent:#9c5410; --soft:#f1f5eb;
+}
+body {
+  margin:0; background:#f7f6ed; color:var(--ink);
+  font:17px/1.5 "Nunito","Trebuchet MS",system-ui,sans-serif;
+}
+[hidden] { display:none !important }
+h1,h2,h3,p { margin:0 }
+h1,h2,h3 { line-height:1.2; letter-spacing:-.025em; text-wrap:balance }
+h1 { font-size:clamp(27px,4.2vw,37px) }
+h2 { font-size:24px }
+p { text-wrap:pretty }
+small,.small { font-size:15px; color:var(--muted) }
+b,strong { font-weight:750 }
+button,select { font:inherit; color:inherit; cursor:pointer }
+button {
+  display:inline-flex; align-items:center; justify-content:center; gap:8px; text-align:center;
+  border-radius:14px; padding:11px 16px; min-height:46px; border:1px solid var(--line);
+  line-height:1.35; background:var(--paper); font-weight:700; overflow-wrap:anywhere;
+}
+button:hover:enabled { background:#f0f6eb; border-color:var(--teal) }
+button:active:enabled { transform:translateY(1px) }
+button:disabled { opacity:.53; cursor:default }
+button:focus-visible,a:focus-visible,summary:focus-visible { outline:3px solid var(--accent); outline-offset:3px }
+h1:focus { outline:0 }
+a { color:var(--teal); text-underline-offset:3px }
+.primary { background:var(--teal); color:white; border-color:var(--teal); box-shadow:0 3px 0 var(--deep) }
+.primary:hover:enabled { background:var(--deep) }
+.flat { border-color:transparent; background:none; padding:9px 11px; font-size:16px; color:var(--teal) }
+.icon { width:21px; height:21px; flex:none }
+.row,.actions,.bar,.classes,.voiceBtns,.between { display:flex; align-items:center; flex-wrap:wrap; gap:10px }
+.between,.bar { justify-content:space-between }
+header { background:var(--paper); border-bottom:1px solid var(--line) }
+.bar { max-width:975px; margin:auto; padding:10px 24px; min-height:72px }
+.brand { display:flex; align-items:center; gap:10px; font-size:24px; font-weight:900; letter-spacing:-.055em }
+.brand span { display:grid; place-items:center; width:40px; height:40px; border-radius:13px; transform:rotate(-5deg); background:var(--teal); color:white }
+.brand .icon { width:27px; height:27px }
+.tag { align-self:center; font-size:14px; padding:4px 10px; background:var(--warm); border-radius:20px; letter-spacing:0; color:#764212 }
+main { max-width:896px; margin:0 auto; padding:23px 24px 20px }
+.classes { gap:6px }
+.classes button { background:transparent; border:none; padding:10px 16px; min-height:44px; border-radius:12px }
+.classes button[aria-pressed="true"] { background:var(--teal); color:white; box-shadow:0 2px 0 #063e34 }
+.classes button[aria-pressed="false"]:hover { background:#e1ede3 }
+#stage { margin:16px 0 12px; border:1px solid var(--line); border-top:4px solid #56ab92; box-shadow:0 5px 0 #233b2e0d; border-radius:24px; background:var(--paper); overflow:hidden }
+.rail { list-style:none; display:grid; grid-template-columns:repeat(4,1fr); margin:0; padding:16px 32px; background:#f3f8ef; border-bottom:1px solid #dce8da }
+.rail li { position:relative; display:flex; gap:8px; align-items:center; justify-content:center; color:#4d695e; font-weight:650; font-size:15px }
+.rail span { display:grid; place-items:center; width:28px; height:28px; border:1px solid #a6bfb3; border-radius:50%; font-size:14px; color:inherit }
+.rail .icon { width:18px; height:18px; stroke-width:2.6 }
+.rail li+li::before { content:""; position:absolute; left:0; width:1px; height:16px; background:var(--line) }
+.rail .done span { color:#0b5846; background:#d5ebd9; border-color:#c3e0ce }
+.rail [aria-current] { color:var(--teal); font-weight:800 }
+.rail [aria-current] span { background:var(--teal); color:white; border-color:var(--teal) }
+.surface { padding:30px 37px 32px }
+.kicker { color:var(--teal); font-size:15px; font-weight:700; letter-spacing:.01em }
+h1 { margin-top:6px }
+.lead { display:flex; gap:18px; justify-content:space-between; align-items:center }
+.lead article { flex:1 }
+.scene { width:clamp(156px,25vw,210px); flex:none; margin:-17px 0 -10px }
+.para { margin:14px 0 0 }
+.english { font-size:clamp(19px,2.9vw,23px); line-height:1.4; letter-spacing:-.018em; color:#0c443c; font-weight:600 }
+.question { font-weight:800 }
+.bubble { background:var(--mint); border-radius:5px 21px 21px; padding:18px 22px; min-width:0; flex:1 }
+.bubble p+p { margin-top:7px }
+.t-friend { width:64px; flex:none }
+.chat { display:flex; align-items:flex-start; gap:14px; margin-top:22px }
+.voiceBtns { gap:8px; margin-top:14px }
+.voiceBtns button,.compact { padding:9px 15px; font-size:16px; min-height:44px }
+.voiceBtns button[aria-pressed="true"] { border-color:var(--teal); background:#fff1ce }
+.task { margin-top:20px; font-weight:650; font-size:18px }
+.actions { margin-top:19px; align-items:stretch }
+.choices { display:grid; gap:10px; margin:20px 0 0 }
+.choices button { justify-content:space-between; text-align:left; padding:14px 18px; border-width:1.5px }
+.choices .icon { color:var(--teal) }
+.choices button:hover:enabled { background:#eaf5e7 }
+.panel { margin:18px 0 0; padding:14px 18px; background:var(--soft); border-radius:14px }
+.panel p+p,.panel h3+p,.panel .kicker+p { margin-top:5px }
+.panel.help { background:var(--warm) }
+.panel.help .kicker { color:#744307 }
+.panel .english { font-size:21px }
+#soundStatus:empty { display:none }
+#soundStatus { padding:12px 16px; margin-top:13px; background:#fff3d9; border-radius:14px; font-size:16px }
+.foot { margin:16px 0 0; padding:0 8px; color:var(--muted); font-size:15px }
+.foot .flat { font-weight:650; padding:8px 5px; font-size:15px }
+.foot p { flex:1 1 290px }
+.clockbox { display:flex; gap:24px; align-items:center; justify-content:center; margin-top:16px; padding:12px; border-radius:18px; background:var(--mint) }
+#dial { width:160px; max-width:45%; flex:none }
+#time { font-weight:850; font-size:27px; color:var(--deep); font-variant-numeric:tabular-nums }
+#ticks { color:var(--muted); font-size:16px }
+.clockbox .row { margin-top:8px }
+.homeNote { margin-top:12px; padding:0 4px }
+.homeNote summary { cursor:pointer; min-height:44px; padding:10px 0; font-weight:700; color:var(--teal) }
+.log { margin:18px 0; display:grid; gap:0 }
+.log div { display:grid; grid-template-columns:31% 1fr; gap:12px; border-bottom:1px solid var(--line); padding:11px 0 }
+.log dt { font-weight:700; color:var(--teal) }
+.log dd { margin:0 }
+dialog { width:min(580px,calc(100% - 24px)); max-height:90dvh; color:var(--ink); background:var(--paper); border:1px solid var(--line); border-radius:22px; padding:24px; overscroll-behavior:contain }
+dialog::backdrop { background:#162f29a8 }
+dialog p { margin:11px 0 }
+dialog ol { padding-left:23px; margin:10px 0 14px }
+dialog li { margin:6px 0 }
+dialog .choices button { font-size:16px; padding:10px 14px }
+dialog .actions { margin-top:12px }
+dialog .close { width:44px; padding:0 }
+@media(max-width:700px) {
+  main { padding:16px }
+  .bar { min-height:62px; padding:8px 16px }
+  .brand { font-size:21px }
+  .brand span { width:35px; height:35px; border-radius:11px }
+  .tag { padding:4px 8px }
+  .surface { padding:22px }
+  .classes { gap:2px }
+  .classes button { padding:10px 13px }
+  .rail { padding:14px 8px }
+  .scene { width:140px }
+  .lead { gap:6px }
+  .t-friend { width:48px }
+  .chat { gap:9px }
+  .bubble { padding:16px }
+  .foot { gap:3px }
+}
+@media(max-width:540px) {
+  main { padding:12px 10px 14px }
+  .bar { min-height:60px; padding:7px 12px; gap:5px }
+  .brand { font-size:19px; gap:6px }
+  .brand span { width:31px; height:31px }
+  .brand .icon { width:22px; height:22px }
+  .tag { font-size:12px; padding:4px 7px }
+  .bar button { padding:6px; min-height:44px; font-size:15px; gap:6px }
+  .classes button { font-size:15px; padding:9px 11px }
+  .flat { font-size:15px; padding:8px 6px; gap:6px }
+  .reset .icon { width:18px }
+  #stage { margin-top:10px; border-radius:19px }
+  .surface { padding:19px 16px 22px }
+  .rail { padding:10px 2px }
+  .rail li { font-size:13px; gap:4px; flex-direction:column }
+  .rail li+li::before { display:none }
+  .rail span { width:24px; height:24px; font-size:13px }
+  h1 { font-size:26px }
+  .lead article { min-width:0 }
+  .scene { width:min(29vw,120px); margin:0 }
+  .kicker { font-size:14px }
+  .chat { display:block; position:relative; margin-top:20px }
+  .chat .t-friend { position:absolute; width:41px; top:-9px; left:0 }
+  .bubble { border-radius:19px; padding:14px; min-height:52px }
+  .bubble>p:first-child::before { content:""; float:left; width:36px; height:19px }
+  .english { font-size:19px }
+  .task { font-size:17px; margin-top:17px }
+  .actions { gap:10px; margin-top:17px }
+  .actions button:not(.flat) { flex:1 1 auto }
+  .actions button.flat { margin:auto }
+  .choices button { padding:12px 14px }
+  .voiceBtns button { padding:8px 11px; gap:6px; font-size:15px }
+  .clockbox { gap:12px; justify-content:space-evenly }
+  .clockbox button { padding:9px 11px; font-size:15px }
+  .clockbox .row { gap:7px }
+  #time { font-size:22px }
+  .log div { grid-template-columns:1fr; gap:3px }
+  dialog { padding:17px }
+  h2 { font-size:21px }
+  .foot { font-size:14px; margin-top:12px }
+  .foot .flat { font-size:14px }
+}
+@media(max-width:373px) {
+  .classes button { padding:9px 8px }
+  .reset { min-width:44px; font-size:0; gap:0 }
+  .reset .icon { width:21px }
+  .classes { gap:0 }
+  .brand .tag { display:none }
+  .scene { width:72px }
+  .surface { padding:17px 13px 19px }
+  .voiceBtns { gap:6px }
+  .voiceBtns button { font-size:14px; padding:8px 10px }
+  .rail li { font-size:12px }
+  h1 { font-size:24px }
+  .clockbox { padding:8px }
+}
+@media(prefers-reduced-motion:no-preference) {
+  button { transition:border-color .15s }
+  #dial line { transition:transform .28s ease }
+}
+@media(forced-colors:active) {
+  button[aria-pressed=true],.rail [aria-current] { outline:2px solid Highlight }
+  .bubble,.panel { border:1px solid CanvasText }
+}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="bar">
+      <div class="brand"><span data-icon="book"></span>English Studio <b class="tag">Bản thử</b></div>
+      <button class="flat" id="guideBtn" data-icon="help" aria-haspopup="dialog">Cách thử</button>
+    </div>
+  </header>
+  <main aria-label="Học thử cùng gia sư Tiếng Anh 1 kèm 1">
+    <div class="between">
+      <div class="classes" role="group" aria-label="Chọn bài theo lớp" id="classes">
+        <button value="4">Lớp 4</button><button value="5">Lớp 5</button>
+        <button value="6">Lớp 6</button><button value="7">Lớp 7</button>
+      </div>
+      <button class="flat reset" id="reset" data-icon="reset" aria-label="Làm lại" title="Làm lại">Làm lại</button>
+    </div>
+    <section id="stage" aria-label="Tình huống học thử">
+      <noscript>Bật JavaScript để thử bài học. Có thể dùng phiếu in dành cho người lớn khi không có trình duyệt.</noscript>
+    </section>
+    <footer class="foot between">
+      <p>Gia sư 1 kèm 1 · Bản mô phỏng, không lưu vào hồ sơ.</p>
+      <button id="device" class="flat" aria-haspopup="dialog">Em gặp sự cố âm thanh</button>
+    </footer>
+  </main>
+  <dialog id="guide" aria-labelledby="guideTitle">
+    <div class="between">
+      <h2 id="guideTitle">Góc người lớn</h2>
+      <button class="close" id="exitGuide" data-icon="close" aria-label="Đóng hướng dẫn" autofocus></button>
+    </div>
+    <p class="kicker" id="guideIntro"></p>
+    <ol>
+      <li>Mời em nói trước. Bản thử dùng lời thoại soạn sẵn và cho em tự đối chiếu. Không có micro, chấm tự động hay gửi dữ liệu đi.</li>
+      <li>Để thử khi em vướng, chọn <b>Em đã nói xong</b> rồi chọn “<b lang="en" id="guideMiss"></b>” và trả lời hai câu ngắn.</li>
+      <li>Khi đổi vai, để em hỏi Cú. Thử cả hai cuộc trò chuyện bằng nút <b>Đổi tình huống</b>. Cú có lúc đúng, có lúc nhầm. Ghi nhận cả những cách diễn đạt khác mẫu.</li>
+    </ol>
+    <div class="panel">
+      <h3>Thử lại sau khoảng hai ngày</h3>
+      <p class="small">Mở riêng câu mới trước khi ôn. Nếu em đã xem trước, dùng tình huống khác trong phiếu in.</p>
+      <button class="primary" data-start="later">Mở riêng lượt sau</button>
+    </div>
+    <p><b>Đi thẳng đến một ví dụ</b></p>
+    <p class="small">Chọn một nhánh để đóng vai học sinh. Lượt hiện tại sẽ bắt đầu lại.</p>
+    <div id="shortcut" class="choices"></div>
+    <p><a href="De-xuat-gia-su-Tieng-Anh.html#p3" target="_blank" rel="noopener">Phiếu quan sát và đề thử khác</a> <small>· Mở trang mới</small></p>
+  </dialog>
+  <dialog id="trouble" aria-labelledby="troubleTitle">
+    <div class="between">
+      <h2 id="troubleTitle">Mình thử cách khác</h2>
+      <button class="close" id="exitTrouble" data-icon="close" aria-label="Đóng trợ giúp" autofocus></button>
+    </div>
+    <p>Em có thể đọc lời Cú hoặc nhờ người lớn đọc giúp. Mình sẽ tách sự cố thiết bị khỏi phần học tiếng Anh.</p>
+    <p class="small">Nút nghe cần giọng tiếng Anh có sẵn trên máy. Em có thể kiểm tra âm lượng rồi thử lại.</p>
+    <div class="actions">
+      <button id="textMode" class="primary">Tiếp tục bằng chữ</button>
+      <button id="return">Quay lại</button>
+      <button id="skipTech" hidden>Bỏ qua vì thiết bị</button>
+    </div>
+  </dialog>
+  <template id="friend"><svg class="t-friend" aria-hidden="true" viewBox="0 0 112 112">
+    <circle cx="56" cy="56" r="55" fill="#ffdc9b"/>
+    <path d="M20 44C20 5 92 5 92 44" fill="none" stroke="#153f3a" stroke-width="7"/>
+    <path d="M19 75V30Q19 20 40 36Q56 30 72 36Q93 20 93 30V75C93 111 19 111 19 75" fill="#167568"/>
+    <path d="M27 59Q27 33 56 47Q85 33 85 59V77C83 105 29 105 27 77" fill="#fffaf0"/>
+    <path d="M40 61Q44 53 48 61M64 61Q68 53 72 61" fill="none" stroke="#143e36" stroke-linecap="round" stroke-width="4"/>
+    <path d="M49 67Q56 63 63 67L56 76Z" fill="#e18138"/>
+    <path d="M94 65Q96 84 69 85" fill="none" stroke="#173f3d" stroke-width="4"/>
+    <g fill="#163f3d"><rect x="8" y="43" width="16" height="30" rx="8"/><rect x="88" y="43" width="16" height="30" rx="8"/><rect x="62" y="81" width="14" height="8" rx="4"/></g>
+    <path d="M15 51V64M97 51V64" stroke="#6ac9aa" stroke-width="4" stroke-linecap="round"/>
+  </svg></template>
+  <script>
+"use strict";
+// Lời đầu lấy từ English Studio. Những lượt đổi vai và hẹn lại dùng dữ kiện riêng.
+const scenarios = {
+  4: {
+    n: 2, title: "Mình chia việc nhé!", original: "Chia việc trước bữa tối",
+    scene: "I can wash the vegetables, but I can’t reach the plates.",
+    question: "How can we share the jobs?",
+    task: "Em làm được cả hai việc. Nói bằng tiếng Anh để chia mỗi bạn một việc.",
+    miss: "You can get the plates.", other: "Em chia việc theo cách khác.",
+    check: "Cú rửa rau, em lấy đĩa. Em có nói rõ phần việc của cả hai chưa?",
+    example: "You can wash the vegetables. I’ll get the plates.",
+    probe: [
+      { q: "Trong lời Cú, “can’t reach” có nghĩa gì?", clip: "I can’t reach the plates.",
+        options: ["Với tới được", "Với không tới"], yes: 1,
+        cue: "“Can” là có thể, “can’t” là không thể. Đĩa ở cao quá, Cú với không tới.",
+        win: "Đúng rồi, Cú với không tới đĩa.", skill: "Nghe và hiểu can / can’t" },
+      { q: "Vậy em sẽ nhận việc nào để Cú làm được việc còn lại?", clip: "I can wash the vegetables, but I can’t reach the plates.",
+        options: ["Em lấy đĩa", "Em rửa rau"], yes: 0,
+        cue: "Nếu em rửa rau thì ai sẽ lấy đĩa trên cao? Hãy để Cú làm việc bạn ấy làm được.",
+        win: "Em nhận lấy đĩa, Cú có thể rửa rau.", skill: "Chia việc theo khả năng" }
+    ],
+    bridge: "Chỉ vào Cú khi nói “you”, rồi chỉ vào mình khi nói “I”.",
+    hints: ["You can …", "You can wash … • I’ll get …"],
+    ask: {
+      title: "Bữa trưa ngoài vườn", context: "Let’s set up our picnic. We need to carry the cups and the big basket.",
+      task: "Em làm nhóm trưởng. Hỏi xem Cú có xách nổi chiếc giỏ to không.",
+      cue: "Bắt đầu bằng một câu hỏi về khả năng của Cú.", starter: "Can you …",
+      model: "Can you carry the big basket?", check: "Em đã hỏi Cú có xách được chiếc giỏ to không?"
+    },
+    fix: {
+      title: "Ai xách giỏ đây?", context: "I can carry the cups, but the basket is too heavy for me. So I’ll take the basket, OK?",
+      task: "Cú định làm việc quá sức. Em hãy chia lại hai việc.",
+      cue: "Để Cú mang món nhẹ. Em nhận món nặng.", starter: "You can … • I’ll …",
+      model: "You can carry the cups. I’ll take the basket.", check: "Cú mang cốc và em xách giỏ. Em đã nói cả hai việc chưa?"
+    },
+    later: {
+      title: "Chuẩn bị góc vẽ", context: "I can sort the pencils, but I can’t lift the box of books.",
+      task: "Em làm được cả hai việc. Hãy chia mỗi người một việc bằng tiếng Anh.",
+      cue: "Việc nào Cú không làm được? Em nhận việc đó nhé.", starter: "You can … • I’ll …",
+      model: "You can sort the pencils. I’ll lift the box of books.", alt: "I’ll lift the box. You sort the pencils.",
+      check: "Em để Cú xếp bút chì và nhận nhấc hộp sách. Em đã nói đủ hai ý chưa?"
+    },
+    stretch: "Đổi vai thêm lần nữa. Hãy tự nói một việc em làm được và một việc cần Cú giúp.",
+    again: "Tách hai việc ra. Nhờ người lớn chỉ vào từng món, rồi em nói ai sẽ làm việc đó."
+  },
+  5: {
+    n: 8, title: "Quầy ăn của em", original: "Điều hành quầy ăn",
+    scene: "Two soups and rice, please. There’s only one soup left. We still have noodles.",
+    question: "What can you offer if there’s only one soup?",
+    task: "Em bán hàng. Báo khách còn mấy phần súp rồi mời khách đổi phần còn thiếu.",
+    miss: "Two soups, please.", other: "Em đã nói về món còn ở quầy.",
+    check: "Em đã báo chỉ còn một phần súp và mời khách dùng mì thay phần còn thiếu chưa?",
+    example: "We only have one soup left. Would you like noodles instead?",
+    probe: [
+      { q: "“Only one soup left” cho em biết điều gì?", clip: "There’s only one soup left.",
+        options: ["Chỉ còn một phần súp", "Vẫn còn đủ hai phần súp"], yes: 0,
+        cue: "“Left” trong câu này là “còn lại”. “Only one” cho biết chỉ còn một phần.",
+        win: "Đúng rồi, quầy chỉ còn một phần súp.", skill: "Hiểu số phần còn lại" },
+      { q: "Khách vẫn lấy cơm và một phần súp. Em có thể mời khách đổi phần súp thứ hai sang món nào?", clip: "We still have noodles.",
+        options: ["Thêm súp", "Mì"], yes: 1,
+        cue: "Em để riêng phần súp cuối cùng cho khách rồi. “We still have noodles” cho biết quầy vẫn còn mì.",
+        win: "Em có thể mời khách dùng mì.", skill: "Chọn món thay thế" }
+    ],
+    bridge: "Báo món còn trước, rồi hỏi khách có muốn đổi món không.",
+    hints: ["We only have …", "We only have … • Would you like … instead?"],
+    ask: {
+      title: "Đến lượt em mua hàng", context: "Welcome! We have orange juice and milk today.",
+      task: "Em cần hai cốc nước cam. Hãy hỏi Cú còn đủ hai cốc không.",
+      cue: "Hỏi về số cốc nước cam còn lại.", starter: "Do you have …",
+      model: "Do you have two glasses of orange juice left?", check: "Em đã hỏi có đủ hai cốc nước cam hoặc còn mấy cốc chưa?"
+    },
+    fix: {
+      title: "Chốt đơn với Cú", context: "Only one glass of orange juice is left. We still have milk. So that’s two orange juices, right?",
+      task: "Nói lại đơn hàng giúp Cú. Giữ một cốc nước cam và đổi cốc còn thiếu.",
+      cue: "Chọn một cốc của mỗi loại còn ở quầy.", starter: "One … and one …, please.",
+      model: "One glass of orange juice and one glass of milk, please.", check: "Em đã gọi một cốc nước cam và một cốc sữa chưa?"
+    },
+    later: {
+      title: "Quầy bánh sau giờ học", context: "A customer wants two cheese sandwiches. There’s only one left. We still have egg sandwiches.",
+      task: "Em bán hàng. Báo số bánh còn lại và mời khách đổi phần còn thiếu.",
+      cue: "Nói số bánh phô mai còn lại, rồi mời khách dùng bánh trứng.", starter: "We only have … • Would you like …",
+      model: "We only have one cheese sandwich left. Would you like an egg sandwich instead?",
+      alt: "There’s one cheese sandwich left. How about an egg sandwich for the second one?",
+      check: "Em đã báo chỉ còn một bánh phô mai và đề nghị thay chiếc còn thiếu bằng bánh trứng chưa?"
+    },
+    stretch: "Đóng vai người mua. Thử từ chối món thay thế thật lịch sự và hỏi xem còn món gì khác.",
+    again: "Dùng hai ngón tay tượng trưng cho hai phần khách gọi. Nói món còn cho ngón thứ nhất và món thay thế cho ngón thứ hai."
+  },
+  6: {
+    n: 20, title: "Mấy giờ ra sân?", original: "Giải đấu · Phản hồi",
+    scene: "The first match starts at nine. Players must arrive fifteen minutes early.",
+    question: "What time should the players arrive?",
+    task: "Em là đội trưởng. Hãy nói bằng tiếng Anh giờ các bạn cần có mặt.",
+    miss: "At nine.", other: "Em nói một giờ khác.",
+    check: "Giờ có mặt là 8 giờ 45. Em đã nói được giờ đó bằng tiếng Anh chưa?",
+    example: "At eight forty-five.", alt: "At a quarter to nine.",
+    probe: [
+      { q: "Nếu em đến “early”, em đến khi nào?", clip: "Players must arrive fifteen minutes early.",
+        options: ["Trước khi trận đấu bắt đầu", "Đúng lúc trận đấu bắt đầu", "Sau khi trận đấu bắt đầu"], yes: 0,
+        cue: "“Early” nghĩa là sớm. Khi em đến, trận đấu còn chưa bắt đầu. Hãy tìm một giờ trước 9 giờ.",
+        win: "Đúng rồi, “early” là đến trước giờ bắt đầu.", skill: "Hiểu từ early" },
+      { q: "Chưa cần nói tiếng Anh. Trận đấu lúc 9 giờ, em đến sớm 15 phút. Đồng hồ chỉ mấy giờ?", clip: "Fifteen minutes early.",
+        options: ["9 giờ 15", "9 giờ đúng", "8 giờ 45"], yes: 2,
+        cue: "Mỗi nấc là 5 phút. Lùi từ 9 giờ đủ 3 nấc để tìm giờ đến.",
+        win: "Giờ cần đến là 8 giờ 45.", skill: "Tính lùi trên đồng hồ" }
+    ],
+    bridge: "Nói giờ trước, rồi đến phút. Em cũng có thể dùng cách nói giờ kém.",
+    hints: ["At …", "eight • forty-five"],
+    ask: {
+      title: "Đến lượt đội trưởng hỏi", context: "The next match starts at ten. Our coach wants us there early.",
+      task: "Em còn thiếu một chi tiết. Hãy hỏi Cú xem cả đội cần đến sớm bao nhiêu phút.",
+      cue: "Điều em muốn biết là số phút cần đến sớm.", starter: "How early …",
+      model: "How early should we arrive?", check: "Em đã hỏi cần đến sớm bao lâu hoặc cần có mặt lúc mấy giờ chưa?"
+    },
+    fix: {
+      title: "Cú đã nhớ đúng chưa?", context: "Fifteen minutes early. So we meet at ten, right?",
+      task: "Trận đấu bắt đầu lúc 10 giờ. Kiểm tra giờ hẹn rồi nhắc Cú cả hai mốc giờ.",
+      cue: "Lùi một phần tư giờ từ giờ thi đấu để tìm giờ có mặt.", starter: "Let’s meet at … • The match starts at …",
+      model: "Let’s meet at nine forty-five. The match starts at ten.", alt: "Be there at a quarter to ten. We play at ten.",
+      check: "Em đã nói rõ cùng đến lúc 9 giờ 45 và trận đấu bắt đầu lúc 10 giờ chưa?"
+    },
+    later: {
+      title: "Buổi diễn ở trường", context: "The school play starts at six. Please arrive ten minutes early.",
+      task: "Nhắn bạn bằng tiếng Anh cả giờ cần có mặt và giờ bắt đầu buổi diễn.",
+      cue: "Từ giờ diễn, lùi lại 10 phút để tìm giờ đến.", starter: "Please arrive at … • The play starts at …",
+      model: "Please arrive at five fifty. The play starts at six.", alt: "Let’s meet at ten to six. The show begins at six.",
+      check: "Em đã nói rõ đến lúc 5 giờ 50 và bắt đầu diễn lúc 6 giờ chưa?"
+    },
+    stretch: "Tự đặt một giờ bắt đầu khác, rồi đố người lớn xem nên có mặt lúc nào.",
+    again: "Chỉ giờ trên đồng hồ trước, rồi thử nói bằng tiếng Anh. Nếu chỉ đúng mà còn bí từ, hãy luyện riêng cách nói giờ."
+  },
+  7: {
+    n: 24, title: "Bóng ai trong đêm?", original: "Truyện hai góc nhìn · Phản hồi",
+    scene: "Leo saw a shadow run away. Nina heard a dog bark just before the lights went out.",
+    question: "Tell the story using both accounts.",
+    task: "Kể bằng tiếng Anh điều mỗi bạn thấy hoặc nghe và điều mình chưa biết chắc.",
+    miss: "Leo saw a dog.", other: "Em kể lại theo cách khác.",
+    check: "Leo thấy bóng, Nina nghe tiếng chó sủa. Chưa rõ cái bóng có phải của chó. Em đã tách được ba ý chưa?",
+    example: "Leo saw a shadow. Nina heard a dog bark. We don’t know if the shadow was the dog.",
+    probe: [
+      { q: "“Leo saw a shadow” cho biết Leo đã nhìn thấy gì?", clip: "Leo saw a shadow run away.",
+        options: ["Một con chó", "Một cái bóng"], yes: 1,
+        cue: "“A shadow” chỉ là một cái bóng. Leo chưa thấy rõ con vật nào cả.",
+        win: "Đúng rồi, Leo chỉ nhìn thấy một cái bóng.", skill: "Hiểu từ shadow" },
+      { q: "Nina nghe tiếng chó sủa. Như vậy có đủ để khẳng định cái bóng là của chó không?", clip: "Nina heard a dog bark.",
+        options: ["Chưa đủ bằng chứng", "Chắc chắn là chó"], yes: 0,
+        cue: "Tiếng sủa là điều Nina nghe. Cái bóng là điều Leo thấy. Hai việc có thể liên quan. Mình chưa biết cái bóng có phải của chó không.",
+        win: "Đúng, mình chưa biết cái bóng thuộc về ai.", skill: "Tách quan sát và phỏng đoán" }
+    ],
+    bridge: "Kể riêng lời từng bạn. Thêm một câu ngắn về điều còn chưa chắc.",
+    hints: ["Leo saw … • Nina heard …", "We don’t know if …"],
+    ask: {
+      title: "Em làm phóng viên", context: "I heard a bell outside the gate. I think it was a bike.",
+      task: "Hỏi nhân chứng Cú đã thực sự nhìn thấy gì.",
+      cue: "Hỏi về điều mắt thấy, vì Cú đã kể điều tai nghe.", starter: "What did you …",
+      model: "What did you see?", check: "Em đã hỏi Cú nhìn thấy gì hoặc có trông thấy chiếc xe không?"
+    },
+    fix: {
+      title: "Kiểm tra bản tin của Cú", context: "I only saw a shadow. So a bike definitely went past our gate!",
+      task: "Sửa bản tin cho công bằng. Nhắc tiếng Cú nghe, điều Cú thấy và điều chưa chắc.",
+      cue: "Tách tiếng chuông, cái bóng và ý đoán về chiếc xe.", starter: "You heard … • You saw … • We can’t be sure …",
+      model: "You heard a bell and saw a shadow. We can’t be sure it was a bike.",
+      check: "Em đã nhắc tiếng chuông và cái bóng, đồng thời để ngỏ khả năng đó là xe đạp chưa?"
+    },
+    later: {
+      title: "Chuyện ở sân trường", context: "Mai heard glass break. Tom saw a ball on the ground. No one saw what hit the window.",
+      task: "Báo lại lời của cả hai bạn. Nói rõ mình chưa thể kết luận điều gì.",
+      cue: "Quả bóng nằm trên sân. Có ai thấy nó chạm vào cửa sổ không?", starter: "Mai heard … • Tom saw … • We don’t know …",
+      model: "Mai heard glass break. Tom saw a ball. We don’t know if the ball broke the window.",
+      alt: "Tom saw a ball on the ground and Mai heard breaking glass. We can’t say what hit the window.",
+      check: "Em đã nêu tiếng kính vỡ, quả bóng và điều chưa rõ về nguyên nhân vỡ kính chưa?"
+    },
+    stretch: "Đặt thêm một câu hỏi cho nhân chứng để tìm hiểu chuyện gì đã xảy ra.",
+    again: "Vẽ hai cột “nghe” và “thấy”. Kể mỗi cột một câu, rồi nói thêm điều chưa biết chắc."
+  }
+};
+
+// Một cuộc trò chuyện khác để em cũng có dịp xác nhận một đề nghị hợp lý.
+const otherRoles = {
+  4: {
+    ask: {
+      title: "Ngày hội của lớp", context: "Let’s bring some drinks and sandwiches for the class party.",
+      task: "Hỏi Cú có thể mang món nào đến lớp.",
+      cue: "Hỏi về việc bạn ấy làm được.", starter: "What can you …",
+      model: "What can you bring to the party?", check: "Em đã hỏi Cú có thể mang gì đến buổi tiệc chưa?"
+    },
+    fix: {
+      title: "Chia việc như vậy ổn chưa?", context: "I can bring the sandwiches. Can you bring the drinks?",
+      task: "Em mang được nước uống. Trả lời Cú và nhắc lại phần việc của hai bạn.",
+      cue: "Cú nhận mang bánh. Phần việc còn lại có phù hợp với em không?", starter: "Yes, I can … • You can …",
+      model: "Yes! I’ll bring the drinks. You can bring the sandwiches.",
+      check: "Em đã nhận mang nước uống và xác nhận Cú mang bánh chưa?"
+    }
+  },
+  5: {
+    ask: {
+      title: "Quầy trái cây", context: "You need two pieces of fruit, but I only have one banana left.",
+      task: "Em cần mua hai quả. Hãy hỏi Cú còn loại quả nào khác.",
+      cue: "Hỏi về những loại trái cây khác ở quầy.", starter: "What other …",
+      model: "What other fruit do you have?", check: "Em đã hỏi Cú về loại quả khác có thể mua chưa?"
+    },
+    fix: {
+      title: "Đủ cho hai bạn chưa?", context: "We have apples too. How about one banana and one apple?",
+      task: "Mỗi bạn cần một quả. Kiểm tra đề nghị của Cú rồi chốt đơn.",
+      cue: "Đếm số quả trong đơn và so với số bạn.", starter: "Yes, … • One … and one …",
+      model: "Yes, please. One banana and one apple. That’s one for each of us.",
+      check: "Em đã đồng ý lấy một quả chuối và một quả táo, đủ mỗi bạn một quả chưa?"
+    }
+  },
+  6: {
+    ask: {
+      title: "Lịch tập của đội", context: "We need to arrive ten minutes early. I have the training schedule here.",
+      task: "Hỏi Cú buổi tập bắt đầu lúc mấy giờ để em tính giờ có mặt.",
+      cue: "Em đã biết cần đến sớm bao lâu. Em còn thiếu giờ bắt đầu.", starter: "What time does …",
+      model: "What time does training start?", check: "Em đã hỏi giờ bắt đầu buổi tập chưa?"
+    },
+    fix: {
+      title: "Giờ hẹn đã hợp lý chưa?", context: "Training starts at eleven. We need to arrive ten minutes early. Let’s meet at ten fifty.",
+      task: "Kiểm tra giờ hẹn. Xác nhận hoặc sửa rồi giải thích bằng cả hai mốc giờ.",
+      cue: "Tính xem từ 10 giờ 50 đến 11 giờ có đủ 10 phút không.", starter: "That works. … is ten minutes before …",
+      model: "Yes, let’s meet at ten fifty. That’s ten minutes before training starts at eleven.",
+      check: "Em đã xác nhận 10 giờ 50 là sớm 10 phút so với lúc bắt đầu tập lúc 11 giờ chưa?"
+    }
+  },
+  7: {
+    ask: {
+      title: "Giọng hát ở hành lang", context: "I heard someone singing in the hall. It sounded like Minh.",
+      task: "Hỏi Cú có nhìn thấy mặt người đang hát không.",
+      cue: "Cú nhận ra giọng hát. Hỏi thêm xem mắt Cú thấy gì.", starter: "Did you see …",
+      model: "Did you see the singer’s face?", check: "Em đã hỏi Cú có nhìn thấy người hát hoặc mặt người đó chưa?"
+    },
+    fix: {
+      title: "Có thể đăng tin này chưa?", context: "I only saw a blue jacket. I heard singing, but I can’t be sure it was Minh.",
+      task: "Nhận xét lời kể của Cú. Nhắc hai điều Cú biết và giải thích vì sao chưa nên khẳng định tên người hát.",
+      cue: "Áo khoác và tiếng hát có đủ để nhận ra một người không?", starter: "I agree. You … • That doesn’t prove …",
+      model: "I agree. You saw a blue jacket and heard singing. That doesn’t prove it was Minh.",
+      check: "Em đã nhắc chiếc áo xanh, tiếng hát và lý do chưa xác định được người hát chưa?"
+    }
+  }
+};
+
+const icon = name => `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${{
+  book:"M3 5c4-1 6 0 9 2 3-2 5-3 9-2v13c-4-1-6 0-9 2-3-2-5-3-9-2zM12 7v13",
+  sound:"M3 10h4l5-4v12l-5-4H3zM16 9a4 4 0 0 1 0 6m2-9a8 8 0 0 1 0 12",
+  stop:"M5 5h14v14H5z", arrow:"M4 12h16m-7-7 7 7-7 7", back:"M20 12H4m7-7-7 7 7 7",
+  reset:"M4 4v6h6M4.7 9a8 8 0 1 1-.1 6", check:"M4 12l5 5L20 6", close:"M6 6l12 12M18 6 6 18",
+  idea:"M9 18h6m-5 3h4m-5-6c0-2-3-3-3-7a6 6 0 1 1 12 0c0 4-3 5-3 7Z",
+  help:"M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M9.3 9a2.8 2.8 0 0 1 5.5 0c0 2.5-2.8 2.5-2.8 4m0 3h.01",
+  print:"M6 8V3h12v5M6 17H3V8h18v9h-3m-12-4h12v8H6zm11-2h1"
+}[name]}"/></svg>`;
+const pictures = {
+  4: `<g stroke="#164f42" stroke-width="3">
+    <path fill="#ecb373" d="M17 120h180v12H17zM35 132h14v18H35zm129 0h14v18h-14z"/>
+    <path fill="#fffdf5" d="M97 109q7 13 19 13h55q14-1 19-13zm2-12q7 13 19 13h55q14-1 19-13zm-1-12q7 13 19 13h55q14-1 19-13z"/>
+    <path d="M115 51q25-7 49-1" stroke-width="6" stroke="#b0d4b2"/>
+    <path d="M117 69q25-6 57-1M154 52q22-9 25-19" fill="none"/>
+    <path fill="#f29952" d="M49 57c-7-15 13-25 22-13 9 14 7 51 5 52s-19-24-27-39z"/>
+    <path fill="#6ac48c" d="M56 41q-24-3-24-18 10-2 20 9-6-21 6-20 7 7 1 26zM81 94q-13-28 10-42-1 19-10 42zM78 87q11-18 28-15-8 15-28 15z"/>
+    <circle cx="45" cy="87" r="16" fill="#ef7857"/><path fill="#84cb94" d="m31 76 11-2 4-8 3 8 11 2-13 4z"/>
+    <path d="M18 89h88q-4 24-27 33H45q-23-10-27-33z" fill="#79cdbe"/>
+    <path d="M31 99h63" stroke="#e4f9db" stroke-width="5"/>
+  </g>`,
+  5: `<g stroke="#164f42" stroke-width="3">
+    <ellipse fill="#aed7b5" cx="117" cy="133" rx="87" ry="10" stroke="none"/>
+    <path d="M146 82 180 21m-24 63 39-52" stroke-width="6"/>
+    <path d="M146 82 180 21m-24 63 39-52" stroke="#e7a253" stroke-width="2"/>
+    <path d="M63 82q-20-1-26-20T18 50" fill="none" stroke-width="8"/>
+    <path d="M30 77q12 51 63 55h35q56-8 62-55z" fill="#e77355"/>
+    <path d="M44 100q60 20 132 0" stroke="#ffdc8d" stroke-width="6" fill="none"/>
+    <ellipse cx="110" cy="77" rx="80" ry="14" fill="#fff9df"/>
+    <ellipse cx="110" cy="80" rx="64" ry="9" fill="#ffc569" stroke-width="2"/>
+    <path d="M95 80q26-9 57 1M107 83q24-6 35 2" fill="none" stroke="#c17029" stroke-width="2"/>
+    <path d="M56 77c0-18 15-27 31-16 15-3 23 10 18 21-16 5-30 2-49-5z" fill="#fffdf0"/>
+    <circle cx="81" cy="73" r="9" fill="#ffbf43" stroke="none"/>
+    <path d="M120 74q-1-24 16-24 0 14-16 24zM120 74q-20-2-19-21 15 7 19 21z" fill="#50b878"/>
+    <path d="M63 43c-18-13 12-19 1-30m24 29c-11-9 8-13 2-23" stroke="#69a998" fill="none" stroke-width="5"/>
+  </g>`,
+  6: `<path d="M16 111q41-51 81-26 53-61 108 18v29H16" fill="#96cf94"/>
+    <path d="M19 110h185v21H19z" fill="#61ae84"/>
+    <path d="M12 132h195" stroke="#19765b" stroke-width="3"/>
+    <path d="m24 120 33-37h122l24 37z" fill="#b6e299" stroke="#fffdee" stroke-width="3"/>
+    <path d="M97 107V55h78v52M175 56l19 48h-19M97 107h78" fill="#fffdee" fill-opacity=".34" stroke="#295f50" stroke-width="4"/>
+    <path d="M111 56v48m16-48v48m16-48v48m16-48v48M99 69h76M98 81h76M98 93h76" stroke="#fffdee" stroke-width="2"/>
+    <path d="M41 87V24" stroke="#164f42" stroke-width="3"/>
+    <path d="M41 24q11 5 19 1t19 0l-8 10 8 11q-12-4-19 0t-19 0Z" fill="#f8885e" stroke="#164f42" stroke-width="3"/>
+    <ellipse cx="77" cy="133" rx="45" ry="6" fill="#19664e" opacity=".23"/>
+    <g transform="translate(76 102) rotate(-10)" stroke="#153f3a" stroke-width="2.7">
+      <circle r="33" fill="#fffdf6"/><path d="m0-13 13 9-5 15H-8l-5-15zM-10-31l10 8 10-8zM-32-8l11 2-2 13-8 4zM32-8 21-6l2 13 8 4zM-25 21l11-1 6 11zM25 21l-11-1-6 11z" fill="#154c43"/>
+      <path d="M0-12v-11m13 20 11-3m-37 3-11-3m16 16-6 11m22-11 6 11"/>
+    </g>`,
+  7: `<rect x="36" y="15" width="146" height="119" rx="14" fill="#194d58" stroke="#103f3f" stroke-width="4"/>
+    <path d="M145 26a19 19 0 1 0 18 27q-24 0-18-27z" fill="#ffdf91"/>
+    <path d="M63 43h12m-6-6v12m31 5h6m-3-3v6m57 13h7m-3-3v6M123 33h4m-2-2v4" stroke="#ffecab" stroke-width="2"/>
+    <path d="M40 89q25-37 56 4 29-28 82-11v43H40z" fill="#469b81"/>
+    <path d="M109 18v108M39 71h141" stroke="#e6ddaa" stroke-width="7"/>
+    <rect x="20" y="122" width="179" height="14" rx="6" fill="#f9b263" stroke="#164f42" stroke-width="3"/>
+    <g transform="rotate(-34 88 96)" stroke="#143f38" stroke-width="4">
+      <rect x="79" y="109" width="17" height="46" rx="7" fill="#f48c63"/>
+      <circle cx="88" cy="81" r="36" fill="#ffe093"/>
+      <circle cx="88" cy="81" r="29" fill="#fffdf4"/>
+      <path d="M70 78q4-11 12-13" fill="none" stroke="#92cfbc"/>
+      <path d="M77 92q12-20 23-6" stroke="#508e86" stroke-dasharray="4 8" fill="none"/>
+    </g>`
+};
+function picture() {
+  return `<svg class="scene" aria-hidden="true" viewBox="0 0 220 162" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="#e1f3de" d="M24 97C-2 44 67 7 112 10c46 3 81 9 96 76 14 67-163 89-184 11Z"/>
+    <circle cx="157" cy="44" r="29" fill="#ffde95"/>
+    <path d="M20 49h10m-5-5v10m169 7h13m-6.5-6v12m-95-41h8m-4-4v8" fill="none" stroke="#398875" stroke-width="3"/>${pictures[grade]}</svg>`;
+}
+
+const $ = id => document.getElementById(id);
+const owl = $("friend").innerHTML;
+const steps = ["Tự nói", "Gỡ vướng", "Đổi vai", "Lần sau"];
+const tasks = ["first","ask","fix","later"];
+let grade, lesson, s, current, speech;
+const actions = new Map();
+const en = words => `<span lang="en">${words}</span>`;
+const note = msg => `<p class="para small">${msg}</p>`;
+const task = msg => `<p class="task">${msg}</p>`;
+const controls = (...items) => `<div class="actions">${items.join("")}</div>`;
+function button(id, label, run, classes = "") {
+  actions.set(id,run);
+  return `<button type="button" id="${id}" class="${classes}">${label}</button>`;
+}
+const primary = (label, run, id = "next") => button(id,label+icon("arrow"),run,"primary");
+const choices = rows => `<div class="choices">${rows.map(([id,label,run]) =>
+  button(id,label+icon("arrow"),run)).join("")}</div>`;
+
+function init(g, start = "first") {
+  grade = g;
+  lesson = scenarios[g];
+  s = {
+    turn:"first", probe:0, ticks:0, route:"", coached:[false,false], otherRole:false,
+    focus:"", simulated:false, onlyLater:start === "later",
+    rounds:Object.fromEntries(tasks.map(name => [name, {
+      help:0, shown:false, retry:false, device:false, result:""
+    }]))
+  };
+  for (const el of $("classes").children) el.setAttribute("aria-pressed",String(+el.value === grade));
+  if (s.onlyLater) return startTurn("later");
+  if (start === "first") return show(intro);
+  // Các lối tắt cho người lớn chỉ dựng lại tình huống giả lập.
+  if (start === "role") {
+    s.otherRole = true;
+    return startTurn("ask");
+  }
+  s.route = "miss";
+  if (start === "meaning") return teach(0);
+  if (start === "reason") return teach(1);
+  if (start === "words") {
+    s.focus = "Nói thành câu";
+    s.rounds.first.help = 2;
+    s.rounds.first.shown = true;
+    return show(bridge);
+  }
+  show(probe);
+}
+function show(view, focusId = "title") {
+  quiet();
+  actions.clear();
+  current = view;
+  view();
+  const node = $(focusId) || $("title");
+  node.focus({preventScroll:true});
+  if (focusId === "title") {
+    if ($("stage").getBoundingClientRect().top < 0) $("stage").scrollIntoView({block:"start"});
+  } else node.scrollIntoView({block:"nearest"});
+}
+function render(step,title,html,art = false) {
+  const pos = step-1;
+  const kicker = step === 4
+    ? (s.simulated ? "Xem trước · Sau khoảng 2 ngày" : "Lượt riêng · Sau khoảng 2 ngày")
+    : `Lớp ${grade} · Bài ${lesson.n} · ${["Tự nói","Gỡ vướng","Đổi vai"][pos]}`;
+  $("stage").innerHTML = `<ol class="rail" aria-label="Các bước của bài thử">
+    ${steps.map((name,i) => {
+      const past = i < pos && [s.rounds.first.result || s.route, s.route, s.rounds.fix.result][i];
+      return `<li ${i===pos?'aria-current="step"':past?'class="done"':''}>
+        <span aria-hidden="true">${past ? icon("check") : i+1}</span>${name}</li>`;
+    }).join("")}</ol>
+    <div class="surface"><div class="lead"><article><p class="kicker">${kicker}</p>
+      <h1 id="title" tabindex="-1" aria-describedby="turn-text">${title}</h1></article>${art ? picture() : ""}</div>
+      <div id="turn-text">${html}</div>
+    </div>`;
+  $("stage").dataset.view = current.name;
+  $("device").hidden = !$("soundStatus");
+}
+$("stage").onclick = event => {
+  const b = event.target.closest("button");
+  if (b && b.isConnected && !b.disabled) actions.get(b.id)?.(b);
+};
+
+// Chỉ đọc câu soạn sẵn bằng giọng Anh có sẵn trên máy.
+function quiet() {
+  if (!speech) return;
+  const old = speech;
+  speech = null;
+  clearTimeout(old.timer);
+  old.btn.setAttribute("aria-pressed","false");
+  old.btn.innerHTML = old.label;
+  window.speechSynthesis?.cancel();
+}
+function deviceNote() {
+  s.rounds[s.turn].device = true;
+  $("soundStatus").hidden = false;
+  $("soundStatus").textContent = "Chưa phát được giọng Anh trên máy. Em đọc lời trên màn hình hoặc nhờ người lớn đọc nhé. Sự cố được ghi riêng trong lượt thử này.";
+}
+function listen(btn,text,slow) {
+  const same = speech?.btn === btn;
+  quiet();
+  if (same) return;
+  const synth = window.speechSynthesis;
+  try {
+    const voices = synth?.getVoices().filter(v => v.localService && /^en(-|_|$)/i.test(v.lang));
+    if (!voices?.length || !window.SpeechSynthesisUtterance) return deviceNote();
+    const u = new SpeechSynthesisUtterance(text);
+    u.voice = voices.find(v => v.lang === "en-US") || voices[0];
+    u.lang = u.voice.lang;
+    u.rate = slow ? .7 : .9;
+    const token = speech = {btn,label:btn.innerHTML};
+    const finish = (failed = false) => {
+      if (speech !== token) return;
+      quiet();
+      if (failed) deviceNote();
+    };
+    btn.setAttribute("aria-pressed","true");
+    btn.innerHTML = icon("stop")+"Dừng";
+    u.onend = () => finish();
+    u.onerror = () => finish(true);
+    u.onstart = () => clearTimeout(token.timer);
+    token.timer = setTimeout(() => finish(true),4500);
+    synth.speak(u);
+  } catch {
+    quiet();
+    deviceNote();
+  }
+}
+function sound(text, id = "audio", label = "Nghe", slow = false) {
+  return button(id,icon("sound")+label,btn => listen(btn,text,slow),"compact");
+}
+function bubble(text, question = "", slow = true) {
+  const script = text+(question ? " "+question : "");
+  return `<div class="chat">${owl}<div class="bubble">
+    <p lang="en" class="english">${text}</p>${question ? `<p class="english question" lang="en">${question}</p>` : ""}
+    <div class="voiceBtns">${sound(script)}${slow ? sound(script,"slow","Nghe chậm",true) : ""}</div>
+    </div></div><div id="soundStatus" role="status"></div>`;
+}
+const now = () => s.rounds[s.turn];
+const mode = () => s.turn === "later" ? 4 : s.turn === "first" ? 2 : 3;
+function intro() {
+  render(1,lesson.title,
+    bubble(lesson.scene,lesson.question)+task(lesson.task)+
+    controls(primary("Em đã nói xong",()=>show(classify)),
+      button("stuck",icon("idea")+"Em cần gợi ý",()=>begin("help")))+
+    note("Em cứ nói thành tiếng. Cú không thu âm. Em sẽ tự đối chiếu lời mình vừa nói."),true);
+}
+function classify() {
+  render(1,"Em vừa nói thế nào?",
+    task("Chọn ý gần nhất với câu em vừa nói.")+
+    choices([
+      ["miss",en("“"+lesson.miss+"”"),()=>begin("miss")],
+      ["other",lesson.other,()=>show(check)],
+      ["stuck","Em chưa biết diễn đạt.",()=>begin("help")]
+    ])+controls(button("back",icon("back")+"Đọc lại tình huống",()=>show(intro),"flat")));
+}
+function begin(route) {
+  s.route = route;
+  s.probe = 0;
+  show(probe);
+}
+function probe() {
+  const i = s.probe, item = lesson.probe[i];
+  const response = s.coached[i] ? "Chọn lại sau gợi ý nhé." :
+    i ? lesson.probe[0].win : s.route === "miss" ? "Em vừa nói "+en("“"+lesson.miss+"”") : "Mình tách câu thành hai ý nhỏ nhé.";
+  render(2,i === 0 ? "Cùng nghe lại một ý" : "Thử nghĩ bằng tiếng Việt",
+    `<p class="para">${response}</p>`+bubble(item.clip,"",false)+task(item.q)+
+    choices([...item.options.map((opt,j) => ["pick"+j,opt,() => j === item.yes ? passProbe() : teach(i)]),
+      ["dontKnow","Em chưa chắc.",()=>teach(i)]])+
+    controls(button("toWords","Em biết ý rồi, giúp em nói",()=>{
+        s.focus = "Nói thành câu";
+        now().help = 2;
+        now().shown = true;
+        show(bridge);
+      },"flat")));
+}
+function passProbe() {
+  if (s.probe === 0) {
+    s.probe = 1;
+    show(probe);
+  } else {
+    show(bridge);
+  }
+}
+function teach(i) {
+  s.probe = i;
+  s.coached[i] = true;
+  if (grade === 6 && i === 1) s.ticks = 0;
+  show(guided);
+}
+function guided() {
+  const p = lesson.probe[s.probe];
+  if (grade === 6 && s.probe === 1) return clock();
+  render(2,"Gỡ một chỗ thôi nhé",
+    bubble(p.clip,"",false)+`<div class="panel help"><p>${p.cue}</p></div>`+
+    controls(primary("Em thử lại",()=>show(probe)),button("guideMore","Cùng tập nói",()=>show(bridge))));
+}
+function clock() {
+  const marks = Array.from({length:12},(_,i)=>{
+    const a = i*Math.PI/6;
+    return `<text text-anchor="middle" x="${80+54*Math.sin(a)}" y="${85-54*Math.cos(a)}">${i||12}</text>`;
+  }).join("");
+  render(2,"Cùng lùi kim đồng hồ",
+    task("Trận đấu lúc 9 giờ. Mình cần đến sớm 15 phút.")+
+    `<p class="para">${lesson.probe[1].cue}</p><div class="clockbox">
+    <svg viewBox="0 0 160 160" id="dial" fill="#143c35" aria-hidden="true" font-size="14" font-weight="700">
+      <circle cx="80" cy="80" r="74" fill="#fffef9" stroke="#155d52" stroke-width="5"/>
+      <path d="M80 12A68 68 0 0 0 12 80" fill="none" stroke="#e8a449" stroke-width="6"/>
+      ${marks}<g stroke-linecap="round" style="transform-origin:80px 80px">
+        <line id="hour" x1="80" x2="80" y1="80" y2="45" stroke="#184941" stroke-width="7" style="transform-origin:80px 80px"/>
+        <line id="minute" x1="80" x2="80" y1="80" y2="33" stroke="#ba5611" stroke-width="4" style="transform-origin:80px 80px"/>
+        <circle cx="80" cy="80" r="5"/></g>
+    </svg>
+    <div><div aria-live="polite" aria-atomic="true"><p id="time"></p><p id="ticks"></p></div>
+      <div class="row">${button("tick","Lùi 5 phút",()=>moveClock(s.ticks+1),"primary")}
+      ${button("zero","Về 9 giờ",()=>moveClock(0))}</div></div></div>
+      <div id="clockDone" hidden>${controls(primary("Thử nói giờ đến",()=>show(bridge)))}</div>`);
+  moveClock(0);
+}
+function moveClock(n) {
+  s.ticks = Math.max(0,Math.min(3,n));
+  const mins = 5*s.ticks;
+  $("minute").style.transform = `rotate(${-mins*6}deg)`;
+  $("hour").style.transform = `rotate(${-90-mins*.5}deg)`;
+  $("time").textContent = mins ? `8 giờ ${60-mins}` : "9 giờ";
+  $("ticks").textContent = s.ticks === 3 ? "Đã lùi đủ 15 phút." : `Đã lùi ${mins} phút. Còn ${3-s.ticks} nấc.`;
+  $("tick").disabled = s.ticks === 3;
+  $("zero").disabled = s.ticks === 0;
+  $("clockDone").hidden = s.ticks !== 3;
+  if (s.ticks === 3) $("next").focus();
+  else if (n === 0 && document.activeElement === document.body) $("tick").focus({preventScroll:true});
+}
+function content() {
+  return s.turn === "first" ? {
+    model:lesson.example, alt:lesson.alt, check:lesson.check,
+    cue:lesson.bridge
+  } : s.otherRole && s.turn !== "later" ? otherRoles[grade][s.turn] : lesson[s.turn];
+}
+function hintBox() {
+  const r = now();
+  if (!r.shown) return "";
+  const {cue,starter,model} = content();
+  const first = s.turn === "first";
+  const hints = first ? [cue,...lesson.hints,model] : [cue,starter,model];
+  const last = r.help === hints.length;
+  const sample = hints[r.help-1];
+  const line = r.help === 1 ? `<p>${sample}</p>` : `<p class="english" lang="en">${sample}</p>`;
+  return `<div class="panel help" id="help" tabindex="-1" role="group" aria-label="Gợi ý">
+    <p class="kicker">${last ? "Một cách nói" : r.help === 1 ? "Nhớ lại ý chính" : "Gợi ý cách nói"}</p>
+    ${line}<div class="voiceBtns">${last ? sound(model,"modelAudio","Nghe mẫu",true) :
+      button("more",r.help === hints.length-1 ? "Xem một câu mẫu" : "Thêm gợi ý",()=>reveal(true))}
+      ${button("hide","Che đi để tự nói",()=>{
+        r.shown = false;
+        show(current,"next");
+      })}</div></div>`;
+}
+function reveal(add = false) {
+  const r = now();
+  r.shown = true;
+  if (add || !r.help) r.help++;
+  if (s.turn === "first" && r.help >= 2) s.focus = "Nói thành câu";
+  show(current,"help");
+}
+function practiseControls() {
+  return hintBox()+controls(primary(s.turn === "ask" ? "Em đã hỏi" : "Em đã nói xong",()=>show(check)),
+    now().shown ? "" : button("hint",icon("idea")+(now().help ? "Xem lại gợi ý" : "Em cần gợi ý"),()=>reveal()));
+}
+function bridge() {
+  render(2,"Thử nói theo cách của em",
+    `<p class="para">${lesson.probe[1].win}</p>`+
+    bubble(lesson.question)+task(lesson.task)+practiseControls());
+}
+function startTurn(name) {
+  s.turn = name;
+  show(role);
+}
+function role() {
+  const t = content();
+  const after = s.turn === "later";
+  const swap = s.turn === "ask" && !now().help && !now().retry ?
+    controls(button("switch","Đổi tình huống",()=>{
+      s.otherRole = !s.otherRole;
+      show(role);
+    },"flat")) : "";
+  const prefix = after ? (s.simulated ? "Đây là bản xem trước. " : "")+"Hãy tự nói trước khi mở gợi ý." :
+    s.turn === "ask" ? "Lần này em hỏi, Cú trả lời." : "Em đồng ý hay muốn sửa lời Cú?";
+  render(mode(),t.title,`<p class="para small">${prefix}</p>`+bubble(t.context)+task(t.task)+
+    practiseControls()+swap+
+    (after ? controls(button("skip","Em muốn dừng lượt này",()=>show(skip),"flat")) : ""));
+}
+function skip() {
+  render(4,"Mình dừng ở đây nhé?",
+    task("Chọn lý do để Cú gợi ý bước tiếp theo.")+
+    choices([
+      ["technical","Thiết bị gặp trục trặc.",()=>{ now().device = true; finish("device"); }],
+      ["need","Em chưa nói được.",()=>finish("practice")],
+      ["later","Em muốn thử vào lúc khác.",()=>finish("skipped")]
+    ])+controls(button("back",icon("back")+"Quay lại câu hỏi",()=>show(role),"flat")));
+}
+function check() {
+  const t = content(), first = s.turn === "first", asked = s.turn === "ask";
+  const stage = first && !s.route ? 1 : mode();
+  render(stage,"Đối chiếu lời em vừa nói",
+    task(t.check)+bubble(t.model,"",false)+
+    (t.alt ? `<p class="para">Cũng có thể nói ${en("“"+t.alt+"”")}</p>` : "")+
+    note("Đây là một cách nói. Em có thể dùng từ khác nếu người nghe vẫn hiểu đúng ý.")+
+    controls(primary(asked ? "Đã hỏi đúng ý" : "Em đã nói đủ ý",()=>finish("enough")),
+      button("retry",first && !s.route ? "Cùng gỡ vướng" : "Che mẫu, thử lại",()=>{
+        now().retry = true;
+        now().shown = false;
+        if (first && !s.route) return begin("check");
+        show(first ? bridge : role);
+      }),
+      button("need","Cần luyện thêm",()=>finish("practice"),"flat")));
+}
+function finish(result) {
+  const r = now();
+  const assisted = r.help || r.retry || (s.turn === "first" && s.route);
+  r.result = result === "enough" ? assisted ? "guided" : "solo" : result;
+  if (s.turn === "first") {
+    s.otherRole = r.result === "solo";
+    return startTurn("ask");
+  }
+  if (s.turn === "ask") return startTurn("fix");
+  if (s.turn === "fix") return show(today);
+  show(after);
+}
+function result(name) {
+  const r = s.rounds[name];
+  if (!r.result) return "Chưa thử";
+  const model = r.retry || r.help === (name === "first" ? 4 : 3);
+  const used = model ? "mẫu" : r.help >= 2 ? "cụm từ" : r.help ? "gợi ý về nội dung" : "câu hỏi gợi mở";
+  const line = {
+    solo:"Em tự thấy đã đủ ý ngay lần đầu.",
+    guided:"Em tự thấy đã đủ ý sau khi dùng "+used+".",
+    practice:"Em muốn luyện thêm."+(r.help || r.retry ? " Đã xem "+used+"." : ""),
+    device:"Dừng vì thiết bị. Chưa có kết quả.",
+    skipped:"Để lần khác. Chưa có kết quả."
+  }[r.result];
+  return line+(r.device && r.result !== "device" ? " Có sự cố âm thanh." : "");
+}
+const log = pairs => `<dl class="log">${pairs.map(([label,value])=>
+  `<div><dt>${label}</dt><dd>${value}</dd></div>`).join("")}</dl>`;
+// Chỉ gợi ý hoạt động ở nhà theo đúng nhánh đã mở, không suy ra năng lực của em.
+const family = {
+  4: [
+    "Chỉ vào hai đồ vật ở nhà. Nói “I can carry this, but I can’t carry that.” Nhờ con chỉ món người nói cần giúp.",
+    "Chọn hai việc an toàn, nói việc bố mẹ có thể làm và nhờ con chia việc. Đổi vai sau một lượt.",
+    "Để con chỉ vào từng người khi nói “you” và “I”, sau đó nói cả câu phân công."
+  ],
+  5: [
+    "Đặt ba chiếc thìa lên bàn, cất hai chiếc rồi hỏi “How many are left?” Để con chỉ số còn lại trước khi nói.",
+    "Dùng hai loại quả để mở một quầy hàng nhỏ. Đặt mua nhiều hơn số có sẵn và chờ con đề nghị món thay thế.",
+    "Để con tập riêng hai câu ngắn, một câu báo món còn và một câu mời đổi món. Ghép lại khi con sẵn sàng."
+  ],
+  6: [
+    "Chọn một giờ quen thuộc như giờ ăn. Hỏi nếu đến “early”, con sẽ đến trước hay sau giờ đó. Chưa cần tính phút.",
+    "Cho con chỉ hai mốc trên đồng hồ trước khi nói. Nếu con chỉ đúng nhưng ngập ngừng, hãy chuyển sang tập nói giờ.",
+    "Chỉ một giờ trên đồng hồ và đợi con nói. Nếu con còn bí, nhắc “At …” rồi để con tự nói hết giờ và phút."
+  ],
+  7: [
+    "Soi bóng một đồ vật lên tường. Nhờ con mô tả “a shadow” trước khi đoán đồ vật tạo bóng.",
+    "Khi kể một chuyện nhỏ, thử hỏi “Con đã nghe hoặc thấy gì? Phần nào là con đoán?”. Để con giải thích bằng hai câu.",
+    "Đợi con nói hai điều quan sát được. Nếu con bí cách nêu điều chưa rõ, nhắc “We don’t know if …” rồi dừng."
+  ]
+};
+function familyNote() {
+  const {first,ask,fix} = s.rounds;
+  let prompt;
+  if ([first,ask,fix].some(r=>r.device)) prompt = "Có dấu hiệu trục trặc âm thanh. Thử đọc trực tiếp cho con một đề khác trước khi nhận xét khả năng nghe.";
+  else if (s.coached[0]) prompt = family[grade][0];
+  else if (s.coached[1]) prompt = family[grade][1];
+  else if (s.focus || first.retry || first.help || first.result === "practice") prompt = family[grade][2];
+  else if (ask.result !== "solo") prompt = "Kể một việc và bỏ ngỏ một chi tiết. Đợi con chủ động hỏi. Chỉ giúp bằng một từ mở đầu nếu con cần.";
+  else if (fix.result !== "solo") prompt = "Nhắc lại một chi tiết, có lúc đúng, có lúc nhầm. Mời con xác nhận hoặc sửa lại và nói vì sao.";
+  else prompt = "Thử để con ra đề cho bố mẹ. Bố mẹ trả lời theo một cách khác mẫu rồi mời con giải thích câu trả lời ấy có hợp lý không.";
+  return `<details class="homeNote"><summary>Gợi ý cho gia đình</summary><p>${prompt}</p>
+    <p class="small">Gợi ý dựa trên lượt này. Nếu đang dùng phiếu quan sát, hãy đợi đến sau buổi thử lại rồi mới tập thêm ở nhà.</p></details>`;
+}
+function today() {
+  const p = lesson.probe, r = s.rounds;
+  const focus = p.filter((_,i)=>s.coached[i]).map(item=>item.skill);
+  if (s.focus) focus.push(s.focus);
+  const tips = Object.values(r).some(round => round.device) ? "Mình đã tách riêng sự cố âm thanh. Em có thể nhờ người lớn đọc một câu mới rồi thử nói." :
+    r.ask.result === "practice" ? "Em hãy thử đặt lại câu hỏi ngắn. Đợi bạn trả lời rồi kiểm tra lại thông tin." :
+    r.fix.result === "practice" || r.first.result === "practice" ? lesson.again :
+    r.fix.result === "guided" || r.ask.result === "guided" ? "Lượt tới mình thử nói trước khi mở cụm gợi ý nhé." : lesson.stretch;
+  render(3,"Hôm nay em đã thử gì?",
+    note("Theo lời em tự đối chiếu trong bản thử này.")+
+    log([["Lời đáp đầu",result("first")],...(focus.length ? [["Đã luyện riêng",focus.join(" · ")]] : []),
+      ["Hỏi để biết thêm",result("ask")],["Kiểm tra lời Cú",result("fix")]])+
+    `<div class="panel"><p class="kicker">Lời nhắn của Cú</p><p>${tips}</p></div>`+
+    familyNote()+task("Sau khoảng hai ngày, thử lại với một chuyện khác.")+
+    note("Nếu muốn dành câu mới cho buổi sau, dừng ở đây. Khi quay lại, mở “Cách thử” và chọn “Mở riêng lượt sau”.")+
+    controls(primary("Xem trước lượt sau",()=>{ s.simulated = true; startTurn("later"); }),
+      button("again","Thử lại từ đầu",()=>init(grade))));
+}
+function after() {
+  const r = now();
+  const route = r.device ? "Lần sau, nhờ người lớn đọc đề hoặc dùng bản chữ. Thử một câu mới khi em sẵn sàng." :
+    r.result === "skipped" ? "Mình sẽ thử một câu khác khi em sẵn sàng." :
+    r.result === "solo" ? lesson.stretch : lesson.again;
+  const label = r.device ? "Tách riêng sự cố âm thanh. Người lớn có thể quan sát lại khi điều kiện nghe phù hợp." :
+    r.result === "skipped" ? "Chưa có lượt nói để đối chiếu." :
+    "Đây là tự nhận xét của em. Người lớn có thể nghe em nói một câu mới và ghi riêng vào phiếu.";
+  render(4,s.simulated ? "Hết lượt xem trước" : "Lời nhắn cho lần tới",
+    log([["Câu chuyện",lesson.later.title],["Tự đối chiếu",result("later")]])+
+    `<div class="panel"><p>${route}</p></div>`+note(label)+
+    (s.simulated ? note("Lượt xem trước diễn ra ngay. Mình chưa biết sau hai ngày em còn tự nói được đến đâu.") : "")+
+    controls(primary("Thử bài khác",()=>init(grade===7?4:grade+1)),
+      button("again","Thử lại bài này",()=>init(grade))));
+}
+function guide() {
+  quiet();
+  $("guideIntro").textContent = `Lớp ${grade} · Bài ${lesson.n} · ${lesson.original}`;
+  $("guideMiss").textContent = lesson.miss;
+  $("shortcut").innerHTML = [
+    ["meaning",lesson.probe[0].skill],["reason",lesson.probe[1].skill],
+    ["words","Em hiểu ý, còn bí cách nói"],["role","Em đã hiểu, muốn đổi vai"]
+  ].map(([key,text])=>`<button data-start="${key}">${text}${icon("arrow")}</button>`).join("");
+  $("guide").showModal();
+  $("guide").scrollTop = 0;
+}
+$("guide").addEventListener("click",e => {
+  const b = e.target.closest("[data-start]");
+  if (b) {
+    $("guide").close();
+    init(grade,b.dataset.start);
+  }
+});
+$("guideBtn").onclick = guide;
+$("exitGuide").onclick = ()=>$("guide").close();
+$("reset").onclick = ()=>init(grade);
+$("classes").onclick = e => {
+  const b = e.target.closest("button");
+  if (b && Number(b.value) !== grade) init(Number(b.value));
+};
+$("device").onclick = ()=>{
+  quiet();
+  $("skipTech").hidden = ![role,intro,bridge].includes(current);
+  $("trouble").showModal();
+};
+$("textMode").onclick = ()=>{
+  $("trouble").close();
+  now().device = true;
+  if ($("soundStatus")) {
+    $("soundStatus").textContent = "Mình tiếp tục bằng chữ. Sự cố âm thanh được tách riêng.";
+    $("soundStatus").scrollIntoView({block:"nearest"});
+  } else show(current);
+};
+$("exitTrouble").onclick = ()=>$("trouble").close();
+$("return").onclick = ()=>$("trouble").close();
+$("skipTech").onclick = ()=>{
+  $("trouble").close();
+  now().device = true;
+  finish("device");
+};
+window.addEventListener("pagehide",quiet);
+document.addEventListener("visibilitychange",()=>{ if (document.hidden) quiet(); });
+for (const el of document.querySelectorAll("[data-icon]")) el.insertAdjacentHTML("afterbegin",icon(el.dataset.icon));
+init(6);
+// Một số trình duyệt nạp danh sách giọng đọc bất đồng bộ.
+try { window.speechSynthesis?.getVoices(); } catch { /* Vẫn dùng được bản chữ. */ }
+  </script>
+</body>
+</html>

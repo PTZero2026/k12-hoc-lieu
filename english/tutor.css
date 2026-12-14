@@ -95,6 +95,39 @@
 .tutor table { width:100%; table-layout:fixed; border-collapse:collapse; margin:12px 0; font-size:16px }
 .tutor td,.tutor th { padding:10px; text-align:left; border-bottom:1px solid var(--line) }
 .tutor thead { background:#eff3e6 }
+.tutor .t-appointment {
+  margin:16px 0;
+  padding:16px 20px;
+  border-radius:16px;
+  border-left:5px solid #c57824;
+  background:#fff1d4;
+}
+.tutor .t-guide {
+  padding:16px;
+  background:#fff2d6;
+  border:1px solid #e1bc7a;
+  border-radius:18px;
+  margin:14px 0;
+  scroll-margin-block:12px;
+}
+.tutor .t-guide h2 { margin-top:14px; font-size:20px }
+.tutor .t-guide [lang="en"] { font-size:21px; font-weight:700 }
+.tutor .t-guide .t-choices button { background:var(--paper) }
+.tutor .t-guide .t-kicker { margin-top:0 }
+.tutor .t-clock { display:flex; align-items:center; flex-wrap:wrap; gap:16px }
+.tutor .t-clock > div { flex:1 1 180px }
+.tutor .t-clock svg { width:min(100%,184px); height:auto; margin:auto }
+.tutor .t-clock strong { font-size:23px }
+.tutor .t-clock line { transform-origin:80px 80px }
+@media (prefers-reduced-motion:no-preference) {
+  .tutor .t-clock line { transition:transform 400ms ease-out }
+}
+.tutor .t-response { margin-top:12px; padding:4px 0; border-top:1px solid var(--line) }
+.tutor .t-observe { margin:14px 0 }
+.tutor #tDevice { margin-top:18px; font-size:16px }
+.tutor #tFeedback { scroll-margin-block:10px }
+.tutor #tFeedback:empty { display:none }
+.tutor [hidden] { display:none !important }
 @media(max-width:700px) {
   #app .t-invite { grid-template-columns:58px 1fr; padding:17px; gap:13px }
   #app .t-invite button { grid-column:1/-1 }

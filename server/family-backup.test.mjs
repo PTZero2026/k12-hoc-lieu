@@ -27,6 +27,38 @@ const saved = () => ({
   }
 });
 
+test("tutor roles, interrupted checks and help levels round trip without learner text or recordings",()=>{
+  const input=saved();
+  const entry={day:21001,i:2,mark:1,issue:"reason",ai:false,variant:1};
+  const profile={
+    base:[null,0,2,1,1], cards:{},
+    work:{i:2,step:"listen",help:true,miss:0,read:true},
+    practice:{3:{step:"use",aid:3,issue:"fluency"}},
+    role:{i:3,step:"verify",variant:0,aid:1,issue:"meaning"},
+    checks:{0:{due:0,round:1},2:{due:1797300000000,round:1,aid:2,issue:"reason",opened:true}},
+    log:[{...entry,kind:"transfer",aid:1,adult:true},{...entry,kind:"ask",ai:true},
+      {...entry,kind:"verify",aid:2},{...entry,kind:"transfer",repeat:true},
+      {day:21001,i:5,kind:"device",phase:"listen",mark:null,issue:"",ai:false},
+      {day:21001,i:5,kind:"extra",mark:2,issue:"",ai:false}],
+  };
+  input.english.tutor={7:profile};
+  assert.deepEqual(JSON.parse(JSON.stringify(backup.parse(JSON.stringify(input)).data.english.tutor)),input.english.tutor);
+  for (const edit of [
+    s=>s.role.i=-1, s=>s.role.step="use", s=>s.role.variant=2, s=>s.role.aid=4,
+    s=>s.role.answer="secret", s=>s.role.transcript="secret", s=>s.checks[2].prompt="secret",
+    s=>s.checks[2].due=-3, s=>s.checks[2].round=1.5, s=>s.checks[2].opened=1, s=>s.checks[0].opened=true,
+    s=>s.checks["24"]=s.checks[2], s=>s.checks[2].issue="secret", s=>s.log[1].audio="secret",
+    s=>s.log[0].adult="yes", s=>s.log[0].ai=true, s=>s.log[0].mark=2, s=>delete s.log[0].variant,
+    s=>s.log[2].repeat=true, s=>s.log[4].phase="unrelated", s=>s.log[4].mark=0,
+    s=>s.practice[3].step="verify", s=>s.practice[3].text="secret", s=>s.practice[3].aid=0,
+    s=>s.work.step="phrase", s=>s.base[1]=null,
+  ]){
+    const copy=structuredClone(input);
+    edit(copy.english.tutor[7]);
+    assert.throws(()=>backup.parse(JSON.stringify(copy)),/định dạng/,String(edit));
+  }
+});
+
 test("backup preserves completed, in-progress and legacy work, pilot evidence and recording bytes",async () => {
   const input = saved(), {data,audio} = backup.parse(JSON.stringify(input));
   assert.deepEqual(JSON.parse(JSON.stringify(data)),input);

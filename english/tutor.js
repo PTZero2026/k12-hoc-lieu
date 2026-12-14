@@ -3,8 +3,9 @@
 const EnglishTutor = (() => {
   const plan = TutorPlan;
   const modes = ["Hỗ trợ từng bước", "Luyện vừa sức", "Tự thử thách"];
-  const skills = {listen:"Nghe hiểu", talk:"Trả lời", use:"Vận dụng", recall:"Nhớ cụm từ", voice:"Nói theo mẫu"};
-  const issues = {meaning:"hiểu đúng ý",words:"dùng từ",grammar:"ngữ pháp",fluency:"diễn đạt thành câu"};
+  const skills = {listen:"Nghe hiểu", talk:"Trả lời", use:"Vận dụng", ask:"Đặt câu hỏi", verify:"Kiểm tra lời Cú",
+    transfer:"Tình huống mới sau 48 giờ", recall:"Nhớ cụm từ", voice:"Nói theo mẫu", extra:"Nói thêm"};
+  const issues = {meaning:"hiểu ý", reason:"ghép các dữ kiện", words:"dùng từ", grammar:"ngữ pháp", fluency:"diễn đạt thành câu"};
   const steps = {listen:"Nghe", phrase:"Tập nói", talk:"Hội thoại", use:"Vận dụng"};
   const mascot = `<svg class="t-friend" aria-hidden="true" viewBox="0 0 112 112">
     <circle cx="56" cy="56" r="55" fill="#ffdc9b"/>
@@ -21,7 +22,11 @@ const EnglishTutor = (() => {
   const current = () => profile.tutor?.[grade] || plan.empty();
   const lessonTitle = i => esc(lessons[grade][i][0]);
   const recommend = () => plan.recommend(profile, grade, current(), lessons[grade].length);
-  const rate = () => [0.7,0.84,0.95][plan.level(current())];
+  const support = kind => plan.support(current(),kind);
+  const rate = (kind = "listen") => [0.7,0.84,0.95][support(kind).level];
+  const appointment = due => new Date(due).toLocaleString("vi-VN",{
+    day:"numeric",month:"numeric",hour:"2-digit",minute:"2-digit"
+  });
   const button = (id, label, primary = false) =>
     `<button type="button" id="${id}"${primary ? ' class="primary"' : ''}>${label}</button>`;
   const sound = (text,label = "Nghe",speed = rate(),lang = "en-US") =>
@@ -49,13 +54,14 @@ const EnglishTutor = (() => {
   }
   function invite(g) {
     const state = profile.tutor?.[g] || plan.empty();
-    const count = plan.due(state).length;
+    const count = plan.due(state).length, checks = plan.pending(state).length;
     const card = document.createElement("section");
     card.className = "t-invite";
     card.innerHTML = `${mascot}<div><h2>Gia sư tiếng Anh 1 kèm 1</h2>
-      <p>${state.work ? "Tiếp tục buổi học riêng của em." : count ? "Hôm nay em có " + count + " cụm từ đến lịch ôn." :
-        state.base.length === 5 ? modes[plan.level(state)] + " · Nghe, trả lời và thử tình huống mới." :
-        "Làm quen với gia sư và tìm cách học phù hợp với em."}</p></div>
+      <p>${checks ? "Có " + checks + " bài đến hẹn. Em thử trước khi ôn nhé." :
+        state.role ? "Cú đang đợi em tiếp tục đổi vai ở bài " + (state.role.i+1) + "." :
+        state.work ? "Tiếp tục buổi học riêng của em." : count ? "Hôm nay em có " + count + " cụm từ đến lịch ôn." :
+        "Em trả lời, đặt câu hỏi và thử một tình huống mới cùng Cú."}</p></div>
       ${button("openTutor","Học cùng gia sư →")}`;
     $("app").prepend(card);
     on("openTutor", () => open(g));
@@ -95,33 +101,63 @@ const EnglishTutor = (() => {
       mic?.silence();
       $("tNotice").textContent = "";
       const script = root.querySelector("[data-transcript]");
-      if (script) script.dataset.played = "true";
+      const listening = script?.querySelector("p").textContent === b.dataset.say;
       say(b.dataset.say,b.dataset.lang,Number(b.dataset.rate),() => {
         if (!root.isConnected) return;
         $("tNotice").textContent = "Chưa phát được giọng đọc. Em có thể đọc lời trên màn hình.";
-        if (script) script.open = true;
+        if (listening) {
+          script.dataset.failed = "true";
+          script.open = true;
+          script.dispatchEvent(new Event("unavailable"));
+        }
+      },() => {
+        if (listening && root.isConnected) script.dataset.played = "true";
       });
     };
     window.scrollTo(0,0);
     moveFocus("tTitle");
   }
-  function today() {
+  function today(deferred = []) {
     const s = current(), due = plan.due(s), {i,reason} = recommend();
     const ready = s.base.length === 5;
-    const primary = s.work || ready;
+    const pending = plan.pending(s).filter(i => !deferred.includes(i)), next = pending[0];
+    const checks = plan.checks(s), check = checks[next];
+    const later = Object.values(checks).map(c=>c.due).filter(d=>d>Date.now()).sort((a,b)=>a-b)[0];
+    const primary = !check && !s.role && (s.work || ready);
     const startLabel = s.work ? "Tiếp tục · " + steps[s.work.step] : due.length ? "Ôn rồi học tiếp" : "Bắt đầu buổi học";
     page("today","Hôm nay em muốn luyện gì?",`
+      ${check ? `<div id="tDue" class="t-appointment">
+        <div class="t-kicker">Đến hẹn sau 48 giờ · ${pending.length} bài</div>
+        <h2>Bài ${next+1} · ${lessonTitle(next)}</h2>
+        <p>${check.opened ? "Em đang làm dở. Cùng thử tiếp nhé." : check.round >= 2 ?
+          "Luyện lại một tình huống đã gặp." : "Trước khi ôn, thử nói trong một tình huống em chưa gặp nhé."}</p>
+        <div class="t-row">${button("tChallenge",check.opened ? "Làm tiếp" : "Thử ngay",true)}
+          ${button("tLater","Để sau")}</div></div>` : ""}
+      ${s.role ? `<div class="t-quote"><strong>Đổi vai cùng Cú · Bài ${s.role.i+1}</strong>
+        <p>${lessonTitle(s.role.i)}</p>${button("tResumeRole",s.role.step === "ask" ? "Tiếp tục đặt câu hỏi" : "Kiểm tra lời Cú",!check)}</div>` : ""}
       <div class="t-welcome">${mascot}<div>
-        <strong>${ready ? modes[plan.level(s)] : "Làm quen trong 5 lượt"}</strong>
-        <p>${ready ? "Gia sư điều chỉnh tốc độ nghe và gợi ý theo các lượt gần đây." :
-          "Nghe, chọn nghĩa và thử nói để gia sư điều chỉnh tốc độ và gợi ý. Em có thể học ngay."}</p>
-        ${ready ? button("tStats","Xem kết quả làm quen") : button("tBase",s.base.length ? "Tiếp tục làm quen · "+(s.base.length+1)+"/5" : "Làm quen với gia sư",!primary)}
+        <strong>${ready ? "Cách học của em" : "Làm quen trong 5 lượt"}</strong>
+        <p>${ready ? "Nghe hiểu · "+modes[support("listen").level]+"<br>Trả lời · "+modes[support("talk").level] :
+          "Nghe, chọn nghĩa và thử nói để Cú biết khi nào em cần giúp. Em cũng có thể vào bài ngay."}</p>
+        ${ready ? button("tStats","Xem từng kỹ năng") : button("tBase",s.base.length ? "Tiếp tục làm quen · "+(s.base.length+1)+"/5" : "Làm quen với gia sư",!primary && !check && !s.role)}
       </div></div>
       <div class="t-section"><div class="t-kicker">Buổi học của em · Bài ${i+1}</div>
       <h2>${lessonTitle(i)}</h2><p>${reason}</p>
       <ol class="t-path">${Object.entries(steps).map(([key,label]) => `<li ${s.work?.step === key ? 'aria-current="step"' : ''}>${label}</li>`).join("")}</ol>
       <div class="t-row">${button("tStart",startLabel,primary)}${button("tBook","Sổ tay · "+due.length+" cần ôn")}</div></div>
-      <p class="small muted">Buổi học riêng giữ nguyên vị trí bài chính. Em có thể nói trực tiếp hoặc gõ. Gia sư chỉ gửi chữ khi em chọn gửi cho AI.</p>`);
+      ${later ? `<p class="t-kicker">Hẹn thử tình huống tiếp theo vào ${appointment(later)}.</p>` : ""}
+      <p class="small muted">Bài chính vẫn ở chỗ cũ. Em có thể nói trực tiếp hoặc gõ. Cú chỉ gửi chữ khi em chọn gửi cho AI.</p>`);
+    on("tChallenge",() => beginTransfer(next));
+    on("tLater",() => {
+      if (pending.length > 1) {
+        today([...deferred,next]);
+        $("tNotice").textContent = "Cú giữ lịch bài " + (next+1) + " cho em. Em có thể thử bài khác trước.";
+        return;
+      }
+      $("tDue").innerHTML = "<p>Cú giữ lịch cho em. Mở lại Hôm nay khi em sẵn sàng.</p>";
+      ($("tResumeRole") || $("tStart")).focus();
+    });
+    on("tResumeRole",() => beginRole(s.role.i));
     on("tBase",diagnostic);
     on("tStats",report);
     on("tStart",() => due.length && !s.work ? review(due.slice(0,3),true) : start());
@@ -154,7 +190,9 @@ const EnglishTutor = (() => {
       ${progress(n+1,5)}
       <p>${talk ? esc(a.translation || a.speak) : words ? "Chọn nghĩa phù hợp nhất." : esc(a.question)}</p>
       <div class="t-row">${sound(prompt,"Nghe tiếng Anh",0.86)}${sound(prompt,"Nghe chậm",0.68)}</div>
-      ${words || talk ? `<p class="t-quote" lang="en">${esc(prompt)}</p>` : transcript(prompt)}
+      ${words || talk ? `<p class="t-quote" lang="en">${esc(prompt)}</p>` :
+        transcript(prompt) + button("baseRead","Em không nghe được · Học bằng chữ") +
+        '<p id="tReadNote" class="small muted" hidden>Lượt này không tính vào kết quả nghe.</p>'}
       ${talk ? `<p>${esc(a.englishPrompt ? a.speak : "Em thử nói bằng tiếng Anh nhé.")}</p>
         <div id="tMic"></div>
         <details id="baseHelp"><summary>Xem một câu mẫu</summary><p lang="en">${esc(a.model)}</p>${sound(a.model)}</details>
@@ -163,13 +201,29 @@ const EnglishTutor = (() => {
         orderChoices(labels) + '<div role="status" id="tResult"></div>'}`);
     const help = $("baseHelp") || document.querySelector("[data-transcript]");
     if (help) help.ontoggle = () => { if (help.open) helped = true; };
+    if (test.kind === "listen") {
+      function readInstead() {
+        stopSpeech();
+        help.dataset.failed = "true";
+        help.open = true;
+        $("baseRead").hidden = true;
+        $("tReadNote").hidden = false;
+      }
+      help.addEventListener("unavailable",readInstead);
+      on("baseRead",readInstead);
+    }
     async function submit(mark, choice) {
       if (current().base.length !== n) return;
       stopSpeech();
       if (mark === 2 && (helped || help?.open || (test.kind === "listen" && !help.dataset.played))) mark = 1;
-      await save(st => st.base.push(mark));
+      await save(st => {
+        const failed = test.kind === "listen" && help.dataset.failed;
+        if (failed) plan.device(st,test.i,"listen");
+        st.base.push(failed ? null : mark);
+      });
       if (talk) return baseline();
       const target = $("tResult");
+      if ($("baseRead")) $("baseRead").hidden = true;
       for (const b of document.querySelectorAll("[data-pick]")) {
         b.disabled = true;
         if (+b.dataset.pick === choice) b.setAttribute("aria-pressed","true");
@@ -195,15 +249,18 @@ const EnglishTutor = (() => {
   function initialSummary(s) {
     if (s.base.length < 5) return "Chưa hoàn thành 5 lượt làm quen.";
     const [a,b,c,d,e] = s.base;
-    const pair = (m,n) => [m,n].filter(v => v === 2).length + "/2 tự làm";
+    const pair = (m,n) => {
+      const valid = [m,n].filter(v=>v != null);
+      return valid.length ? valid.filter(v=>v === 2).length+"/"+valid.length+" tự làm" : "Chưa nghe được trên thiết bị";
+    };
     return `Nghe · ${pair(a,c)}<br>Từ vựng · ${pair(b,d)}<br>Nói · ${["cần tập thêm","cần gợi ý","tự nói được"][e]} (tự đánh giá)`;
   }
   function baseline() {
     const s = current();
     page("today","Cách học dành cho em",`<div class="t-welcome">${mascot}
-      <div><h2>${modes[plan.level(s)]}</h2><p>${initialSummary(s)}</p></div></div>
-      <p>${["Em sẽ nghe chậm, có gợi ý tiếng Việt và tập từng cụm ngắn.","Em thử tự trả lời trước, cần thì mở gợi ý từng bước.","Em thử nghe ở tốc độ tự nhiên rồi giải thích câu trả lời bằng tiếng Anh."][plan.level(s)]}</p>
-      <p class="small muted">Đây là gợi ý ban đầu, có thể thay đổi sau mỗi lượt học.</p>
+      <div><h2>Kết quả làm quen</h2><p>${initialSummary(s)}</p></div></div>
+      <p>Nghe hiểu · ${modes[support("listen").level]}<br>Trả lời · ${modes[support("talk").level]}</p>
+      <p class="small muted">Cú điều chỉnh riêng từng kỹ năng khi em thử các bài khác nhau. Lượt bị lỗi âm thanh được để riêng.</p>
       ${button("afterBase","Xem bài được đề xuất →",true)}`);
     on("afterBase",today);
   }
@@ -226,9 +283,32 @@ const EnglishTutor = (() => {
     const a = activity(grade,i), w = current().work;
     page("today",lessonTitle(i),`${track("listen")}<h2>${esc(a.question)}</h2>
       <div class="t-row">${sound(a.audio,"Nghe",rate())}${sound(a.audio,"Nghe chậm",0.65)}</div>
-      ${transcript(a.audio)}${orderChoices(a.options.map(o => o.label))}
+      ${transcript(a.audio)}
+      <p id="tReadNote" class="small muted" hidden>Em đọc để học tiếp. Cú sẽ bỏ qua kết quả nghe của lượt bị lỗi thiết bị này.</p>
+      ${orderChoices(a.options.map(o => o.label))}
+      <details id="tDevice"><summary>Em không nghe được</summary>
+        ${button("tRead","Đọc để học tiếp")} ${button("tDefer","Thử nghe lúc khác")}</details>
       <div id="tResult" role="status"></div>`);
     const text = document.querySelector("[data-transcript]");
+    function showText() {
+      text.open = true;
+      $("tReadNote").hidden = false;
+      $("tDevice").hidden = true;
+    }
+    async function fallback() {
+      if (!current().work?.read) await save(s => {
+        plan.device(s,i,"listen");
+        s.work.read = s.work.help = true;
+      });
+      showText();
+    }
+    if (w.read) showText();
+    text.addEventListener("unavailable",()=>perform(fallback,text));
+    on("tRead",fallback);
+    on("tDefer",async () => {
+      await save(s => plan.device(s,i,"listen"));
+      today();
+    });
     text.ontoggle = () => {
       if (text.open && !current().work?.help) perform(() => save(s => {
         if (s.work?.step === "listen") s.work.help = true;
@@ -249,7 +329,7 @@ const EnglishTutor = (() => {
       await save(s => {
         if (n) { s.work.miss = n; s.work.help = true; return; }
         const mark = s.work.miss ? 0 : s.work.help || text.open || !text.dataset.played ? 1 : 2;
-        plan.record(s,i,"listen",mark,mark === 2 ? "" : "meaning");
+        if (!s.work.read) plan.record(s,i,"listen",mark,s.work.miss ? "meaning" : "");
         s.work = {i,step:"phrase",help:false,miss:0};
       });
       if (n) return retry(n);
@@ -259,23 +339,54 @@ const EnglishTutor = (() => {
   function choose(tab) {
     const talk = tab === "talk", selected = recommend().i;
     page(tab,talk ? "Luyện giao tiếp" : "Phòng luyện phát âm",`
-      <p>${talk ? "Hai lượt trò chuyện. Trả lời gia sư rồi vận dụng khi câu hỏi thay đổi." :
+      <p>${talk ? "Em có thể trả lời Cú hoặc đổi vai để hỏi trước. Mỗi cách có hai lượt." :
         "Nghe một cụm, nói theo rồi thu thử để nghe lại. Em có thể so các từ máy nghe được với câu mẫu."}</p>
       <label class="formrow">Chọn chủ đề<select id="tSelect">${lessons[grade].map((_,i)=>
-        `<option value="${i}" ${i === selected ? "selected" : ""}>Bài ${i+1} · ${lessonTitle(i)}</option>`).join("")}</select></label>
-      <div id="tPreview" class="t-quote"></div>
-      ${button("tGo",talk ? "Bắt đầu trò chuyện" : "Nghe và tập nói",true)}`);
+        `<option value="${i}" ${i === selected ? "selected" : ""}>Bài ${i+1} · ${lessonTitle(i)}${talk && current().practice?.[i] ? " · Đang luyện" : ""}</option>`).join("")}</select></label>
+      <div class="t-quote" id="tPreview"></div>
+      <div class="t-row">${button("tGo",talk ? "Bắt đầu trò chuyện" : "Nghe và tập nói",true)}
+        ${talk ? button("tRole","Đổi vai với Cú") : ""}</div>
+      ${talk ? '<p class="small muted">Khi đổi vai, em hỏi để tìm chi tiết còn thiếu rồi kiểm tra lời Cú. Đôi khi Cú cũng nhầm đấy!</p>' : ""}`);
+    const index = () => Number($("tSelect").value);
     const preview = () => {
-      const i = Number($("tSelect").value);
-      $("tPreview").textContent = talk ? tutorTurn(grade,i,false).task : activity(grade,i).model;
+      const i = index(), practice = current().practice?.[i];
+      $("tPreview").textContent = talk ? TutorGuides.turn(grade,i,practice?.step || "talk").task : activity(grade,i).model;
+      if (talk) {
+        $("tGo").textContent = practice ? "Tiếp tục · "+steps[practice.step] : "Bắt đầu trò chuyện";
+        $("tRole").textContent = current().role?.i === i ? "Tiếp tục đổi vai" : "Đổi vai với Cú";
+      }
     };
     $("tSelect").onchange = preview;
     preview();
-    on("tGo",() => {
-      const i = Number($("tSelect").value);
-      if (talk) chat(i,"talk",false);
-      else voice(i,false);
+    on("tGo",() => talk ? practice(index()) : voice(index(),false));
+    on("tRole",() => beginRole(index()));
+  }
+  function practice(i) {
+    chat(i,current().practice?.[i]?.step || "talk",false);
+  }
+  async function beginRole(i,replace = false) {
+    const previous = current().role;
+    if (previous && previous.i !== i && !replace) {
+      page("talk","Em đang đổi vai ở bài "+(previous.i+1),`
+        <p>${lessonTitle(previous.i)}</p>
+        <p>Nếu chuyển bài, Cú sẽ bỏ lượt đổi vai đang dở. Kết quả đã ghi và buổi học chính vẫn được giữ.</p>
+        <div class="t-row">${button("tKeep","Tiếp tục bài cũ",true)}${button("tSwitch","Đổi sang bài "+(i+1))}</div>`);
+      on("tKeep",() => beginRole(previous.i));
+      on("tSwitch",() => beginRole(i,true));
+      return;
+    }
+    if (!previous || replace) await save(s => {
+      const last = s.log.findLast(e => e.kind === "verify" && e.i === i) || s.log.findLast(e => e.kind === "verify");
+      const variant = last ? 1-last.variant : Math.floor(Math.random()*2);
+      s.role = {i,step:"ask",variant};
     });
+    chat(i,current().role.step,false);
+  }
+  async function beginTransfer(i) {
+    let attempt;
+    await save(s => { attempt = plan.beginCheck(s,i); });
+    if (!attempt) return today();
+    chat(i,"transfer",false,{attempt});
   }
   function voice(i,daily,index = 0,hidden = false) {
     const a = activity(grade,i), parts = a.phrases;
@@ -317,47 +428,74 @@ const EnglishTutor = (() => {
       page("voice","Đã ghi nhận lượt tập nói",`<p>${mark === 2 ? "Lần tới thử nói cả câu mà không nhìn mẫu nhé." : "Nghe từng cụm chậm hơn rồi nối lại thành câu nhé."}</p>
         <div class="t-row">${button("againVoice","Luyện lại")}${button("tryTalk","Trò chuyện cùng chủ đề",true)}</div>`);
       on("againVoice",() => voice(i,false));
-      on("tryTalk",() => chat(i,"talk",false));
+      on("tryTalk",() => practice(i));
     }
     on("tVoiceOk",() => finishVoice(2));
     on("tVoiceHelp",() => finishVoice(1));
     on("tSkip",() => finishVoice(null));
   }
-  function chat(i,step,daily,extra) {
-    const apply = step === "use";
-    const turn = extra || tutorTurn(grade,i,apply);
-    const starter = turn.example.split(" ").slice(0,2).join(" ");
-    const level = plan.level(current());
-    let helped = daily && current().work.help, issue = "", retrying = false;
-    const prompt = turn.prompt;
-    const lastIssue = current().log.findLast(item => item.i === i && item.issue)?.issue;
-    page(daily ? "today" : "talk",lessonTitle(i),`
-      ${extra ? '<div class="t-kicker">Câu hỏi thêm của AI · Tự chọn</div>' : daily ? track(step) : progress(apply ? 2 : 1,2)}
-      ${turn.situation !== prompt ? `<details ${!daily && !apply || level === 0 ? "open" : ""}>
+  function chat(i,kind,daily,{attempt,extra} = {}) {
+    const apply = kind === "use", asking = kind === "ask", checking = kind === "verify";
+    const role = asking || checking, delayed = kind === "transfer";
+    const s = current(), variant = role ? s.role.variant : attempt?.variant;
+    const turn = extra || TutorGuides.turn(grade,i,kind,variant);
+    const {prompt} = turn, {level,issue:history,observed} = support(kind);
+    const saved = daily ? s.work : role ? s.role : delayed ? plan.checks(s)[i] : !extra && s.practice?.[i];
+    let aid = saved?.aid || (saved?.help ? 1 : 0), issue = saved?.issue || "", retrying = false;
+    const replay = delayed && (attempt.reopened || attempt.round >= 2);
+    const heading = extra ? "Câu hỏi thêm của AI · Tự chọn" :
+      asking ? "Đổi vai 1 / 2 · Em hỏi trước" : checking ? "Đổi vai 2 / 2 · Cú nói đúng chưa?" :
+      delayed ? (replay ? "Luyện tiếp · Đề đã xem" : "Sau 48 giờ · Tình huống mới") : "";
+    const strong = observed && level === 2 && !aid;
+    const directRole = apply && !aid && s.log.findLast(e=>e.i===i && e.kind==="talk")?.mark === 2;
+    const tip = {
+      meaning:"Nếu chưa rõ một cụm, em có thể nghe lại từng ý.",
+      reason:"Thử ghép các chi tiết bằng tiếng Việt trước khi nói.",
+      grammar:"Khi cần, em có thể xem vài từ đầu rồi tự nối câu.",
+      fluency:"Em có thể tập cụm đầu, che đi rồi tự nối câu.",
+      words:"Hãy chọn một từ quan trọng rồi thử nói thành câu.",
+    };
+    page(daily || delayed ? "today" : "talk",lessonTitle(i),`
+      ${heading ? `<div class="t-kicker">${heading}</div>` : daily ? track(kind) : progress(apply ? 2 : 1,2)}
+      ${turn.situation !== prompt ? `<details ${!apply || level === 0 ? "open" : ""}>
         <summary>${apply ? "Nhắc lại tình huống trước" : "Tình huống"}</summary>
-        <p lang="en">${esc(turn.situation)}</p>${sound(turn.situation,"Nghe tình huống")}</details>` : ""}
+        <p lang="en">${esc(turn.situation)}</p>${sound(turn.situation,"Nghe tình huống",rate(kind))}</details>` : ""}
       <div class="t-chat">${mascot}<div class="t-bubble">
         <p class="t-sample" lang="en">${esc(prompt)}</p>
-        ${level === 2 && prompt !== turn.situation ? `<details><summary>Đọc yêu cầu tiếng Việt</summary><p>${esc(turn.task)}</p></details>` : `<p>${esc(turn.task)}</p>`}
-        <div class="t-row">${sound(prompt,"Nghe gia sư")}${sound(prompt,"Nghe chậm",0.65)}</div>
+        ${checking ? "<p>Câu cuối của Cú có hợp lý không? Em đồng ý hoặc sửa lại và giải thích nhé.</p>" : ""}
+        ${strong && kind === "talk" ? `<details><summary>Đọc yêu cầu tiếng Việt</summary><p>${esc(turn.task)}</p></details>` : `<p>${esc(turn.task)}</p>`}
+        <div class="t-row">${sound(prompt,"Nghe Cú",rate(kind))}${sound(prompt,"Nghe chậm",0.65)}</div>
       </div></div>
-      <label class="check"><input id="tVoiceMode" type="checkbox" ${voiceMode ? "checked" : ""}>Tự đọc lời gia sư và chép sau khi em dừng thu</label>
-      <p id="tVoiceNote" class="small muted" ${voiceMode ? "" : "hidden"}>Lần đầu cần mạng để tải bộ nhận dạng. Bấm Thu thử để bắt đầu. Em kiểm tra chữ và tự chọn gửi.</p>
-      <div class="t-row">${button("tHint","Gợi ý mở đầu")}${button("tExample","Xem câu mẫu")}</div>
-      <div id="tHelp" hidden class="t-quote" aria-live="polite"></div>
-      <div id="tMic"></div>
-      <label class="formrow">Câu trả lời của em
-        <textarea id="tInput" lang="en" maxlength="600" rows="2" placeholder="Gõ tiếng Anh hoặc dùng lời đã chép…"></textarea>
-      </label>
-      <p class="small muted">Khi em gửi, AI nhận chữ trong ô, bài tập, lớp, mức hỗ trợ và kỹ năng cần luyện. Đừng ghi tên thật, địa chỉ hay số liên lạc. Hồ sơ không lưu đoạn trò chuyện.</p>
-      <div class="t-row">${button("tSend","Gửi cho gia sư AI",true)}${button("tSelf","Tự đối chiếu")}</div>
-      <div id="tFeedback" aria-live="polite"></div>`);
+      ${directRole ? `<div class="t-row">${button("tRoleNow","Em muốn đổi vai ngay")}<span class="small muted">Cú giữ lượt vận dụng cho em.</span></div>` : ""}
+      ${delayed && !replay && !aid ? "<p>Thử tự nói trước. Khi cần, em vẫn có thể mở gợi ý.</p>" : ""}
+      ${aid ? "<p class='small muted'>Lượt này đã có gợi ý. Em thử lại bằng lời của mình nhé.</p>" :
+        history && !delayed ? `<p class="small muted">${tip[history]}</p>` : ""}
+      ${strong ? '<details id="tMoreHelp"><summary>Em cần giúp</summary>' : ""}
+      <div id="tHelpButtons"></div>
+      ${strong ? "</details>" : ""}
+      <div id="tHelp" class="t-guide" hidden tabindex="-1" aria-live="polite"></div>
+      <div class="t-response">
+        <div class="t-row">${button("tSelf","Em đã nói · Tự đối chiếu",true)}</div>
+        <div id="tMic"></div>
+        <label class="check"><input id="tVoiceMode" type="checkbox" ${voiceMode ? "checked" : ""}>Tự đọc lời Cú và chép sau khi em dừng thu</label>
+        <p id="tVoiceNote" class="small muted" ${voiceMode ? "" : "hidden"}>Lần đầu cần mạng để tải bộ nhận dạng. Bấm Thu thử để bắt đầu. Em kiểm tra chữ và tự chọn gửi.</p>
+        <label class="formrow">${asking ? "Câu hỏi của em" : "Câu trả lời của em"}
+          <textarea id="tInput" lang="en" maxlength="600" rows="2" placeholder="Gõ tiếng Anh hoặc dùng lời đã chép…"></textarea>
+        </label>
+        <p class="small muted">Khi em gửi, AI nhận chữ trong ô, bài tập, lớp, mức hỗ trợ và kỹ năng cần luyện. Đừng ghi tên thật, địa chỉ hay số liên lạc. Hồ sơ không lưu đoạn trò chuyện.</p>
+        ${button("tSend","Gửi cho gia sư AI")}
+      </div>
+      <div id="tFeedback" aria-live="polite" tabindex="-1"></div>
+      <details id="tDevice"><summary>Thiết bị gặp trục trặc?</summary>
+        <p>Em có thể gõ hoặc nói trực tiếp, rồi tự đối chiếu. Cú sẽ ghi riêng lần gián đoạn này.</p>
+        <div class="t-row">${button("tType","Chuyển sang gõ")}${button("tDefer","Dừng lượt này")}</div></details>`);
     const input = $("tInput"), result = $("tFeedback"), send = $("tSend"), self = $("tSelf");
+    const owner = profile.id;
     mic = mountTutorMic($("tMic"),null,input,() => voiceMode);
     function readAloud(text) {
       if (!voiceMode || mic?.playing() || !result.isConnected) return;
       mic?.silence();
-      say(text,"en-US",rate(),() => {
+      say(text,"en-US",rate(kind),() => {
         if (result.isConnected) $("tNotice").textContent = "Chưa phát được giọng đọc. Em có thể xem lời trên màn hình.";
       });
     }
@@ -374,61 +512,122 @@ const EnglishTutor = (() => {
       request = null;
       send.disabled = !input.value.trim();
       send.textContent = "Gửi cho gia sư AI";
+      self.disabled = false;
       result.replaceChildren();
     }
+    let revision = 0;
     input.oninput = () => {
-      // Once the model has been revealed, a revised answer is supported practice.
-      if ($("tSolo")) helped = true;
+      revision++;
       resetReply();
     };
-    function showHelp(example) {
-      helped = true;
-      $("tHelp").hidden = false;
-      $("tHelp").innerHTML = example ?
-        `<p lang="en">${esc(turn.example)}</p>${sound(turn.example,"Nghe mẫu",0.75)}` :
-        `<p>${esc(turn.task)}</p><b lang="en">${esc(starter)} …</b>`;
-      if (daily && !current().work.help) return save(s => { s.work.help = true; });
+    on("tRoleNow",() => beginRole(i));
+    async function device(defer) {
+      pause();
+      resetReply();
+      voiceMode = $("tVoiceMode").checked = false;
+      $("tVoiceNote").hidden = true;
+      await save(st => plan.device(st,i,kind));
+      if (defer) return today();
+      $("tDevice").hidden = true;
+      input.focus();
     }
-    on("tHint",() => showHelp(false));
-    on("tExample",() => showHelp(true));
-    async function finishTurn(mark,ai,followUp) {
-      if (mark === 2 && helped) mark = 1;
-      await save(s => {
-        plan.record(s,i,step,mark,issue || (mark < 2 ? "fluency" : ""),ai);
+    on("tType",() => device(false));
+    on("tDefer",() => device(true));
+
+    // Save before showing the clue. The first comparison uses a snapshot of
+    // the help received BEFORE the attempt. A revision or reload uses the new value.
+    async function remember(n,why) {
+      const next = Math.max(aid,n);
+      const diagnosis = why && (!issue || why !== "fluency") ? why : issue;
+      if (!extra && (next !== aid || diagnosis !== issue)) await save(st => {
+        let point;
         if (daily) {
-          if (apply) delete s.work;
-          else s.work = {i,step:"use",help:false,miss:0};
+          point = st.work;
+          point.help = true;
+        } else if (role) point = st.role;
+        else if (delayed) point = plan.checkpoint(st,i);
+        else {
+          st.practice ??= {};
+          point = st.practice[i] ??= {step:kind};
         }
+        point.aid = next;
+        if (diagnosis) point.issue = diagnosis;
       });
-      if (apply) complete(i,mark,followUp);
-      else chat(i,"use",daily);
+      aid = next;
+      issue = diagnosis;
+    }
+    const help = mountTutorGuide({grade,i,kind,turn,on,button,sound,orderChoices,history,
+      remember:(n,why) => { resetReply(); return remember(n,why); },
+      focus:() => input.focus(),
+    });
+    async function finishTurn(mark,trial,ai = false,followUp) {
+      if (mark === 2 && trial.aid) mark = 1;
+      const adult = !ai && !!$("tAdult")?.checked;
+      let recorded;
+      await save(st => {
+        recorded = plan.record(st,i,kind,mark,trial.issue,ai,plan.day(),{...attempt,variant,aid:trial.aid,adult});
+        if (role) {
+          if (asking) st.role = {i,step:"verify",variant};
+          else delete st.role;
+        } else if (daily) {
+          if (apply) delete st.work;
+          else st.work = {i,step:"use",help:false,miss:0};
+        } else if (kind === "talk") {
+          st.practice ??= {};
+          st.practice[i] = {step:"use"};
+        } else if (apply) delete st.practice[i];
+      });
+      if (delayed && !recorded) return today();
+      if (asking) return chat(i,"verify",false);
+      if (kind === "talk") return chat(i,"use",daily);
+      complete(i,kind,mark,followUp);
     }
     function retry() {
-      helped = true;
       retrying = true;
       resetReply();
+      help.hide();
       input.focus();
-      if (daily && !current().work.help) return save(s => { s.work.help = true; });
     }
-    function offerPractice() {
-      result.innerHTML = `<div class="t-bubble">
-        <p>Đối chiếu ý em vừa nói với một cách trả lời. Cách diễn đạt có thể khác.</p>
-        <p class="t-sample" lang="en">${esc(turn.example)}</p>${sound(turn.example,"Nghe mẫu",0.78)}
-        <p>${esc(turn.task)}</p>
-        <div class="t-row">${button("tSolo",helped ? "Đã nói với gợi ý" : "Em đã tự nói được",true)}
-          ${button("tRetry","Thử nói lại")}${button("tNeed","Cần luyện thêm")}</div></div>`;
-      on("tSolo",() => finishTurn(2,false));
-      on("tNeed",() => finishTurn(0,false));
-      on("tRetry",retry);
+    function showReply() {
+      result.focus({preventScroll:true});
       result.scrollIntoView({block:"nearest"});
     }
-    self.onclick = () => {
+    on("tSelf",async () => {
+      if (mic?.playing()) {
+        $("tNotice").textContent = "Em dừng thu trước khi đối chiếu nhé.";
+        return;
+      }
       resetReply();
-      offerPractice();
+      help.hide();
+      const trial = {aid,issue}, before = revision;
+      await remember(3,"");
+      if (revision !== before) return;
+      self.disabled = true;
+      const label = trial.aid ? "Đã nói đủ với gợi ý" : "Em tự nói đủ ý";
+      result.innerHTML = `<div class="t-bubble">
+        <h2>Em đã nói đủ ý chưa?</h2>
+        <p>${esc(turn.task)} Câu của em có thể khác mẫu.</p>
+        <p class="t-sample" lang="en">${esc(turn.example)}</p>${sound(turn.example,"Nghe mẫu",0.78)}
+        <label class="check t-observe"><input id="tAdult" type="checkbox">Người lớn đã nghe và xác nhận kết quả này</label>
+        <div class="t-row">${button("tSolo",label,true)}
+          ${button("tRetry","Che mẫu, thử lại")}${button("tNeed","Cần luyện thêm")}</div></div>`;
+      on("tSolo",() => finishTurn(2,trial));
+      on("tNeed",() => finishTurn(0,trial));
+      on("tRetry",retry);
+      showReply();
+    });
+    // Serialize the click with pending saves, but leave the learner free to
+    // edit, self-check or leave while the network request is in flight.
+    send.onclick = () => {
+      const before = revision;
+      void perform(() => {
+        if (before === revision) void sendAnswer();
+      },send);
     };
-    send.onclick = async () => {
+    async function sendAnswer() {
       const studentAnswer = input.value.trim();
       if (!studentAnswer || request) return;
+      self.disabled = false;
       if (/https?:|www\.|[\w.]+@\w|(?:\d[\s().+-]*){7}/i.test(studentAnswer)) {
         result.textContent = "Hãy bỏ thông tin liên lạc hoặc địa chỉ trang web trước khi gửi nhé.";
         return;
@@ -437,29 +636,38 @@ const EnglishTutor = (() => {
         result.textContent = "Em dừng thu rồi kiểm tra lại câu trả lời nhé.";
         return;
       }
-      const owner = profile.id, controller = request = new AbortController();
+      const controller = request = new AbortController();
       const valid = () => request === controller && result.isConnected && profile.id === owner && input.value.trim() === studentAnswer;
       send.disabled = true;
       send.textContent = "Đang chờ gia sư…";
       result.textContent = "Đang chờ AI. Em có thể chọn Tự đối chiếu để học tiếp ngay.";
       try {
         const reply = await K12Assessment.tutorFeedback({
-          grade, ...turn, support: modes[level], retry:retrying, practiceFocus:issues[issue || lastIssue],
-          extend:apply && !extra, studentAnswer
+          grade, ...turn, kind, support:modes[level], retry:retrying, practiceFocus:issues[issue || history],
+          extend:apply, studentAnswer
         },controller);
-        if (!valid() || controller.signal.aborted) return;
-        const ok = reply.verdict === "meets";
-        if (!ok) { issue = reply.focus; helped = retrying = true; }
-        result.innerHTML = `<div class="t-bubble"><div class="t-kicker">${ok ? "Đã đủ ý" : "Thử thêm một lượt nhé"}</div>
-          <p class="t-sample" lang="en">${esc(reply.reply)}</p>${sound(reply.reply,"Nghe lời đáp")}
-          <p>${esc(reply.feedback)}</p><p>${esc(reply.nextStep)}</p>
-          <div class="t-row">${button("tAdvance",ok ? apply ? "Tổng kết" : "Đổi tình huống →" : "Ghi lại để ôn sau",ok)}
-          ${button("tRetry","Thử trả lời lại",!ok)}</div></div>`;
-        on("tAdvance",() => finishTurn(ok ? 2 : 0,true,reply.followUp));
-        on("tRetry",retry);
-        readAloud(reply.reply);
-        result.scrollIntoView({block:"nearest"});
-        if (!ok && daily && !current().work.help) perform(() => save(s => { s.work.help = true; }),result);
+        await perform(async () => {
+          if (!valid() || controller.signal.aborted) return;
+          const ok = reply.verdict === "meets";
+          const trial = {aid,issue:issue || reply.focus};
+          if (!ok) retrying = true;
+          await remember(1,reply.focus);
+          if (!valid() || controller.signal.aborted) return;
+          help.hide();
+          const diagnose = !ok && kind === "talk" && ["reason","meaning","words"].includes(reply.focus);
+          const next = asking ? "Nghe câu trả lời →" : kind === "talk" ? "Đổi tình huống →" : "Tổng kết";
+          result.innerHTML = `<div class="t-bubble"><div class="t-kicker">${ok ? "Đã đủ ý" : "Thử thêm một lượt nhé"}</div>
+            <p class="t-sample" lang="en">${esc(reply.reply)}</p>${sound(reply.reply,"Nghe lời đáp")}
+            <p>${esc(reply.feedback)}</p><p>${esc(reply.nextStep)}</p>
+            <div class="t-row">${diagnose ? button("tDiagnose","Cùng gỡ vướng",true) : ""}
+            ${button("tAdvance",ok ? next : "Ghi lại để ôn sau",ok)}
+            ${button("tRetry","Thử trả lời lại",!ok && !diagnose)}</div></div>`;
+          on("tAdvance",() => finishTurn(ok ? 2 : 0,trial,true,reply.followUp));
+          on("tRetry",retry);
+          on("tDiagnose",() => help.probe(reply.focus === "reason" ? 1 : 0));
+          readAloud(reply.reply);
+          showReply();
+        },result);
       } catch (error) {
         if (valid()) result.textContent = (controller.signal.aborted ? "Đã dừng nhận xét." : error.message) +
           " Em có thể tự đối chiếu hoặc thử gửi lại.";
@@ -470,20 +678,33 @@ const EnglishTutor = (() => {
           send.textContent = "Gửi lại cho gia sư AI";
         }
       }
-    };
+    }
   }
-  function complete(i,mark,followUp) {
-    const a = activity(grade,i);
-    page("today","Em đã luyện xong!",`<div class="t-welcome">${mascot}<div>
-      <h2>${lessonTitle(i)}</h2><p>${mark === 2 ? "Em đã tự trả lời khi nhiệm vụ thay đổi." :
-        "Hãy thử nói lại câu mới vào buổi sau nhé."}</p></div></div>
+  function complete(i,kind,mark,followUp) {
+    const s = current(), a = activity(grade,i), check = plan.checks(s)[i];
+    const apply = kind === "use", transfer = kind === "transfer", role = kind === "verify";
+    const note = [
+      "Cú đã ghi lại phần em muốn luyện thêm.",
+      "Em đã nói được với gợi ý. Lần tới thử nói trước khi mở nhé.",
+      role ? "Em đã tự kiểm tra lời Cú và giải thích." :
+        transfer ? "Em đã tự dùng tiếng Anh trong tình huống này." :
+        apply ? "Em đã tự trả lời khi nhiệm vụ thay đổi." : "Em đã tự trả lời câu hỏi thêm.",
+    ][mark];
+    const nextCheck = check?.due && check.due <= Date.now();
+    page("today",role ? "Đã xong lượt đổi vai!" : "Em đã luyện xong!",`
+      <div class="t-welcome">${mascot}<div><h2>${lessonTitle(i)}</h2><p>${note}</p></div></div>
+      ${apply ? `<div class="t-appointment"><h2>Đến lượt em hỏi</h2><p>Tìm một chi tiết còn thiếu rồi kiểm tra lời Cú.</p>
+        ${button("tRole","Đổi vai với Cú →",true)}</div>` : ""}
       ${followUp ? `<div class="t-quote"><b>Gia sư AI hỏi thêm</b><p lang="en">${esc(followUp.prompt)}</p>
-        ${button("tExtra","Nói thêm một lượt",true)}</div>` : ""}
-      <p>Đã ghi vào sổ tay · ${when(current().cards[i].due)}</p>
-      <div class="t-quote"><strong lang="en">${esc(a.clue[0])}</strong><p>${esc(a.clue[1])}</p>${sound(a.clue[0])}</div>
-      <div class="t-row">${button("tAgain","Xem buổi học tiếp",true)}${button("tProgress","Xem tiến bộ")}${button("tHome","Về trang học")}</div>`);
+        ${button("tExtra","Nói thêm một lượt")}</div>` : ""}
+      ${check?.due ? `<p class="t-kicker">${nextCheck ? "Đã đến hẹn. Mở Hôm nay để thử nhé." :
+        "Mở Hôm nay từ "+appointment(check.due)+" để "+(check.round >= 2 ? "luyện lại." : "thử một tình huống mới.")}</p>` : ""}
+      ${apply ? `<p>Đã ghi vào sổ tay · ${when(s.cards[i].due)}</p>
+        <div class="t-quote"><strong lang="en">${esc(a.clue[0])}</strong><p>${esc(a.clue[1])}</p>${sound(a.clue[0])}</div>` : ""}
+      <div class="t-row">${button("tAgain","Về Hôm nay",!apply)}${button("tProgress","Xem tiến bộ")}${button("tHome","Về trang học")}</div>`);
+    on("tRole",() => beginRole(i));
     on("tAgain",today);
-    on("tExtra",() => chat(i,"use",false,{...followUp, situation:followUp.prompt}));
+    on("tExtra",() => chat(i,"extra",false,{extra:{...followUp,situation:followUp.prompt}}));
     on("tProgress",report);
     on("tHome",showHome);
   }
@@ -557,12 +778,11 @@ const EnglishTutor = (() => {
     start.setDate(end.getDate()-6);
     const dates = start.toLocaleDateString("vi-VN") + " – " + end.toLocaleDateString("vi-VN");
     const ratio = row => row.total ? row.solo+"/"+row.total : "Chưa có lượt";
-    const advice = {
-      meaning:"Đọc lại một câu ngắn. Hỏi em từ nào cho biết thời gian, người hoặc địa điểm rồi mới mở nghĩa.",
-      words:"Mời em giải thích một cụm trong sổ tay, sau đó đổi một từ và hỏi nghĩa thay đổi thế nào.",
-      grammar:"Cùng em tìm chủ ngữ và động từ trong câu mẫu. Đổi người nói rồi thử nói lại.",
-      fluency:"Cho em nghe một cụm đầu, che mẫu và đợi em nối tiếp bằng lời của mình.",
-    };
+    const waiting = plan.pending(s).length;
+    const counts = [["self","Em tự đánh giá"],["adult","Người lớn xác nhận"],["ai","AI nhận xét"]];
+    const sourceText = counts.map(([key,label])=>label+" "+r.sources[key]).join(" · ");
+    const fresh = counts.filter(([key])=>r.checks[key]).map(([key,label])=>
+      label+" "+r.soloChecks[key]+"/"+r.checks[key]).join(" · ");
     page("report","Tiến bộ trong 7 ngày",`
       <p class="t-student"><strong>${esc(profile.name)} · Lớp ${grade}</strong> · ${dates}</p>
       <div class="t-numbers">${[[r.days,"ngày luyện"],[r.topics.length,"bài đã luyện"],[due.length,"cụm đến hạn"]].map(([n,l]) =>
@@ -571,18 +791,28 @@ const EnglishTutor = (() => {
       <table><thead><tr><th>Hoạt động</th><th>7 ngày qua</th><th>7 ngày trước</th></tr></thead>
         <tbody>${r.stats.map(row => `<tr><th>${skills[row.kind]}</th><td>${ratio(row)}</td><td>${ratio(row.previous)}</td></tr>`).join("")}</tbody>
       </table>
-      <p class="muted small">Chỉ tính hoạt động trong góc gia sư. Có ${r.ai} lượt dùng nhận xét AI. Các lượt nói và nhớ từ có phần tự đánh giá. Chỉ tính tự nghe khi em đã bấm nghe, chọn đúng lần đầu và chưa mở lời nghe. Trả lời sau gợi ý hoặc thử lại được tính là có hỗ trợ.</p>
+      <p class="small"><strong>Hội thoại</strong> · ${sourceText}</p>
+      ${fresh ? `<p class="small"><strong>Tự làm đề mới sau 48 giờ</strong> · ${fresh}</p>` : ""}
+      <p class="small">Mức giúp cao nhất trong mỗi lượt nói · Gợi ý ${r.aids[0]} · Cụm đầu ${r.aids[1]} · Mẫu ${r.aids[2]}</p>
+      <p class="muted small">Đã tách ${r.devices} lần gián đoạn do thiết bị và ${r.repeated} lượt làm lại đề hẹn khỏi bảng trên.
+        Lượt tự làm được ghi trước gợi ý và trước khi thử lại. Nói theo mẫu và nhớ từ do em tự đánh giá.</p>
+      ${waiting ? `<p class="t-kicker">Có ${waiting} bài đến hẹn trong mục Hôm nay.</p>` : ""}
       <div class="t-bubble"><h2>Cùng gia đình và giáo viên</h2>
         ${r.topics.length ? "<p>Bài luyện gần nhất · "+lessonTitle(r.topics[0])+"</p>" : ""}
         ${r.focus ? `<p>Em cần giúp về <strong>${issues[r.focus]}</strong> trong ${r.needs[r.focus]} lượt.</p>
-          <p>${advice[r.focus]}</p>${r.needs[r.focus] >= 3 ? "<p><b>Nên cùng giáo viên xem lại phần này.</b> Thử một câu dễ hơn để tìm chỗ em vướng.</p>" : ""}` :
+          <p>Bài ${r.focusLesson+1} · ${lessonTitle(r.focusLesson)}. ${plan.advice(r.focus)}</p>${r.needs[r.focus] >= 3 ? "<p><b>Nên cùng giáo viên xem lại phần này.</b> Thử một câu dễ hơn để tìm chỗ em vướng.</p>" : ""}` :
           "<p>Sau buổi học, đổi một chi tiết nhỏ rồi mời em trả lời mà không nhìn mẫu.</p>"}
         <a href="../docs/Phieu-Tieng-Anh.html" target="_blank" rel="noopener">Mở phiếu học thử theo khối</a>
       </div>
       ${r.topics.length ? `<details><summary>Các bài đã luyện tuần này</summary>${r.topics.map(i=>
         `<p>Bài ${i+1} · ${lessonTitle(i)}<br><span lang="en">${esc(activity(grade,i).clue[0])}</span></p>`).join("")}</details>` : ""}
       <div class="t-section"><h2>Làm quen ban đầu</h2><p>${initialSummary(s)}</p>
-        <p>Mức hỗ trợ hiện tại · ${modes[plan.level(s)]}</p>
+        <details><summary>Gợi ý hiện tại theo từng kỹ năng</summary>
+          <p class="small">Cú so hai tình huống khác nhau gần nhất của cùng kỹ năng. Khi chưa đủ dữ liệu, em có thể thử trước rồi mở gợi ý.</p>
+          ${r.stats.map(({kind}) => {
+            const info = support(kind);
+            return `<p><strong>${skills[kind]}</strong> · ${modes[info.level]}${info.issue ? " · "+issues[info.issue] : ""}</p>`;
+          }).join("")}</details>
         <div class="t-row">${button("tRetake",s.base.length === 5 ? "Làm lại 5 lượt" : "Tiếp tục làm quen")}${button("tPrint","In báo cáo")}</div>
         <div id="tConfirm"></div>
       </div>`);

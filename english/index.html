@@ -961,6 +961,12 @@
     <script src="../assets/photo-input.js"></script>
     <script src="tutor-plan.js"></script>
     <script src="tutor-topics.js"></script>
+    <script src="tutor-guides.js"></script>
+    <script src="guides/grade-4.js"></script>
+    <script src="guides/grade-5.js"></script>
+    <script src="guides/grade-6.js"></script>
+    <script src="guides/grade-7.js"></script>
+    <script src="tutor-help.js"></script>
     <script src="tutor-mic.js"></script>
     <script src="tutor.js"></script>
     <script>
@@ -1346,7 +1352,7 @@
         if (takeUrl) URL.revokeObjectURL(takeUrl);
         takeUrl = "";
       }
-      function say(text, lang = "en-US", rate = 0.91, onFail) {
+      function say(text, lang = "en-US", rate = 0.91, onFail, onStart) {
         if (recorder || waitingMic) return;
         stopSpeech();
         $("player")?.pause();
@@ -1366,6 +1372,9 @@
         }
         try {
           const u = new SpeechSynthesisUtterance(text);
+          if (onStart) u.onstart = () => {
+            if (version === speechVersion) onStart();
+          };
           u.lang = lang;
           u.rate = rate;
           const voices = speechSynthesis.getVoices();

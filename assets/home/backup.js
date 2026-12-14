@@ -75,24 +75,55 @@ const FamilyBackup = (() => {
     const only = (obj, keys) => object(obj) && Object.keys(obj).every(k => keys.includes(k));
     const lesson = i => integer(i,0,23);
     const day = n => integer(n,0,1000000);
+    const issues = ["","meaning","reason","words","grammar","fluency"];
+    const actions = ["listen","talk","use","recall","voice","ask","verify","transfer","extra"];
+    const validHelp = w => (w.aid === undefined || integer(w.aid,1,3)) &&
+      (w.issue === undefined || issues.includes(w.issue));
     if (!object(tutor)) fail();
     for (const [grade, state] of Object.entries(tutor)) {
-      if (!/^[4-7]$/.test(grade) || !only(state,["base","cards","log","work"]) ||
-          !Array.isArray(state.base) || state.base.length > 5 || !state.base.every(m => integer(m,0,2)) ||
+      if (!/^[4-7]$/.test(grade) || !only(state,["base","cards","log","work","role","practice","checks"]) ||
+          !Array.isArray(state.base) || state.base.length > 5 || !state.base.every((m,n) => integer(m,0,2) || (m === null && (n === 0 || n === 2))) ||
           !object(state.cards) || !Array.isArray(state.log) || state.log.length > 2000) fail();
       for (const [key,c] of Object.entries(state.cards)) {
         if (String(+key) !== key || !lesson(+key) || !only(c,["stage","due"]) ||
             !day(c.due) || !integer(c.stage,0,3)) fail();
       }
       for (const e of state.log) {
-        if (!only(e,["day","i","kind","mark","issue","ai"]) || !day(e.day) || !lesson(e.i) ||
-            !["listen","talk","use","recall","voice"].includes(e.kind) || !integer(e.mark,0,2) ||
-            !["","meaning","words","grammar","fluency"].includes(e.issue) || typeof e.ai !== "boolean") fail();
+        if (!object(e) || !day(e.day) || !lesson(e.i)) fail();
+        if (e.kind === "device") {
+          if (!only(e,["day","i","kind","phase","mark","issue","ai"]) || !actions.includes(e.phase) ||
+              e.mark !== null || e.issue !== "" || e.ai !== false) fail();
+          continue;
+        }
+        if (!only(e,["day","i","kind","mark","issue","ai","aid","adult","variant","repeat"]) ||
+            !actions.includes(e.kind) || !integer(e.mark,0,2) || !issues.includes(e.issue) ||
+            typeof e.ai !== "boolean" || !validHelp(e) || (e.aid && e.mark === 2) ||
+            (e.adult !== undefined && (e.adult !== true || e.ai || ["listen","voice","recall"].includes(e.kind))) ||
+            (["ask","verify","transfer"].includes(e.kind) ? !integer(e.variant,0,1) : e.variant !== undefined) ||
+            (e.repeat !== undefined && (e.repeat !== true || e.kind !== "transfer"))) fail();
       }
       const w = state.work;
-      if (w !== undefined && (!only(w,["i","step","help","miss"]) || !lesson(w.i) ||
+      if (w !== undefined && (!only(w,["i","step","help","miss","aid","issue","read"]) || !lesson(w.i) || !validHelp(w) ||
           !["listen","phrase","talk","use"].includes(w.step) || typeof w.help !== "boolean" ||
-          !integer(w.miss,0,2))) fail();
+          (w.read !== undefined && (w.read !== true || w.step !== "listen")) || !integer(w.miss,0,2))) fail();
+      if (state.practice !== undefined) {
+        if (!object(state.practice)) fail();
+        for (const [key,p] of Object.entries(state.practice)) {
+          if (String(+key) !== key || !lesson(+key) || !only(p,["step","aid","issue"]) ||
+              !["talk","use"].includes(p.step) || !validHelp(p)) fail();
+        }
+      }
+      const r = state.role;
+      if (r !== undefined && (!only(r,["i","step","variant","aid","issue"]) || !lesson(r.i) ||
+          !["ask","verify"].includes(r.step) || !integer(r.variant,0,1) || !validHelp(r))) fail();
+      if (state.checks !== undefined) {
+        if (!object(state.checks)) fail();
+        for (const [key,c] of Object.entries(state.checks)) {
+          if (String(+key) !== key || !lesson(+key) || !only(c,["due","round","aid","issue","opened"]) ||
+              !integer(c.due,0,8640000000000000) || !integer(c.round,0,1000000) || !validHelp(c) ||
+              (c.opened !== undefined && c.opened !== true) || (!c.due && (c.opened || c.aid || c.issue || !c.round))) fail();
+        }
+      }
     }
   }
   function checkEnglish(p) {

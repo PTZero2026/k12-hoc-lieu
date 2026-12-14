@@ -1,0 +1,47 @@
+"use strict";
+
+// Each grade has 24 aligned lessons. No learner content is used to build a turn.
+// For both probes the first option is correct. The UI shuffles it with the distractor.
+const TutorGuides = (() => {
+  const grades = {};
+  function add(grade, rows) {
+    grades[grade] = rows.map(({meaning,reason,hint,ask,verify,later}) => {
+      const [clip,...a] = meaning;
+      const probes = [a,reason].map(([question,right,other,why]) =>
+        ({question, choices:[right,other], why}));
+      return {clip,probes,hint,ask,verify,later};
+    });
+  }
+  const get = (grade,i) => grades[grade][i];
+  function turn(grade,i,kind,variant = 0) {
+    const unit = get(grade,i);
+    if (kind === "ask" || kind === "transfer") {
+      const [prompt,task,example] = kind === "ask" ? unit.ask : unit.later[variant];
+      return {prompt,task,example,situation:prompt};
+    }
+    if (kind === "verify") {
+      const [answer,good,mistake,task,example] = unit.verify;
+      const claim = variant === 0 ? good : mistake;
+      return {
+        situation:unit.ask[0], prompt:answer + " " + claim, task,
+        example:(variant === 0 ? "That’s right. " : "Not quite. ") + example,
+      };
+    }
+    return tutorTurn(grade,i,kind === "use");
+  }
+  // Hints grow from meaning to a sentence opening. Do not display the solution
+  // at the word stage, even on short prompts such as "Where is it?".
+  function hints(grade,i,kind,t) {
+    const unit = get(grade,i);
+    const first = t.example.replace(/^(That’s right|Not quite)\.\s*/i,"");
+    const words = first.split(/\s+/);
+    const start = kind === "talk" && grade === 6 && i === 19 ? "At …" :
+      words.slice(0,Math.min(2,Math.max(1,words.length-1))).join(" ").replace(/[.,!?]$/,"") + " …";
+    const cue = kind === "talk" ? unit.probes[1].question :
+      kind === "use" ? unit.hint : kind === "ask" ? unit.ask[3] :
+      kind === "verify" ? unit.verify[5] : kind === "transfer" ?
+        unit.later.find(([prompt])=>prompt === t.prompt)[3] : t.task;
+    return {cue,start};
+  }
+  return {add,get,turn,hints};
+})();

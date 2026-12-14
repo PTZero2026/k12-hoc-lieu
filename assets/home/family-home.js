@@ -67,7 +67,8 @@
     const ai = Object.values(K12Family.aiRecords(child.id));
     const aiSeen = ai.filter(r => inWeek(r.opened) || inWeek(r.done));
     const tutorWeeks = Object.entries(en.tutor || {}).map(([grade,state]) =>
-      ({grade, week:TutorPlan.report(state), due:TutorPlan.due(state).length})).filter(row => row.week.days);
+      ({grade, week:TutorPlan.report(state), due:TutorPlan.due(state).length, pending:TutorPlan.pending(state).length}))
+      .filter(row => row.week.days || row.week.devices || row.pending);
     if (!tutorWeeks.length && !unique.size && !lessonsSeen.length && !exams.length && !recalls.length && !drilled.length && !aiSeen.length) {
       text(report,"p","Trong 7 ngày này bé chưa có hoạt động được ghi nhận.");
     } else {
@@ -80,12 +81,22 @@
       text(report,"p","Sử dụng AI · " + aiSeen.length + " bài đã học, " + ai.filter(r => inWeek(r.done)).length + " bài hoàn thành trong tuần.");
       text(report,"h4","Bé đã làm được gì?");
       const evidence = [];
-      for (const {grade,week,due} of tutorWeeks) {
-        const use = week.stats.find(s => s.kind === "use");
-        evidence.push("Gia sư Tiếng Anh lớp " + grade + " · " + week.days + " ngày luyện riêng. " +
-          (use.total ? "Tự vận dụng " + use.solo + "/" + use.total + " lượt, gồm cả tự đánh giá. " : "") +
+      for (const {grade,week,due,pending} of tutorWeeks) {
+        const labels = {use:"vận dụng",ask:"đặt câu hỏi",verify:"kiểm tra lời Cú",transfer:"đề mới sau 48 giờ"};
+        const skills = week.stats.filter(row=>row.total && labels[row.kind])
+          .map(row=>labels[row.kind]+" "+row.solo+"/"+row.total).join(", ");
+        const {self,adult,ai} = week.sources;
+        const totalHelp = week.aids.reduce((sum,n)=>sum+n,0);
+        text(report,"p","Gia sư Tiếng Anh lớp " + grade + " · " + week.days + " ngày luyện riêng. " +
+          (skills ? "Số lượt tự làm theo kỹ năng gồm " + skills + ". " : "") +
+          (self+adult+ai ? "Hội thoại có " + self + " lượt tự đánh giá, " + adult + " lượt người lớn xác nhận và " + ai + " lượt AI nhận xét. " : "") +
+          (totalHelp ? "Đã dùng gợi ý trong " + totalHelp + " lượt. " : "") +
+          (week.devices ? "Có " + week.devices + " lần gián đoạn do thiết bị. " : "") +
+          (week.repeated ? "Đã tách " + week.repeated + " lượt làm lại đề hẹn. " : "") +
+          (pending ? "Có " + pending + " bài đến hẹn. Mời bé thử trước khi ôn. " : "") +
           (due ? "Có " + due + " cụm từ đến lịch ôn. " : "") +
-          "Mở mục Tiến bộ trong góc gia sư để xem từng kỹ năng.");
+          (week.focus ? "Ở bài " + (week.focusLesson+1) + ", gia đình có thể cùng con tập thêm. " + TutorPlan.advice(week.focus) :
+            "Mở mục Tiến bộ trong góc gia sư để xem từng kỹ năng."));
       }
       if (runs.length) {
         const aloud = runs.filter(({run}) => run.mode === "aloud").length;

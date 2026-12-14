@@ -7,7 +7,8 @@ import english from "../english/curriculum.js";
 
 const read = file => readFileSync(new URL("../" + file, import.meta.url),"utf8");
 const context = vm.createContext({});
-for (const file of ["english/curriculum.js","english/situations.js","english/tutor-topics.js"])
+for (const file of ["english/curriculum.js","english/situations.js","english/tutor-topics.js",
+    "english/tutor-guides.js",...[4,5,6,7].map(g => "english/guides/grade-"+g+".js")])
   vm.runInContext(read(file), context, {filename:file});
 const {activity, lessons} = english;
 
@@ -132,4 +133,173 @@ test("tutor feedback sends just this turn and validates the structured reply",as
   assert.equal((await ask("Yes.",true)).followUp.prompt,output.followUp.prompt);
   output.followUp.prompt="What is your phone number?";
   assert.equal((await ask("Yes.",true)).followUp,undefined);
+});
+
+test("all 96 tutor guides use the original audio, two probes and a real information gap", () => {
+  const guides = vm.runInContext("TutorGuides",context);
+  const original = new Set(), delayed = new Set(), roleScenes = new Set();
+  const key = str => str.toLowerCase().replace(/[^a-z0-9]/g,"");
+  for (let g=4;g<=7;g++) {
+    assert.equal(lessons[g].length,24);
+    assert.equal(guides.get(g,24),undefined);
+    for (const i of lessons[g].keys()) {
+      const u = guides.get(g,i), label = "Grade "+g+" lesson "+(i+1);
+      assert.ok(u.clip && activity(g,i).audio.includes(u.clip),label);
+      assert.equal(u.probes.length,2);
+      for (const {question,choices,why} of u.probes) {
+        assert.ok(question.trim() && why.trim() && choices.every(x=>x.trim()),label);
+        assert.equal(choices.length,2);
+        assert.notEqual(choices[0],choices[1]);
+      }
+      const ask = guides.turn(g,i,"ask"), yes = guides.turn(g,i,"verify",0), no = guides.turn(g,i,"verify",1);
+      assert.match(ask.example,/\?$/);
+      assert.equal(ask.prompt,ask.situation);
+      assert.ok(!JSON.stringify(ask).includes(u.verify[0]),label);
+      assert.equal(yes.situation,ask.prompt);
+      assert.equal(no.situation,ask.prompt);
+      assert.equal(yes.prompt,u.verify[0]+" "+u.verify[1]);
+      assert.equal(no.prompt,u.verify[0]+" "+u.verify[2]);
+      assert.notEqual(yes.prompt,no.prompt);
+      assert.match(yes.example,/^That’s right\. .+/);
+      assert.match(no.example,/^Not quite\. .+/);
+      roleScenes.add(key(ask.prompt));
+      assert.equal(u.later.length,2);
+      for (const [kind,v] of [["talk",0],["use",0],["ask",0],["verify",0],["verify",1],["transfer",0],["transfer",1]]) {
+        const turn = guides.turn(g,i,kind,v);
+        const {cue,start} = guides.hints(g,i,kind,turn);
+        assert.ok([turn.prompt,turn.situation,turn.task,turn.example,cue,start].every(x=>x?.trim()),label);
+        assert.match(turn.task,/[^\x00-\x7f]/);
+        assert.match(cue,/[^\x00-\x7f]/);
+        assert.notEqual(cue,turn.task);
+        assert.ok(!cue.includes(turn.example));
+        assert.match(start,/ …$/);
+        assert.ok(!start.includes(turn.example));
+        if (kind === "transfer") {
+          assert.equal(turn.prompt,u.later[v][0]);
+          assert.equal(cue,u.later[v][3]);
+          delayed.add(key(turn.prompt));
+        } else {
+          original.add(key(turn.prompt));
+          original.add(key(turn.situation));
+        }
+      }
+    }
+  }
+  assert.equal(roleScenes.size,96);
+  assert.equal(delayed.size,192);
+  assert.deepEqual([...delayed].filter(x=>original.has(x)),[]);
+  assert.equal(guides.hints(6,19,"talk",guides.turn(6,19,"talk")).start,"At …");
+});
+
+test("skill support uses two different prompts, fades separately and ignores technical incidents",()=>{
+  const s=plan.empty();
+  s.base=[2,0,2,0,1];
+  assert.equal(plan.support(s,"listen").level,2);
+  assert.equal(plan.support(s,"recall").level,0);
+  for(let i=0;i<2;i++)plan.record(s,4,"use",0,"reason");
+  assert.equal(plan.support(s,"use").observed,false);
+  plan.record(s,5,"use",2,"reason",false,100,{aid:1});
+  plan.device(s,6,"use",100);
+  assert.deepEqual(plan.support(s,"use"),{level:0,issue:"reason",observed:true});
+  assert.equal(plan.support(s,"listen").level,2);
+  assert.equal(plan.support(s,"ask").level,1);
+  plan.record(s,6,"use",2);
+  assert.equal(plan.support(s,"use").level,1);
+  plan.record(s,7,"use",2);
+  assert.deepEqual(plan.support(s,"use"),{level:2,issue:"",observed:true});
+  assert.equal(plan.diagnostic(5,[null,1]).grade,5);
+  const disabled={...plan.empty(),base:[null,1,null,1,2]};
+  assert.equal(plan.support(disabled,"listen").level,1);
+  assert.equal(plan.support(disabled,"talk").level,2);
+});
+
+const wait48=48*60*60*1000;
+test("48-hour checks do not expose questions early, displace work or move due dates on extra practice",()=>{
+  const now=new Date(2026,11,31,23,50).getTime(), due=now+wait48;
+  const s=plan.empty(), work={i:3,step:"listen",help:false,miss:0};
+  s.work={...work};
+  plan.record(s,9,"ask",2,"",false,100,{now,variant:0});
+  plan.record(s,9,"extra",2,"",false,100,{now});
+  assert.deepEqual(plan.checks(s),{});
+  plan.record(s,9,"verify",2,"",false,100,{now,variant:0});
+  assert.deepEqual(s.cards,{});
+  plan.record(s,2,"use",1,"words",true,100,{now:now+1});
+  plan.record(s,9,"use",2,"",true,101,{now:due-60});
+  plan.record(s,2,"verify",2,"",false,101,{now:due-10,variant:1});
+  const cards=structuredClone(s.cards);
+  assert.equal(s.checks[9].due,due);
+  assert.deepEqual(plan.pending(s,due-1),[]);
+  assert.equal(plan.beginCheck(s,9,due-1),null);
+  assert.equal(plan.record(s,9,"transfer",2,"",false,102,{now:due-1}),false);
+  assert.deepEqual(plan.pending(s,due),[9]);
+  assert.deepEqual(plan.pending(s,due+1),[9,2]);
+  const attempt=plan.beginCheck(s,9,due);
+  assert.deepEqual(attempt,{round:0,variant:0,reopened:false});
+  assert.equal(plan.record(s,9,"transfer",2,"",false,102,{...attempt,now:due,adult:true}),true);
+  assert.equal(plan.record(s,9,"transfer",2,"",false,102,{...attempt,now:due}),false);
+  assert.deepEqual(plan.pending(s,due+1),[2]);
+  assert.deepEqual(s.checks[9],{round:1,due:0});
+  assert.deepEqual(s.work,work);
+  assert.deepEqual(s.cards,cards);
+});
+
+test("retries use the second scenario, rehearsed material and device faults stay out of first-time results",()=>{
+  const s=plan.empty(), now=1740000000000;
+  assert.equal(plan.record(s,1,"transfer",2,"",false,100,{now}),false);
+  assert.deepEqual(s,plan.empty());
+  plan.record(s,1,"use",2,"",false,100,{now});
+  const retry=(round,mark,details)=>{
+    const time=now+round*wait48;
+    const a=plan.beginCheck(s,1,time);
+    assert.equal(a.variant,(round-1)%2);
+    assert.equal(plan.record(s,1,"transfer",mark,"reason",false,100+round*2,{...a,...details,now:time}),true);
+  };
+  retry(1,2,{aid:2,adult:true});
+  assert.equal(s.log.at(-1).mark,1);
+  assert.equal(s.checks[1].due,now+2*wait48);
+  assert.equal(plan.record(s,1,"transfer",2,"",false,104,{round:0,now:now+2*wait48}),false);
+  retry(2,0,{aid:1});
+  assert.equal(plan.support(s,"transfer").issue,"reason");
+  plan.device(s,1,"transfer",105);
+  retry(3,2,{});
+  assert.equal(s.log.at(-1).repeat,true);
+  assert.equal(s.checks[1].due,0);
+  assert.equal(plan.support(s,"transfer").level,0);
+  const r=plan.report(s,106), row=r.stats.find(x=>x.kind==="transfer");
+  assert.deepEqual([row.solo,row.total,r.repeated,r.devices,r.needs.reason],[0,2,1,1,2]);
+  assert.deepEqual(r.checks,{self:1,adult:1,ai:0});
+  assert.deepEqual(r.aids,[1,1,0]);
+});
+
+test("returning to a seen question is practice, with another unseen task when possible",()=>{
+  const s=plan.empty(), now=1760000000000;
+  plan.record(s,7,"use",2,"",true,95,{now});
+  plan.beginCheck(s,7,now+wait48);
+  plan.device(s,7,"transfer",97);
+  const next=plan.beginCheck(s,7,now+wait48);
+  assert.equal(next.reopened,true);
+  plan.record(s,7,"transfer",2,"",false,97,{...next,now:now+wait48});
+  assert.equal(s.log.at(-1).repeat,true);
+  const fresh=plan.beginCheck(s,7,now+2*wait48);
+  assert.deepEqual(fresh,{variant:1,round:1,reopened:false});
+  plan.record(s,7,"transfer",2,"",true,99,{...fresh,now:now+2*wait48,adult:true});
+  const r=plan.report(s,100);
+  assert.deepEqual(r.checks,{self:0,adult:0,ai:1});
+  assert.deepEqual(r.soloChecks,r.checks);
+  assert.equal(r.repeated,1);
+  assert.equal(r.days,3);
+  assert.equal(plan.report({...plan.empty(),log:s.log.filter(e=>e.kind==="device")},100).days,0);
+});
+
+test("old daily logs become eligible conservatively without rewriting the learner profile",()=>{
+  const s=plan.empty(), d=plan.day(new Date(2026,11,30));
+  s.log.push({day:d,kind:"use",mark:1,issue:"meaning",i:8,ai:false});
+  const original=structuredClone(s);
+  const deadline=new Date(2026,11,31).getTime()+wait48;
+  assert.deepEqual(plan.pending(s,deadline-1),[]);
+  assert.deepEqual(plan.pending(s,deadline),[8]);
+  assert.deepEqual(s,original);
+  const attempt=plan.beginCheck(s,8,deadline);
+  plan.record(s,8,"transfer",2,"",false,d+3,{...attempt,now:deadline});
+  assert.deepEqual(plan.pending(s,deadline+wait48),[]);
 });
