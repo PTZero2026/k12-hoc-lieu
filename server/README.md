@@ -10,6 +10,10 @@ Trong bài tập viết, học sinh bấm **Gửi câu trả lời để AI nh�
 
 Trong bài kiểm tra Pixel Lab, **Nộp bài và xem điểm** kích hoạt nhận xét AI tự động sau khi trình duyệt đã lưu điểm. Proxy nhận khối lớp, chủ đề, câu hỏi của lượt thi, câu học sinh trả lời, đáp án và kết quả đúng/sai. Ở bài thi giai đoạn 6, AI còn nhận tóm tắt lần nộp gần nhất của từng giai đoạn tính đến lượt thi cuối khóa đang xem. Giai đoạn còn thiếu được đánh dấu riêng. Nhận xét và gợi ý ôn tập được lưu theo lượt thi trong hồ sơ cục bộ. Khi mở kết quả cũ chưa có nhận xét, trang cũng tự lấy nhận xét. Nếu proxy tạm ngừng, trang vẫn hiện điểm và cho thử nhận xét lại.
 
+## Số liệu Tiếng Anh qua PostHog
+
+Xem [hướng dẫn cấu hình và 5 truy vấn theo dõi](../docs/PostHog-Tieng-Anh.md). Dịch vụ tùy chọn `node server/posthog.mjs` đọc `posthog_endpoint` và `posthog_key` trong `.env`. Dùng `node server/posthog.mjs --check` để kiểm tra tại chỗ. Khi sử dụng, tiến trình này cần chạy sau Nginx trên cùng máy. Không đưa hai biến vào tệp cấu hình nhận xét AI.
+
 ## Triển khai trên k12.vnest.vn
 
 1. Đặt dự án ở `/var/www/k12`. Đặt `.env` ở gốc dự án với các trường `base_url`, `wire_api=responses`, `model`, `experimental_bearer_token` và tùy chọn `model_reasoning_effort`. `base_url` là URL gốc HTTPS của API, ví dụ `https://proxy.example/v1`. Giới hạn quyền đọc tệp gốc cho người triển khai.
@@ -19,7 +23,7 @@ Trong bài kiểm tra Pixel Lab, **Nộp bài và xem điểm** kích hoạt nh�
    node server/prepare-client.mjs
    ```
 
-   Lệnh sinh `assets/assessment-config.json` cho trình duyệt và `nginx/assessment-upstream.inc` cho Nginx. Hai tệp này và `.env` đã được loại khỏi Git. Có thể tạo chúng trước rồi chuyển cùng bản triển khai. Node chỉ dùng lúc tạo cấu hình.
+   Lệnh sinh `assets/assessment-config.json` cho trình duyệt và `nginx/assessment-upstream.inc` cho Nginx. Hai tệp này và `.env` đã được loại khỏi Git. Có thể tạo chúng trước rồi chuyển cùng bản triển khai. Riêng phần nhận xét AI chỉ dùng Node lúc tạo cấu hình.
 3. Nạp `nginx/k12.vnest.vn.conf` trong khối `http` của Nginx trên **máy chủ triển khai**. Nếu dùng thư mục web khác, sửa cả `root` và đường dẫn `include`. Kiểm tra đường dẫn chứng thư của domain và gói CA hệ thống dùng để xác minh TLS của proxy. Kiểm tra cấu hình rồi reload Nginx trên máy chủ.
 4. Mở một tiết học, gửi câu trả lời mẫu và kiểm tra nhận xét trong hồ sơ sau khi tải lại trang. Nếu từng triển khai dịch vụ systemd `k12-assessment`, có thể dừng dịch vụ đó sau khi xác nhận luồng mới hoạt động.
 

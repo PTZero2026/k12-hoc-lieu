@@ -191,6 +191,8 @@
   async function refresh() {
     const token = ++view, child = K12Family.selected(), directory = K12Family.directory();
     clearAudio(); report.replaceChildren();
+    el("family-sharing").replaceChildren();
+    window.K12Analytics?.select(child?.english);
     const select = el("family-select");
     options(select,[["","Chọn hồ sơ"],...directory.map(p => [p.id,p.avatar + " " + p.name])]);
     select.value = child?.id || "";
@@ -250,7 +252,10 @@
       csLink.hash = "#lop/" + g + "/tiet/" + next;
       el("cs-enter").textContent = (recent ? "Học tiếp tiết " : "Bắt đầu tiết ") + next + " →";
     }
-    if (el("family-tools").open) showWeek(child,en,records);
+    if (el("family-tools").open) {
+      window.K12Analytics?.mount(el("family-sharing"),child.english);
+      showWeek(child,en,records);
+    }
   }
   async function openForm() {
     const linked = K12Family.directory(), english = await K12Family.get(db,"profiles");

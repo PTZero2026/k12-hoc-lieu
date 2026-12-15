@@ -1,5 +1,7 @@
 # Gia sư Tiếng Anh 1 kèm 1 · Mẫu giáo lớn đến lớp 9
 
+**Chia sẻ số liệu Tiếng Anh** mặc định tắt. Trong **Bàn học → Dành cho phụ huynh**, gia đình có thể bật hoặc dừng riêng cho hồ sơ đang chọn. Lựa chọn này không ảnh hưởng việc học. [Xem số liệu nào được gửi và cách dùng để cải thiện bài học](PostHog-Tieng-Anh.md).
+
 Từ **Bàn học**, chọn hồ sơ rồi mở **Gia sư Tiếng Anh 1 kèm 1**. Trong [English Studio](../english/index.html), chọn **Học cùng gia sư**. Muốn đổi khối, vào **Đổi bài**, mở một bài của khối cần học rồi trở về **Trang học**. Mỗi khối có sổ tay và lịch hẹn riêng.
 
 Cả **240 bài** thuộc 10 khối, mỗi khối 24 bài. Mỗi bài có hai câu gỡ vướng, gợi ý từng bước, một nhiệm vụ vận dụng, hai lượt đổi vai và hai tình huống dành cho buổi sau. Ngoài ra, mỗi bài có một câu thử có hỗ trợ và một câu chuyện có hai hướng. Mỗi khối có sáu nhiệm vụ thực tế, tổng cộng **60 nhiệm vụ**. Có thể học trọn bài bằng cách nói trực tiếp và đối chiếu cùng người lớn. Micro, bàn phím và nhận xét AI đều là tùy chọn.

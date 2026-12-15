@@ -59,7 +59,7 @@ const TutorCoach = (() => {
     const [prompt,right,other,why,art] = tutorChecks[g][i];
     return {prompt,choices:[right,other],why,art};
   }
-  function mount({grade,i,kind,turn,history,button,sound,orderChoices,readTask,on,record,passed,close,begin}) {
+  function mount({grade,i,kind,turn,history,button,sound,orderChoices,readTask,on,record,passed,close,begin,point}) {
     const panel = document.getElementById("tCoach");
     const young = grade < 3, person = young ? "Con" : "Em";
     const a = activity(grade,i), guide = TutorGuides.get(grade,i);
@@ -79,7 +79,7 @@ const TutorCoach = (() => {
       panel.scrollIntoView({block:"nearest"});
     };
     const back = begin ? "Về Hôm nay" : "Quay lại bài";
-    let focus;
+    let focus,method;
     function hide() {
       stopSpeech();
       panel.hidden = true;
@@ -102,6 +102,8 @@ const TutorCoach = (() => {
       focus = id === "words" && history === "meaning" ? "meaning" : id;
       const model = id === "fluency";
       await record(model ? 3 : id === "grammar" ? 2 : 1,focus);
+      method=id;
+      point?.help(method);
       const words = opening ? a.audio : turn.prompt;
       let html = "";
       if (id === "hearing") {
@@ -150,6 +152,11 @@ const TutorCoach = (() => {
       for (const b of panel.querySelectorAll("[data-pick]")) b.onclick = () => perform(async()=>{
         const ok = b.dataset.pick === "0";
         if (ok) await passed(focus);
+        point?.checked(method,ok);
+        if (begin && ok) {
+          point?.result("guided","choice");
+          point?.finish();
+        }
         render('<h2>'+(ok ? "Đúng rồi!" : "Cùng xem lại nhé")+'</h2>'+note(task.why)+
           (ok ? sample(task.choices[0]) : sound(task.prompt,"Nghe lại",.68))+
           row(ok ? "" : button("tcRetry","Chọn lại",true),button("tcBack",back,ok),button("tcSwitch","Giảng cách khác")));
@@ -158,7 +165,7 @@ const TutorCoach = (() => {
         on("tcSwitch",choose);
       },b);
     }
-    on("tLost",choose);
+    on("tLost",()=>{point?.helpMenu();choose();});
     if (begin) return explain(history === "meaning" ? "words" : history);
   }
   return {check,chunks,contrast,mount};

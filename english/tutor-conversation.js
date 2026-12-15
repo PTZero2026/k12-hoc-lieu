@@ -2,7 +2,7 @@
 
 // The call is scoped to this mounted conversation. No transcript, recording,
 // permission choice or generated text is saved in the profile.
-function mountTutorConversation({grade,i,current,save,button,readTask,sound,progress,coachPanel,coach,on,done,back,mission=false}) {
+function mountTutorConversation({grade,i,metrics,current,save,button,readTask,sound,progress,coachPanel,coach,on,done,back,mission=false}) {
   const host = $("tConversation"), story = mission ? TutorMissions : TutorDialogue, young = grade < 3;
   const owner = profile.id, length = story.count(grade,i);
   const row = (...parts)=>'<div class="t-row">'+parts.join("")+'</div>';
@@ -42,7 +42,11 @@ function mountTutorConversation({grade,i,current,save,button,readTask,sound,prog
   function speak(line,after,lang="en-US") {
     if (!running()) return;
     clearTimeout(watchdog);
-    const failed=()=>interrupt("Chưa phát được giọng đọc. Em có thể xem lời hoặc nhờ người lớn đọc cùng.");
+    const point=metrics?.current;
+    const failed=()=>{
+      if (running()) point?.error("audio");
+      interrupt("Chưa phát được giọng đọc. Em có thể xem lời hoặc nhờ người lớn đọc cùng.");
+    };
     watchdog=setTimeout(failed,40000);
     say(line,lang,young ? .78 : .88,failed,null,()=>{
       clearTimeout(watchdog);
@@ -57,6 +61,7 @@ function mountTutorConversation({grade,i,current,save,button,readTask,sound,prog
     const step=draft(), index=mission ? (step?.marks.length || 0) : step ? step.marks.length+1 : 0;
     const turn=story.turn(grade,i,index,step?.branch), lesson=turn.lesson ?? i;
     const first=!mission && !index, last=index===length-1;
+    const point=metrics?.step(first ? "route" : turn.kind,index+1,lesson);
     const branch=!mission && story.turn(grade,i,0).choices[step?.branch];
     const previous=Array.from({length:index},(_,n)=>story.turn(grade,i,n,step.branch));
     const asking=turn.example?.endsWith("?");
@@ -112,20 +117,23 @@ function mountTutorConversation({grade,i,current,save,button,readTask,sound,prog
     $("tdLocal").disabled=true;
     if (send) send.disabled=true;
     on("tdExit",back);
-    async function pick(b) {
+    async function pick(b,source="choice") {
       await save(st=>story.choose(st,i,b));
+      point?.result("completed",source);
       render();
     }
     async function advance(before,mark,source,followUp) {
       let summary;
       await save(st=>{summary=story.finish(st,grade,i,before,mark,source);});
       if (summary) {
+        point?.finish();
         const readEnding=running();
         done(summary,followUp);
         if (readEnding) say(young ? "Goodbye! See you soon!" : "Thanks for talking with me!", "en-US",.83);
       } else render();
     }
-    function askAgain() {
+    function askAgain(retry=true) {
+      if (retry) point?.retry();
       if (active) interrupt();
       reset();
       input.value="";
@@ -155,7 +163,7 @@ function mountTutorConversation({grade,i,current,save,button,readTask,sound,prog
     }
     async function local(value) {
       const route=first ? story.route(turn,value) : -1;
-      if (first && route>=0) return pick(route);
+      if (first && route>=0) return pick(route,"local");
       if (!first && TutorDialogue.matches(turn,value)) return advance(trial(),2,"local");
       const message=first ? "Cú chưa rõ lựa chọn. Nói một ý hoặc chạm vào một ô nhé." :
         young ? "Máy có thể nghe nhầm. Con nói lại hoặc nghe mẫu nhé." : "Lời chép khác mẫu nhưng vẫn có thể đúng. Em kiểm tra lại nhé.";
@@ -178,9 +186,10 @@ function mountTutorConversation({grade,i,current,save,button,readTask,sound,prog
       reset();
       const {start,spoken}=TutorGuides.hints(grade,lesson,turn.kind,turn);
       await save(st=>story.assist(st,i,2,"fluency"));
+      point?.help("opener");
       const hint=spoken ? sound(spoken,"Nghe gợi ý",.84,"vi-VN") : sound(start.replace("…",""),"Nghe cụm đầu",.7);
       present(script(start)+(spoken ? "<p>"+esc(spoken)+"</p>" : "")+row(hint,button("tdRetry","Che gợi ý")));
-      on("tdRetry",askAgain);
+      on("tdRetry",()=>askAgain(false));
     });
     if (!first) coach(lesson,turn.kind,turn,(n,issue)=>{
       reset();
@@ -219,6 +228,7 @@ function mountTutorConversation({grade,i,current,save,button,readTask,sound,prog
           on("tdNext",()=>advance({...before,issue:before.issue || result.focus},meets ? 2 : 0,"ai",result.followUp));
           on("tdRetry",askAgain);
         },reply)).catch(error=>{
+          if (ok()) point?.error("feedback");
           if (valid() && request===controller) reply.textContent=error.message+" Em có thể tự đối chiếu.";
         }).finally(()=>{
           if (request===controller) cancel();
@@ -233,7 +243,7 @@ function mountTutorConversation({grade,i,current,save,button,readTask,sound,prog
         catch (e) { interrupt(); throw e; }
       },line);
     }
-    mic=mountTutorMic($("tdMic"),null,input,running,{active:running,heard,interrupt});
+    mic=mountTutorMic($("tdMic"),null,input,running,{active:running,heard,interrupt},point);
     const recorder=$("tdRecorder");
     recorder.ontoggle=()=>{
       if (!recorder.open && valid()) {

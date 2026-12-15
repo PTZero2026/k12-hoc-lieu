@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="../assets/extra-practice.css">
     <link rel="stylesheet" href="tutor.css">
     <link rel="stylesheet" href="tutor-map.css">
+    <link rel="stylesheet" href="../assets/analytics.css">
     <style>
       :root {
         color-scheme: light;
@@ -958,6 +959,9 @@
     <script src="situations.js"></script>
     <script src="../assets/extra-practice.js"></script>
     <script src="../assets/family.js"></script>
+    <script src="../assets/analytics-events.js"></script>
+    <script src="../assets/analytics.js"></script>
+    <script src="analytics.js"></script>
     <script src="../assets/assessment.js"></script>
     <script src="../assets/photo-input.js"></script>
     <script src="tutor-plan.js"></script>
@@ -1147,6 +1151,7 @@
       let db,
         profile,
         screen = "home",
+        studio,
         lastRun,
         busy = false;
       const memory = {
@@ -1248,6 +1253,7 @@
         const active = K12Family.enterSubject("english") || await readStore("prefs", "active");
         const all = await readStore("profiles");
         profile = K12Family.display("english", all.find((p) => p.id === active) || all[0]);
+        window.K12Analytics?.select(profile?.id);
         if (profile && profile.id === K12Family.subjectId("english") && location.hash === "#hoc-tiep") {
           history.replaceState(null, "", location.pathname + location.search);
           updateHeader();
@@ -1371,6 +1377,8 @@
         $("player")?.pause();
       }
       function clearMedia() {
+        studio?.close();
+        studio = undefined;
         EnglishTutor.leave();
         cancelCheck();
         takeReview = null;
@@ -1385,8 +1393,10 @@
         stopSpeech();
         $("player")?.pause();
         const version = speechVersion;
+        const point = lang === "en-US" ? studio?.current || EnglishTutor.point : undefined;
         const fail = () => {
           if (version !== speechVersion) return;
+          point?.error("audio");
           if (onFail) onFail();
           else
             $("live").textContent =
@@ -1400,8 +1410,10 @@
         }
         try {
           const u = new SpeechSynthesisUtterance(text);
-          if (onStart) u.onstart = () => {
-            if (version === speechVersion) onStart();
+          if (onStart || point) u.onstart = () => {
+            if (version !== speechVersion) return;
+            point?.audio(rate);
+            onStart?.();
           };
           if (onEnd) u.onend = () => {
             if (version === speechVersion) onEnd();
@@ -1459,7 +1471,7 @@
         $("player")?.pause();
         waitingMic = true;
         syncMic();
-        const notice = $("micStatus");
+        const notice = $("micStatus"), point = studio?.current;
         notice.textContent =
           "Cho phép dùng micro để bắt đầu, hoặc tiếp tục nói trực tiếp.";
         try {
@@ -1488,13 +1500,16 @@
               $("player").src = takeUrl;
               $("recordReview").hidden = false;
               notice.textContent = "Con có thể nghe lại giọng của mình.";
-            } else
+            } else {
+              point?.error("silence");
               notice.textContent =
                 "Chưa có âm thanh. Con có thể thử lại hoặc nói trực tiếp.";
+            }
             syncMic();
           };
           r.onerror = () => {
             if (version === mediaVersion) {
+              point?.error("microphone");
               stopLiveInputs();
               syncMic();
               notice.textContent =
@@ -1502,6 +1517,7 @@
             }
           };
           r.start();
+          point?.mic();
           recorder = r;
           waitingMic = false;
           syncMic();
@@ -1518,6 +1534,7 @@
         } catch {
           stream?.getTracks().forEach((t) => t.stop());
           if (version !== mediaVersion) return;
+          point?.error("microphone");
           waitingMic = false;
           recorder = null;
           syncMic();
@@ -1702,6 +1719,7 @@
           esc(profile.name) +
           "<br><small>Lịch sử luyện tập và bản thu đã lưu</small></button></div>" +
           localInfo();
+        window.K12Analytics?.mount($("englishSharing"),profile.id);
         mountSituations(g);
         if (TutorPlan.enabled(g)) EnglishTutor.invite(g);
         window.scrollTo(0, 0);
@@ -1754,7 +1772,7 @@
         return (
           '<details class="adult"><summary>Dành cho người lớn</summary>' +
           '<p><a href="../docs/Phieu-Tieng-Anh.html" target="_blank" rel="noopener">Phiếu học thử Tiếng Anh theo khối</a> · Thử đổi một chi tiết để xem con tự nói được đến đâu.</p>' +
-          '<p>Mỗi bé có hồ sơ riêng trong trình duyệt này. Xóa dữ liệu trang hoặc đổi trình duyệt có thể làm mất kết quả. Chọn lưu khi hoàn thành để giữ bản thu và lời máy nghe trong hồ sơ. Máy nhận dạng ngay trên thiết bị. Em có thể kiểm tra lại bản thu đã lưu trong phần Kết quả.</p><button id="resetOpen" class="danger">Đặt lại tiến trình của ' +
+          '<p>Mỗi bé có hồ sơ riêng trong trình duyệt này. Xóa dữ liệu trang hoặc đổi trình duyệt có thể làm mất kết quả. Chọn lưu khi hoàn thành để giữ bản thu và lời máy nghe trong hồ sơ. Máy nhận dạng ngay trên thiết bị. Em có thể kiểm tra lại bản thu đã lưu trong phần Kết quả.</p><div id="englishSharing"></div><button id="resetOpen" class="danger">Đặt lại tiến trình của ' +
           esc(profile.name) +
           '</button><p class="small muted" style="margin-top:12px">Minh họa Twemoji của Twitter và cộng tác viên · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.</p></details>'
         );
@@ -1805,6 +1823,7 @@
         );
       }
       async function enter(g, i) {
+        const resumed = !!profile.drafts[lessonKey(g, i)];
         await change((p) => {
           p.cursor = [g, i];
           ensureDraft(p, g, i);
@@ -1812,6 +1831,9 @@
         closeDialog();
         clearMedia();
         screen = "lesson";
+        studio = window.EnglishAnalytics?.begin(profile.id, g, i, "studio", resumed);
+        const phase = currentDraft().phase;
+        studio?.step(phase, ["listen", "pick", "speak"].indexOf(phase) + 1);
         clearNotice();
         drawLesson();
         window.scrollTo(0, 0);
@@ -2216,6 +2238,7 @@
         const checkButton = panel.querySelector("[data-check-speech]"),
           cancel = panel.querySelector("[data-cancel-check]");
         const { reviewClip: clip, grade, lesson } = panel.dataset;
+        const point = !clip ? studio?.current : undefined;
         const blob = take;
         checkButton.disabled = true;
         cancel.hidden = false;
@@ -2252,6 +2275,7 @@
               result.scrollIntoView({ block: "nearest" });
           }
         } catch (e) {
+          if (!signal.aborted) point?.error("recognition");
           status.textContent = signal.aborted
             ? "Đã hủy kiểm tra."
             : e.message || "Chưa kiểm tra được bản thu trên thiết bị này.";
@@ -2333,7 +2357,10 @@
           $("phraseNext").onclick = () => move(1);
           $("playPhrase").onclick = () => say(phrases[index][0], "en-US", 0.7);
         }
-        $("model").onclick = () => say(model, "en-US", 0.84);
+        $("model").onclick = () => {
+          studio?.current?.help("model");
+          say(model, "en-US", 0.84);
+        };
         $("hideModel").onclick = () => {
           const text = $("modelText");
           text.hidden = !text.hidden;
@@ -2476,6 +2503,7 @@
         if ($("findClue")) $("findClue").onclick = e => perform(async () => {
           const lineIndex = fragments.findIndex(Boolean);
           await editLine({lineOpen: true, lineIndex: Math.max(0, lineIndex)});
+          studio?.current?.help("clue");
           pane.open = true;
           $("playLine").focus();
         }, e.currentTarget);
@@ -2552,6 +2580,9 @@
           adultNotes(g, i) +
           "</section>";
         mountListeningPractice(a, d);
+        $("transcript").querySelector("summary").onclick = () => {
+          if (!$("transcript").open) studio?.current?.help("clue");
+        };
         if ($("readHint")) $("readHint").onclick = () => say(hint, "vi-VN", 0.85);
         if (speaking) {
           mountSpeakingGuide(a, g);
@@ -2634,6 +2665,8 @@
           await change((p) => {
             ensureDraft(p,...p.cursor).phase = "pick";
           });
+          studio?.current?.result("completed");
+          studio?.step("pick", 2);
           // Keep the browser's active speech and focus while updating only these controls.
           $("hear").innerHTML = icon("hear") + "Nghe lại";
           document.querySelector(".stepbar").outerHTML = steps("pick");
@@ -2644,6 +2677,7 @@
         const [g, i] = profile.cursor,
           a = activity(g, i, currentDraft());
         if (currentDraft().phase === "speak") return;
+        const skipped = currentDraft().phase === "listen";
         const correct = n === 0;
         const selected = a.options[n].label;
         stopSpeech();
@@ -2654,6 +2688,14 @@
           d.phase = correct ? "speak" : "pick";
           if (correct) d.lineOpen = false;
         });
+        if (skipped) {
+          studio?.current?.result("skipped");
+          studio?.step("pick", 2);
+        }
+        if (correct) {
+          studio?.current?.choice(currentDraft().answers.length > 1);
+          studio?.step("speak", 3);
+        } else studio?.current?.retry();
         clearNotice();
         drawLesson();
         if (correct) {
@@ -2702,6 +2744,9 @@
           delete p.drafts[key];
           p.cursor = [g, Math.min(i + 1, lessons[g].length - 1)];
         });
+        const outcome = d.phase !== "speak" ? "skipped" : run.rating === "again" ? "needs_help" : "completed";
+        studio?.current?.result(outcome, manual ? "adult" : take ? "recording" : "self");
+        studio?.current?.finish();
         lastRun = { g, i, run };
         clearMedia();
         showComplete(activity(g, i, d));
@@ -2844,6 +2889,7 @@
           p.cursor = [p.grade, 0];
           tx.clearAudio(p.id);
         });
+        window.K12Analytics?.stop(profile.id);
         clearMedia();
         closeDialog();
         showHome();

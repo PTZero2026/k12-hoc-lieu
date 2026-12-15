@@ -1,7 +1,7 @@
 "use strict";
 
 // Recordings live only inside this turn. Recognition uses the same local model as English Studio.
-function mountTutorMic(host, target, input, voiceMode = () => false, call) {
+function mountTutorMic(host, target, input, voiceMode = () => false, call, point) {
   host.innerHTML = '<div class="t-row"><button data-record>' + icon("mic") + 'Thu thử</button>' +
     '<span class="small muted">Tùy chọn · tối đa 45 giây</span></div>' +
     '<div hidden data-take><audio controls aria-label="Nghe lại giọng của em"></audio>' +
@@ -65,6 +65,7 @@ function mountTutorMic(host, target, input, voiceMode = () => false, call) {
       const failed = () => {
         if (session !== job) return;
         stop();
+        point?.error("microphone");
         status.textContent = "Chưa thu được. Em có thể tự nói rồi đối chiếu.";
         if (job.auto) call.interrupt();
       };
@@ -77,6 +78,7 @@ function mountTutorMic(host, target, input, voiceMode = () => false, call) {
         if (session !== job) return;
         stop();
         if (!chunks.length) {
+          point?.error("silence");
           status.textContent = "Bản thu quá ngắn. Thử lại nhé.";
           if (job.auto) call.interrupt();
           return;
@@ -91,6 +93,7 @@ function mountTutorMic(host, target, input, voiceMode = () => false, call) {
         if (voiceMode()) read.click();
       };
       r.start();
+      point?.mic();
       if (job.auto) {
         // Stop after speech followed by a pause. If Web Audio is unavailable
         // the stop button and hard recording limit still work.
@@ -99,6 +102,7 @@ function mountTutorMic(host, target, input, voiceMode = () => false, call) {
         },()=> {
           if (session !== job) return;
           stop();
+          point?.error("silence");
           call.interrupt("Cú chưa nghe thấy tiếng. Thử lại khi con sẵn sàng nhé.");
         });
       }
@@ -110,6 +114,7 @@ function mountTutorMic(host, target, input, voiceMode = () => false, call) {
     } catch {
       if (job !== session) return;
       stop();
+      point?.error("microphone");
       status.textContent = "Chưa mở được micro. Em vẫn có thể nói trực tiếp hoặc gõ câu trả lời.";
       if (job.auto) call.interrupt();
     }
@@ -157,6 +162,7 @@ function mountTutorMic(host, target, input, voiceMode = () => false, call) {
         }
       }
     } catch (err) {
+      if (!controller.signal.aborted && host.isConnected) point?.error("recognition");
       status.textContent = controller.signal.aborted ? "Đã hủy chép lời." : err.message;
       if (auto && call.active()) call.interrupt();
     } finally {

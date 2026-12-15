@@ -19,7 +19,15 @@ const EnglishTutor = (() => {
     <g fill="#163f3d"><rect x="8" y="43" width="16" height="30" rx="8"/><rect x="88" y="43" width="16" height="30" rx="8"/><rect x="62" y="81" width="14" height="8" rx="4"/></g>
     <path d="M15 51V64M97 51V64" stroke="#6ac9aa" stroke-width="4" stroke-linecap="round"/>
   </svg>`;
-  let grade, mic, request, voiceMode = false;
+  let grade, mic, request, voiceMode = false, metrics;
+  function endRun() {
+    metrics?.close();
+    metrics=undefined;
+  }
+  function begin(i,flow,resumed) {
+    endRun();
+    metrics=window.EnglishAnalytics?.begin(profile.id,grade,i,flow,resumed);
+  }
   const young = () => grade < 3;
   const current = () => profile.tutor?.[grade] || plan.empty();
   const lessonTitle = i => esc(lessons[grade][i][0]);
@@ -39,7 +47,7 @@ const EnglishTutor = (() => {
     return young() ? '<details id="tTools"><summary>Cùng người lớn · Thu thử</summary>'+panel+'</details>' : panel;
   }
   function attachMic(target,input) {
-    const session = mountTutorMic($("tMic"),target,input,input ? () => voiceMode : undefined);
+    const session = mountTutorMic($("tMic"),target,input,input ? () => voiceMode : undefined,undefined,metrics?.current);
     mic = session;
     const tools = $("tTools");
     if (tools) tools.ontoggle = () => {
@@ -62,11 +70,17 @@ const EnglishTutor = (() => {
     stopSpeech();
   }
   async function save(edit) {
+    const point=metrics?.current;
+    let added;
     await change(p => {
       p.tutor ??= {};
       const state = p.tutor[grade] ??= plan.empty();
+      // Compare the tail, not the length. The local log rolls over at 2,000.
+      const previous=state.log.at(-1);
       edit(state);
+      if (point && previous!==state.log.at(-1)) added=state.log.at(-1);
     });
+    if (added) point.record(added);
   }
   function invite(g) {
     const state = profile.tutor?.[g] || plan.empty();
@@ -143,7 +157,7 @@ const EnglishTutor = (() => {
   function coach(i,kind,turn,record,close,begin) {
     const memory = plan.memories(current()).find(item=>item.i === i && item.solo == null);
     const history = begin?.issue || memory?.issue || support(kind).issue;
-    return TutorCoach.mount({grade,i,kind,turn,history,button,sound,orderChoices,readTask,on,record,begin,
+    return TutorCoach.mount({grade,i,kind,turn,history,button,sound,orderChoices,readTask,on,record,begin,point:metrics?.current,
       passed:issue=>save(st=>{
         if (kind !== "listen" || !st.work?.read) plan.checked(st,i,issue);
       }),
@@ -151,6 +165,8 @@ const EnglishTutor = (() => {
   }
   function revisit(item) {
     const i = item.i;
+    begin(i,"coach");
+    metrics?.step("coach");
     page("today",lessonTitle(i),`<p>Ôn riêng · ${item.label}. Phần này giữ nguyên buổi học và lịch hẹn của em.</p>
       ${coachPanel(false)}${button("tLeaveCoach","Về Hôm nay")}`);
     on("tLeaveCoach",today);
@@ -164,6 +180,7 @@ const EnglishTutor = (() => {
       ${button("tmRecommended",item.ongoing ? "Tiếp tục lượt "+(item.progress+1)+" / 5" : "Thử nhiệm vụ thực tế")}</div>`;
   }
   function missions() {
+    endRun();
     const list=missionRows(), pick=TutorMissions.recommend(list);
     const done=list.filter(m=>m.done).length;
     page("missions","Nhiệm vụ thực tế",`
@@ -192,6 +209,8 @@ const EnglishTutor = (() => {
   }
   function mission(id) {
     const m=TutorMissions.get(grade,id);
+    const draft=current().missions?.[id];
+    begin(id*4,"mission",!!(draft?.marks.length || draft?.aid));
     page("missions",esc(m.title),`<p>${esc(m.goal)}</p>${readTask(m.goal,"Nghe nhiệm vụ")}<div id="tConversation"></div>`);
     function done(summary) {
       const count = mark=>summary.marks.filter(v=>v===mark).length;
@@ -210,10 +229,11 @@ const EnglishTutor = (() => {
       on("tmPractise",()=>choose("talk",TutorMissions.lesson(id,weakest)));
       on("tmStats",report);
     }
-    mic=mountTutorConversation({grade,i:id,mission:true,current,save,button,readTask,sound,progress,
+    mic=mountTutorConversation({grade,i:id,mission:true,metrics,current,save,button,readTask,sound,progress,
       coachPanel,coach,on,done,back:missions});
   }
   function today(deferred = []) {
+    endRun();
     const s = current(), due = plan.due(s), {i,reason} = recommend();
     const ready = s.base.length === 5;
     const focus = plan.revisit(s);
@@ -296,10 +316,12 @@ const EnglishTutor = (() => {
   function transcript(text) {
     return `<details data-transcript><summary>Đọc lời nghe</summary><p lang="en">${esc(text)}</p></details>`;
   }
-  function diagnostic() {
+  function diagnostic(continuing=false) {
     const s = current(), n = s.base.length;
     if (n === 5) return baseline();
     const test = plan.diagnostic(grade,s.base);
+    if (!continuing) begin(test.i,"diagnostic",n>0);
+    const point=metrics?.step(test.kind,n+1,test.i,test.grade);
     const a = activity(test.grade,test.i);
     const talk = test.kind === "talk", words = test.kind === "words";
     const labels = words ? [a.clue[1],a.contrast[1]] : a.options.map(o => o.label);
@@ -320,7 +342,11 @@ const EnglishTutor = (() => {
         ${button("baseSome",young() ? "Con cần gợi ý" : "Em cần gợi ý")}${button("baseMore",young() ? "Con chưa nói được" : "Em chưa nói được")}</div>` :
         orderChoices(labels,words ? null : a.options.map(o=>o.art),words ? "vi-VN" : "en-US") + '<div role="status" id="tResult"></div>'}`);
     const help = $("baseHelp") || document.querySelector("[data-transcript]");
-    if (help) help.ontoggle = () => { if (help.open) helped = true; };
+    if (help) help.ontoggle = () => {
+      if (!help.open) return;
+      helped = true;
+      if (!help.dataset.failed) point?.help(talk ? "model" : "clue");
+    };
     if (test.kind === "listen") {
       function readInstead() {
         stopSpeech();
@@ -341,7 +367,12 @@ const EnglishTutor = (() => {
         if (failed) plan.device(st,test.i,"listen");
         st.base.push(failed ? null : mark);
       });
-      if (talk) return baseline();
+      if (test.kind==="listen" && (!help.dataset.played || help.dataset.failed)) point?.result("unheard","choice");
+      else point?.mark(mark,talk ? "self" : "choice");
+      if (talk) {
+        point?.finish();
+        return baseline();
+      }
       const target = $("tResult");
       if ($("baseRead")) $("baseRead").hidden = true;
       for (const b of document.querySelectorAll("[data-pick]")) {
@@ -353,7 +384,7 @@ const EnglishTutor = (() => {
         <p><span lang="en">${esc(a.clue[0])}</span> · ${esc(a.clue[1])}</p>
         ${!words && !mark ? "<p>Đáp án đúng là <b>"+esc(labels[0])+"</b>.</p>" : ""}
         <div class="t-row">${sound(a.clue[0],"Nghe lại",0.68)}${readTask(a.clue[1],"Nghe nghĩa")}${button("baseNext","Tiếp tục →",true)}</div></div>`;
-      on("baseNext",diagnostic);
+      on("baseNext",()=>diagnostic(true));
       $("baseNext").focus();
     }
     if (talk) {
@@ -386,11 +417,13 @@ const EnglishTutor = (() => {
   }
 
   async function start() {
-    if (!current().work) {
+    const resumed=!!current().work;
+    if (!resumed) {
       const {i} = recommend();
       await save(s => { s.work = { i, step:"listen", help:false, miss:0 }; });
     }
     const {i,step} = current().work;
+    begin(i,"daily",resumed);
     if (step === "listen") listenStep(i);
     else if (step === "phrase") voice(i,true);
     else chat(i,step,true);
@@ -407,6 +440,7 @@ const EnglishTutor = (() => {
       ${orderChoices(a.options.map(o=>o.label),a.options.map(o=>o.art),"en-US")}`;
   }
   function listenStep(i) {
+    const point=metrics?.step("listen");
     const a = activity(grade,i), w = current().work;
     page("today",lessonTitle(i),`${track("listen")}${listeningTask(a)}
       <details id="tDevice"><summary>Em không nghe được</summary>
@@ -439,6 +473,7 @@ const EnglishTutor = (() => {
       today();
     });
     text.ontoggle = () => {
+      if (text.open && !current().work?.read) point?.help("clue");
       if (text.open && !current().work?.help) perform(() => save(s => {
         if (s.work?.step === "listen") s.work.help = true;
       }),text);
@@ -453,6 +488,7 @@ const EnglishTutor = (() => {
     if (w.miss) retry(w.miss);
     for (const b of choices) b.onclick = () => perform(async () => {
       if (current().work?.step !== "listen") return;
+      const reading=!!current().work.read;
       stopSpeech();
       const n = +b.dataset.pick;
       await save(s => {
@@ -461,11 +497,16 @@ const EnglishTutor = (() => {
         if (!s.work.read) plan.record(s,i,"listen",mark,s.work.issue || (s.work.miss ? "meaning" : ""),false,plan.day(),{aid:s.work.aid,unheard:!text.dataset.played});
         s.work = {i,step:"phrase",help:false,miss:0};
       });
-      if (n) return retry(n);
+      if (n) {
+        point?.retry();
+        return retry(n);
+      }
+      if (reading) point?.result("unheard","choice");
       voice(i,true);
     },b);
   }
   function choose(tab,selected = recommend().i) {
+    endRun();
     const talk = tab === "talk";
     page(tab,talk ? "Luyện giao tiếp" : "Phòng luyện phát âm",`
       <p>${talk ? "Em chọn một câu chuyện để tập nói liên tục hoặc luyện nhanh hai lượt." :
@@ -499,6 +540,7 @@ const EnglishTutor = (() => {
     on("tRole",() => beginRole(index()));
   }
   function conversation(i) {
+    begin(i,"dialogue",!!current().dialogues?.[i]);
     page("talk",lessonTitle(i),'<div id="tConversation"></div>');
     const back = () => choose("talk",i);
     function done(summary,followUp) {
@@ -519,9 +561,10 @@ const EnglishTutor = (() => {
       on("tdBack",back);
       on("tdReport",report);
     }
-    mic = mountTutorConversation({grade,i,current,save,button,readTask,sound,progress,coachPanel,coach,on,done,back});
+    mic = mountTutorConversation({grade,i,metrics,current,save,button,readTask,sound,progress,coachPanel,coach,on,done,back});
   }
   function practice(i) {
+    begin(i,"quick",!!current().practice?.[i]);
     chat(i,current().practice?.[i]?.step || "talk",false);
   }
   async function beginRole(i,replace = false) {
@@ -540,15 +583,24 @@ const EnglishTutor = (() => {
       const variant = last ? 1-last.variant : Math.floor(Math.random()*2);
       s.role = {i,step:"ask",variant};
     });
+    begin(i,"role",!!previous && !replace);
     chat(i,current().role.step,false);
   }
   async function beginTransfer(i) {
-    let attempt;
-    await save(s => { attempt = plan.beginCheck(s,i); });
+    let attempt,due;
+    await save(s => {
+      due=plan.checks(s)[i]?.due;
+      attempt = plan.beginCheck(s,i);
+    });
     if (!attempt) return today();
+    begin(i,"transfer",attempt.reopened);
+    metrics?.step("transfer").transfer(due,attempt);
     chat(i,"transfer",false,{attempt});
   }
-  function voice(i,daily,index = 0,hidden = false,draft = {}) {
+  function voice(i,daily,index = 0,hidden = false,draft) {
+    if (!draft && !daily) begin(i,"voice");
+    draft ??= {};
+    const point=metrics?.step("voice",daily ? 2 : 1);
     const a = activity(grade,i), parts = a.phrases;
     const [en,vi] = parts[index];
     const last = index === parts.length - 1;
@@ -596,7 +648,9 @@ const EnglishTutor = (() => {
         }
         if (daily) s.work = {i,step:"talk",help:false,miss:0};
       });
+      if (mark==null) point?.result("skipped");
       if (daily) return chat(i,"talk",true);
+      point?.finish();
       page("voice","Đã ghi nhận lượt tập nói",`<p>${mark === 2 ? "Lần tới thử nói cả câu mà không nhìn mẫu nhé." : "Nghe từng cụm chậm hơn rồi nối lại thành câu nhé."}</p>
         <div class="t-row">${button("againVoice","Luyện lại")}${button("tryTalk","Trò chuyện cùng chủ đề",true)}</div>`);
       on("againVoice",() => voice(i,false));
@@ -609,6 +663,8 @@ const EnglishTutor = (() => {
   function chat(i,kind,daily,{attempt,extra} = {}) {
     const apply = kind === "use", asking = kind === "ask", checking = kind === "verify";
     const role = asking || checking, delayed = kind === "transfer";
+    if (extra) begin(i,"extra");
+    const point=metrics?.step(kind,(daily ? 3 : 1)+(apply || checking ? 1 : 0));
     const s = current(), variant = role ? s.role.variant : attempt?.variant;
     const turn = extra || TutorGuides.turn(grade,i,kind,variant);
     const {prompt} = turn, {level,issue:history,observed} = support(kind);
@@ -759,7 +815,7 @@ const EnglishTutor = (() => {
     on("tRight",() => judge(true));
     on("tWrong",() => judge(false));
     const trySpeaking = () => young() && !$("tTools").open ? self.focus() : input.focus();
-    const help = mountTutorGuide({grade,i,kind,turn,on,button,sound,orderChoices,history,readTask,
+    const help = mountTutorGuide({grade,i,kind,turn,on,button,sound,orderChoices,history,readTask,point,
       remember:(n,why) => { resetReply(); return remember(n,why); },
       focus:trySpeaking,
     });
@@ -771,9 +827,11 @@ const EnglishTutor = (() => {
     async function finishTurn(mark,trial,ai = false,followUp) {
       if (mark === 2 && trial.aid) mark = 1;
       const adult = !ai && !!$("tAdult")?.checked;
-      let recorded;
+      let recorded,scheduled;
       await save(st => {
+        const initial=point && (apply || checking) && !plan.checks(st)[i];
         recorded = plan.record(st,i,kind,mark,trial.issue,ai,plan.day(),{...attempt,variant,aid:trial.aid,adult});
+        if (initial) scheduled=st.checks[i].due;
         if (role) {
           if (asking) st.role = {i,step:"verify",variant};
           else delete st.role;
@@ -788,9 +846,12 @@ const EnglishTutor = (() => {
       if (delayed && !recorded) return today();
       if (asking) return chat(i,"verify",false);
       if (kind === "talk") return chat(i,"use",daily);
+      if (scheduled) point.scheduled(scheduled);
+      point?.finish();
       complete(i,kind,mark,followUp);
     }
     function retry() {
+      point?.retry();
       retrying = true;
       resetReply();
       help.hide();
@@ -879,6 +940,7 @@ const EnglishTutor = (() => {
           showReply();
         },result);
       } catch (error) {
+        if (valid() && !controller.signal.aborted) point?.error("feedback");
         if (valid()) result.textContent = (controller.signal.aborted ? "Đã dừng nhận xét." : error.message) +
           " Em có thể tự đối chiếu hoặc thử gửi lại.";
       } finally {
@@ -928,6 +990,7 @@ const EnglishTutor = (() => {
     return delta === 1 ? "Ôn ngày mai" : "Ôn sau " + delta + " ngày";
   }
   function book() {
+    endRun();
     const s = current(), keys = plan.cards(s), due = plan.due(s);
     const options = lessons[grade].map((_,i)=> s.cards[i] ? "" :
       `<option value="${i}">${i+1}. ${esc(activity(grade,i).clue[0])}</option>`).join("");
@@ -955,6 +1018,8 @@ const EnglishTutor = (() => {
   }
   function review(keys,daily,index=0) {
     const i = keys[index], a = activity(grade,i);
+    begin(i,"review");
+    const point=metrics?.step("recall");
     const last = index === keys.length-1;
     page(daily ? "today" : "book","Ôn trước khi xem nghĩa",`
       ${progress(index+1,keys.length)}<p>${young() ? "Con nghe rồi nói xem từ này có nghĩa gì nhé." :
@@ -977,6 +1042,7 @@ const EnglishTutor = (() => {
     on("tJump",start);
     async function answerCard(ok) {
       await save(st => plan.record(st,i,"recall",ok ? 2 : 0,ok ? "" : "words"));
+      point?.finish();
       $("tAnswer").hidden = true;
       if ($("tJump")) $("tJump").hidden = true;
       $("tReviewDone").innerHTML = `<p>${when(current().cards[i].due)}</p>${button("tMore",!last ? "Cụm tiếp theo" : daily ? "Bắt đầu bài học" : "Về sổ tay",true)}`;
@@ -988,6 +1054,8 @@ const EnglishTutor = (() => {
   }
   // A short practice from the map must never replace a daily lesson in progress.
   function listenPractice(i) {
+    begin(i,"listening");
+    const point=metrics?.step("listen");
     const a=activity(grade,i);
     page("report",lessonTitle(i),`<p class="t-kicker">Luyện nghe riêng · Nghe rồi chọn một đáp án.</p>
       ${listeningTask(a)}
@@ -995,7 +1063,11 @@ const EnglishTutor = (() => {
       ${button("tMapBack","Về bản đồ năng lực")}`);
     const script=document.querySelector("[data-transcript]"), result=$("tResult");
     let helped=false, recorded=false;
-    script.ontoggle=()=>{ if (script.open) helped=true; };
+    script.ontoggle=()=>{
+      if (!script.open) return;
+      helped=true;
+      if (!script.dataset.failed) point?.help("clue");
+    };
     script.addEventListener("unavailable",()=>perform(async()=>{
       await save(st=>plan.device(st,i,"listen"));
       $("tReadNote").hidden=false;
@@ -1013,6 +1085,11 @@ const EnglishTutor = (() => {
       if (!recorded && played) {
         await save(st=>plan.record(st,i,"listen",n ? 0 : helped || script.open ? 1 : 2,n ? "meaning" : ""));
         recorded=true;
+      }
+      if (n) point?.retry();
+      else {
+        if (!recorded) point?.result("unheard","choice");
+        point?.finish();
       }
       helped=true;
       for (const btn of buttons) {
@@ -1037,10 +1114,11 @@ const EnglishTutor = (() => {
     if (a.key==="ask") return beginRole(a.i);
     if (a.key==="transfer") return a.due ? beginTransfer(a.i) : mission(a.id);
     const w=current().work;
-    if (w?.step==="listen" && w.i===a.i) return listenStep(a.i);
+    if (w?.step==="listen" && w.i===a.i) return start();
     listenPractice(a.i);
   }
   function report(openSkill) {
+    endRun();
     const s = current(), r = plan.report(s), due = plan.due(s);
     const end = new Date(), start = new Date(end);
     start.setDate(end.getDate()-6);
@@ -1104,5 +1182,5 @@ const EnglishTutor = (() => {
       on("tRedo",async () => { await save(st => { st.base = []; }); diagnostic(); });
     });
   }
-  return { invite, open, pause, leave };
+  return { invite, open, pause, leave(){ endRun();leave(); },get point(){return metrics?.current;} };
 })();

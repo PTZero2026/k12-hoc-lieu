@@ -1,7 +1,7 @@
 "use strict";
 
 // Mounted inside one conversation turn. No transcript or answer is kept here.
-function mountTutorGuide({grade,i,kind,turn,on,button,sound,orderChoices,remember,focus,history,readTask}) {
+function mountTutorGuide({grade,i,kind,turn,on,button,sound,orderChoices,remember,focus,history,readTask,point}) {
   const guide = TutorGuides.get(grade,i);
   const {cue,start} = TutorGuides.hints(grade,i,kind,turn);
   const area = document.getElementById("tHelp");
@@ -35,6 +35,7 @@ function mountTutorGuide({grade,i,kind,turn,on,button,sound,orderChoices,remembe
   async function hints(level) {
     stopSpeech();
     await remember(level,level === 1 ? "" : "fluency");
+    point?.help(["hint","opener","model"][level-1]);
     const example = level === 3;
     const title = level === 1 ? "Gợi ý về nội dung" : example ? "Một cách nói" :
       start.startsWith("…") ? "Con thêm một từ trước lời nhờ nhé" :
@@ -62,6 +63,7 @@ function mountTutorGuide({grade,i,kind,turn,on,button,sound,orderChoices,remembe
   async function probe(index = 0) {
     stopSpeech();
     await remember(1,"");
+    point?.help("probe");
     const item = guide.probes[index];
     const clip = index ? turn.situation : guide.clip;
     const title = young ? (index ? "2 / 2 · Thử đoán nhé" : "1 / 2 · Nghe và chạm") :
@@ -80,6 +82,7 @@ function mountTutorGuide({grade,i,kind,turn,on,button,sound,orderChoices,remembe
     stopSpeech();
     const item = guide.probes[index];
     if (!ok) await remember(1,index ? "reason" : "meaning");
+    point?.checked("probe",ok);
     if (index && isClock && !ok) return clock();
     if (!index && ok) return probe(1);
     show(label(young ? (ok ? "Con chọn đúng rồi!" : "Cùng Cú xem lại nhé") :
