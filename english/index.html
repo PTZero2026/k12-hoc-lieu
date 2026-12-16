@@ -10,6 +10,7 @@
     <title>English Studio · Nghe và nói</title>
     <link rel="stylesheet" href="../assets/photo-input.css">
     <link rel="stylesheet" href="../assets/extra-practice.css">
+    <link rel="stylesheet" href="../assets/lesson-stage/stage.css">
     <link rel="stylesheet" href="tutor.css">
     <link rel="stylesheet" href="tutor-map.css">
     <link rel="stylesheet" href="../assets/analytics.css">
@@ -964,6 +965,8 @@
     <script src="curriculum.js"></script>
     <script src="situations.js"></script>
     <script src="../assets/extra-practice.js"></script>
+    <script src="../assets/lesson-stage/course.js"></script>
+    <script src="../assets/lesson-stage/stage.js"></script>
     <script src="../assets/family.js"></script>
     <script src="../assets/analytics-events.js"></script>
     <script src="../assets/analytics.js"></script>
@@ -2600,6 +2603,13 @@
           });
         }
         K12UI.outline($("app"), gradeName(g), groups, "bài đã luyện");
+        const walkthrough = K12Stage.button(K12Course.english(lessons[g][i][0], g < 3, a), () => {
+          if (recorder || waitingMic) return false;
+          stopSpeech();
+          $("player")?.pause();
+        }, pic);
+        walkthrough.dataset.sound = "";
+        $("transcript").before(walkthrough);
         mountListeningPractice(a, d);
         $("transcript").querySelector("summary").onclick = () => {
           if (!$("transcript").open) studio?.current?.help("clue");

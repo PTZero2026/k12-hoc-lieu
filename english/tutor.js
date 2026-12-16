@@ -621,6 +621,16 @@ const EnglishTutor = (() => {
         <div class="t-row">${button("tVoiceOk",young() ? "Con tự nói được" : "Em tự nói được",true)}${button("tVoiceHelp","Còn cần mẫu")}</div>
         ${daily ? button("tSkip","Bỏ qua để trò chuyện") : ""}</div>`);
     attachMic(en);
+    $("tScript").closest(".t-bubble").after(K12Stage.button(
+      K12Course.english(lessons[grade][i][0], young(), a), () => {
+        if (mic?.playing()) {
+          $("tNotice").textContent = "Em dừng thu trước khi mở phần học từng bước nhé.";
+          return false;
+        }
+        mic?.silence();
+        stopSpeech();
+      }, pic
+    ));
     coach(i,"voice",TutorGuides.turn(grade,i,"talk"),(n,issue)=>save(st=>{
       plan.noteHelp(st,i,"voice",issue);
       const point = daily ? st.work : draft;

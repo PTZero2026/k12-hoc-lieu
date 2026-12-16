@@ -485,7 +485,14 @@ function lesson(g, n, c) {
   });
 
   if (!project) quiz(g, n, c);
-  if (guide) bindTeachingPanel(guide);
+  if (guide) {
+    bindTeachingPanel(guide);
+    const example = c.stageExamples?.[n - 1];
+    if (example) $("#topic-example").before(K12Stage.button(
+      K12Course.compare("cs", l.title, g <= 2, example, l.question, l.selfCheck || l.example, c.stageFigures?.[n]),
+      stopReading
+    ));
+  }
   workspace(g, n, l);
   $("#prediction").value = r.prediction || "";
   $("#reflection").value = r.reflection || "";
@@ -587,6 +594,8 @@ function after(g, n, l) {
     hint.textContent = $("#feedback").textContent;
     review.append(hint);
   }
+  if (n === 35 && r.done)
+    review.append(K12Stage.button(K12Course.reflect(l, g <= 2), stopReading));
   $("#after").innerHTML = r.done
     ? '<section class="panel done"><h2>' +
       (n > 25 ? "Đã ghi nhận sản phẩm" : "Đã hoàn thành bài luyện") +

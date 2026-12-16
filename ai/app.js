@@ -331,6 +331,12 @@
       scenario.append(node("p","Con có thể chỉ tay hoặc nói. Người lớn đọc cùng con.","directions"));
     }
     if (item.tool) panel.append(workshopGuide(item));
+    const walkthrough = K12Stage.button(K12Course.compare("ai", item.title, young,
+      aiStageExamples[key], item.task || item.brief, help.check), () => {
+      if (canRead) speechSynthesis.cancel();
+      panel.querySelector("audio")?.pause();
+    });
+    if (!help.replyFirst) panel.append(walkthrough);
     const starting = node("details","","task-guide");
     starting.append(node("summary",young ? "Cùng làm thử" : "Gợi ý cách bắt đầu"),node("p",help.start));
     if (young && canRead)
@@ -455,6 +461,7 @@
           question.focus();
         });
         panel.append(task, practice, reveal, review);
+        review.append(walkthrough);
       }
       const quiz = review || scenario;
       quiz.append(question);
