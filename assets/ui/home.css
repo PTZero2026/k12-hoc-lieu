@@ -1,0 +1,73 @@
+#mon-hoc .intro { padding: 24px 0 16px; }
+.intro p { margin-top: 3px; font-size: 1rem; }
+.guide-links, .course-guides { font-size: .87rem; }
+body:has(#hoc-thu:target) #try-link,
+body:not(:has(#hoc-thu:target)) .desk-bar a[href="#mon-hoc"] {
+  background: var(--lime);
+  border-color: var(--ink);
+  box-shadow: 1px 1.5px var(--ink);
+}
+.family-bar {
+  background: var(--surface);
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--round);
+  gap: 8px 16px;
+}
+.family-bar label { font: 700 .86rem/1.4 var(--mono); }
+.family-bar :is(select,button) { min-height: 40px; padding: 6px 10px; background: var(--sheet); }
+.family-bar button { font-weight: 600; font-size: .92rem; }
+.family-bar button:hover { border-color: var(--ink); }
+#family-tutor { margin-left: auto; font-weight: 650; }
+.courses { gap: 14px; }
+.course-unit {
+  border: 1px solid var(--dark-line);
+  border-radius: var(--round);
+  box-shadow: var(--pop);
+  background: var(--surface);
+}
+.course.english { --card: var(--apricot); }
+.course.computing { --card: #dfeace; }
+.course.ai { --card: var(--lilac); }
+.course-unit .course {
+  border-radius: 11px 11px 0 0;
+  border: 0;
+  border-bottom: 1px solid var(--dark-line);
+  box-shadow: none;
+}
+.course-copy { display: flex; flex-direction: column; align-self: stretch; padding: 18px 0 18px 18px; }
+.course .studio { letter-spacing: .03em; font-size: .71rem; }
+.course h2 { font-size: clamp(1.16rem,1.5vw,1.36rem); margin: 6px 0; }
+.course .blurb { font-size: .94rem; margin-bottom: auto; line-height: 1.4; }
+.course .enter { font-size: .81rem; padding: 8px 11px; min-height: 39px; }
+.course-guides { margin: 0; gap: 0 12px; }
+.course-guides a { font-weight: 550; text-decoration-color: #b8ac98; }
+.course-art { transition: transform var(--enter); }
+.course:hover .course-art { transform: translateY(-3px); }
+.course.ai .course-art { max-height: 132px; }
+.family-panel { margin-top: 8px; padding: 4px 16px; }
+.family-panel > summary { font: 700 .91rem/1.4 var(--mono); }
+.lab-heading { margin-top: 24px; }
+.lab-heading h2 { font-size: 1.4rem; }
+.switcher { background: var(--surface); }
+.switcher button[aria-pressed=true] { background: var(--lime); }
+.switcher button { font-size: .83rem; }
+.step-counter { background: var(--lilac); display: inline-block; padding: 4px 8px; border-radius: 6px; }
+.canvas-head h3 { font-size: 1rem; }
+.canvas-head .replay { font-size: .78rem; padding: 6px 10px; min-height: 34px; }
+#scene { animation: page-in var(--enter); }
+@media (max-width: 650px) {
+  .guide-links { font-size: .81rem; gap: 0 12px; }
+  #mon-hoc .intro { padding: 16px 0 10px; }
+  .family-bar { padding: 10px; }
+  .family-bar label { width: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .family-bar select { flex: 1; min-width: 0; }
+  .family-bar button { width: 100%; }
+  .course-copy { padding: 13px 0 13px 14px; }
+  .course .blurb { font-size: .87rem; }
+  .course .enter { font-size: .79rem; }
+  .course-guides { font-size: .8rem; }
+  .switcher button { font-size: .75rem; padding-inline: 7px; }
+  body .desk-bar .help summary { font-size: 0; padding: 8px; gap: 0; }
+  .desk-bar .help summary::before { display: grid; }
+}

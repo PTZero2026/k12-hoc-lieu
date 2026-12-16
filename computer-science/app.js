@@ -75,6 +75,7 @@ function patch(g, n, changes) {
   if (new Date(days.at(-1)).toDateString() !== new Date(now).toDateString()) days.push(now);
   save(key, { ...previous, ...changes, studyDays: days, updated: now,
     ...((changes.checkedCorrect === true || (changes.done === true && changes.checkedCorrect === undefined)) && {achieved: now}) });
+  if (changes.done !== undefined && changes.done !== previous.done) refreshOutline?.();
 }
 function remember(g, n) {
   const p = prefs(),
@@ -394,6 +395,7 @@ function bindTeachingPanel(guide) {
   if (listen) listen.onclick = () =>
     readQuestion([guide.example, guide.question, ...choices.map(button => button.textContent), feedback.textContent].join(" "));
 }
+let refreshOutline;
 function lesson(g, n, c) {
   const l = c.lessons[n - 1],
     u = unitOf(n),
@@ -416,6 +418,9 @@ function lesson(g, n, c) {
     <div class="lesson-stages" role="group" aria-label="Các bước của tiết học">
       ${stages.map((s, i) => `<button type="button" data-stage="${i}" aria-controls="stage-${i}"><b>${i + 1}</b> ${s}</button>`).join("")}
     </div>
+    ${g === 8 && [1, 2, 5].includes(n)
+      ? `<request-lesson data-lesson="${n}" data-question="${esc(l.question)}"></request-lesson>`
+      : ""}
     <div class="layout lesson-body${g <= 2 ? " early" : ""}"><div class="stack">
       <section class="panel lesson-start" id="stage-0">
         <div class="prediction-heading"><img src="art/topic-${u - 1}.png" width="56" height="49" alt="">
@@ -463,6 +468,22 @@ function lesson(g, n, c) {
         <div class="actions">${n > bounds(u)[0] ? link(url(g, n - 1), "← Tiết " + (n - 1)) : ""}${link(topicUrl(g, u), "Danh sách tiết")}</div>
       </div></aside></div>`;
 
+  const groups = c.modules.map((name, index) => {
+    const [first, last] = bounds(index + 1);
+    const items = c.lessons.slice(first - 1, last).map(({ title }, offset) => ({
+      title,
+      href: url(g, first + offset),
+      current: first + offset === n,
+      completed: () => record(g, first + offset).done,
+    }));
+    return { name, items };
+  });
+  refreshOutline = K12UI.outline(main, names[g] + " · Tin học", groups, "tiết đã xong");
+  const demo = $("request-lesson");
+  if (demo) import("./request/main.js").catch(() => {
+    demo.textContent = "Chưa tải được mô hình 3D. " + l.example;
+  });
+
   if (!project) quiz(g, n, c);
   if (guide) bindTeachingPanel(guide);
   workspace(g, n, l);
@@ -479,6 +500,7 @@ function lesson(g, n, c) {
 
   function show(stage, focus) {
     if (focus) stopReading();
+    if (demo) demo.hidden = stage !== 0;
     $$(".lesson-stages button").forEach((b, i) => {
       if (i === stage) b.setAttribute("aria-current", "step");
       else b.removeAttribute("aria-current");
@@ -1521,7 +1543,6 @@ async function render() {
   $("#profile-open .avatar").textContent = child?.avatar || "☺";
   $("#home-link").href = url(g);
   $("#book-link").href = "#so-tay/" + g;
-  $(".brand").href = url(g);
   for (const [sel, isCurrent] of [
     ["#book-link", !!book],
     ["#home-link", !book],
@@ -1534,6 +1555,7 @@ async function render() {
   try {
     const c = await loadGrade(g);
     if (token !== renderId) return;
+    refreshOutline = null;
     remember(g, isLesson ? n : 0);
     document.title =
       (book

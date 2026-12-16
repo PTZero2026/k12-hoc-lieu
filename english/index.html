@@ -930,10 +930,15 @@
         }
       }
     </style>
+    <link rel="stylesheet" href="../assets/ui/system.css">
+    <link rel="stylesheet" href="desk.css">
   </head>
   <body>
     <header>
-      <div class="bar">
+      <div class="bar desk-bar">
+        <a class="desk-logo" href="../index.html" aria-label="VNEST K12 · Trang chủ">
+          <img src="../assets/home/book.png" alt="">VNEST <b>K12</b>
+        </a>
         <button id="home" class="brand" aria-label="English Studio · Trang chủ">
           <span class="brandmark" id="brandIcon"></span>English Studio</button
         ><button class="person" id="profiles" hidden></button>
@@ -955,6 +960,7 @@
       </div>
       <div id="modalBody"></div>
     </dialog>
+    <script src="../assets/ui/outline.js"></script>
     <script src="curriculum.js"></script>
     <script src="situations.js"></script>
     <script src="../assets/extra-practice.js"></script>
@@ -2579,6 +2585,21 @@
           "</details>" +
           adultNotes(g, i) +
           "</section>";
+        const groups = [];
+        const unitSize = 6;
+        for (let start = 0; start < lessons[g].length; start += unitSize) {
+          const rows = lessons[g].slice(start, start + unitSize);
+          groups.push({
+            name: "Bài " + (start + 1) + " – " + (start + rows.length),
+            items: rows.map(([title], offset) => ({
+              title,
+              current: start + offset === i,
+              resume: g + "-" + (start + offset),
+              completed: () => profile.history[lessonKey(g, start + offset)]?.length > 0,
+            })),
+          });
+        }
+        K12UI.outline($("app"), gradeName(g), groups, "bài đã luyện");
         mountListeningPractice(a, d);
         $("transcript").querySelector("summary").onclick = () => {
           if (!$("transcript").open) studio?.current?.help("clue");

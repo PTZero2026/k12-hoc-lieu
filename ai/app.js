@@ -274,6 +274,27 @@
     return {section,sync};
   }
 
+  function lessonOutline(key) {
+    if (key.startsWith("workshop.")) {
+      const items = Object.entries(aiWorkshops).map(([id, item]) => ({
+        title: item.title,
+        href: workshopRoute + "/" + id,
+        current: key === "workshop." + id,
+        completed: () => records["workshop." + id]?.done,
+      }));
+      return K12UI.outline(view, "Ngoại khóa AI", [{ name: "Chuyên đề", items }], "chuyên đề");
+    }
+    const g = Number(key.split(".")[0]);
+    const course = aiCourse[g];
+    const items = [...course.lessons, course.project].map((lesson, i) => ({
+      title: lesson.title,
+      href: route(g, i + 1),
+      current: key === g + "." + (i + 1),
+      completed: () => records[g + "." + (i + 1)]?.done,
+    }));
+    return K12UI.outline(view, gradeName(g) + " · AI", [{ name: course.theme, items }]);
+  }
+
   function lessonView({key,item,section,backTitle,backHref,nextTitle,nextHref,shift,young,isProject}) {
     const help = aiPractice[key];
     const learner = young ? "Con" : "Em";
@@ -283,12 +304,31 @@
     const actions = node("div","","card-actions");
     const record = () => records[key] || {};
     view.append(link("← " + backTitle,backHref,"back"),panel);
-    panel.append(node("p",section,"kicker"), title,
-      node("p",isProject ? item.brief : item.idea));
-    if (aiPracticeMaterials[key]) panel.append(node("p",aiPracticeMaterials[key],"material"));
+    panel.append(node("p",section,"kicker"), title);
+    const steps = node("div", "", "ai-steps");
+    steps.setAttribute("role", "group");
+    steps.setAttribute("aria-label", "Tiến trình bài học");
+    const labels = isProject ? ["Tự kiểm", "Xác nhận", "Đã xong"] :
+      help.replyFirst ? ["Lời nhắn", "Kiểm tra", "Đã xong"] : ["Chọn đáp án", "Thực hành", "Đã xong"];
+    labels.forEach((label, i) => {
+      const step = node("span", label);
+      step.prepend(node("b", String(i + 1)));
+      steps.append(step);
+    });
+    panel.append(steps);
+    const split = !isProject && !item.tool && !help.replyFirst;
+    const scenario = split ? node("section", "", "scenario") : panel;
+    const exercise = split ? node("aside", "", "exercise") : panel;
+    if (split) {
+      const columns = node("div", "", "ai-activity");
+      columns.append(scenario, exercise);
+      panel.append(columns);
+    }
+    scenario.append(node("p",isProject ? item.brief : item.idea));
+    if (aiPracticeMaterials[key]) scenario.append(node("p",aiPracticeMaterials[key],"material"));
     if (young) {
       panel.classList.add("young");
-      panel.append(node("p","Con có thể chỉ tay hoặc nói. Người lớn đọc cùng con.","directions"));
+      scenario.append(node("p","Con có thể chỉ tay hoặc nói. Người lớn đọc cùng con.","directions"));
     }
     if (item.tool) panel.append(workshopGuide(item));
     const starting = node("details","","task-guide");
@@ -337,6 +377,14 @@
     let reveal, review;
     function refresh() {
       const r = record();
+      const started = help.replyFirst ? r.passed || reveal?.hidden : ready(r);
+      const active = r.done ? 2 : started ? 1 : 0;
+      Array.from(steps.children).forEach((step, i) => {
+        if (i === active) step.setAttribute("aria-current", "step");
+        else step.removeAttribute("aria-current");
+        step.firstChild.textContent = i < active ? "✓" : String(i + 1);
+      });
+      refreshOutline();
       finish.hidden = !!r.done;
       finish.disabled = !ready(r);
       next.hidden = !r.done;
@@ -408,19 +456,21 @@
         });
         panel.append(task, practice, reveal, review);
       }
-      const quiz = review || panel;
+      const quiz = review || scenario;
       quiz.append(question);
       if (young && canRead) quiz.append(button("Nghe câu hỏi và các lựa chọn", () =>
         readAloud([item.idea, item.question, ...Array.from(choices.children, el => el.textContent),info.textContent].join(". "))));
       quiz.append(choices, info);
-      if (!review) panel.append(task, worksheet ? worksheet.section : practice);
-      panel.append(check);
+      if (!review) exercise.append(task, worksheet ? worksheet.section : practice);
+      exercise.append(check);
     }
     if (record().done) info.textContent = completion;
     else if (record().passed) info.textContent = learner + " đã chọn đúng. " + item.reason;
     refreshOpenLesson = refresh;
     actions.append(finish,next);
-    panel.append(remaining,actions,extra);
+    exercise.append(remaining,actions);
+    panel.append(extra);
+    const refreshOutline = lessonOutline(key);
     refresh();
     update(key, r => ({...r,opened:Date.now()}));
   }
@@ -438,6 +488,7 @@
     refreshOpenLesson = null;
     view.replaceChildren();
     if (extra) {
+      byId("ai-home").href = workshopRoute;
       const id = extra[1], item = Object.hasOwn(aiWorkshops,id) && aiWorkshops[id];
       byId("grade-track").href = route(defaultGrade);
       byId("guide-link").href = "guide.html?lop=ngoai-khoa";
@@ -452,6 +503,7 @@
     const valid = match && Number(match[1]) < aiCourse.length;
     const g = valid ? Number(match[1]) : defaultGrade, n = valid && Number(match[2]);
     gradeSelect.value = g;
+    byId("ai-home").href = route(g);
     defaultGrade = g;
     byId("grade-track").href = route(g);
     byId("guide-link").href = "guide.html?lop=" + g;

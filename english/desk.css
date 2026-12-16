@@ -1,0 +1,40 @@
+body { --accent: var(--apricot); }
+.desk-bar .person { min-height: 36px; max-width: min(35%,240px); }
+.desk-bar .person img { width: 24px; height: 24px; }
+#app .hero { background: var(--apricot); border-color: var(--ink); box-shadow: var(--pop); }
+#app .hero .tag { background: var(--sheet); }
+#app .hero h1 { font-size: clamp(1.4rem,2.8vw,2rem); }
+#app .card { border-radius: var(--round); }
+#app .tiles .card { background: var(--surface); }
+#app .tiles button:hover { background: var(--apricot); }
+#app .practice { border-top: 1px solid var(--line); padding: clamp(14px,2vw,28px); }
+#app .topline { margin: 0 0 10px; }
+#app .topline button { font: 650 .82rem/1.4 var(--mono); color: var(--ink); min-height: 38px; padding: 6px 10px; }
+#app .topline #choose { border-radius: 7px; background: var(--sheet); border-color: var(--dark-line); box-shadow: var(--pop); }
+#lessonTitle { font-size: clamp(1.3rem,2vw,1.7rem); margin-block: 8px; }
+#lessonTitle:focus, #app #prompt:focus { outline: none; }
+#app .stepbar { background: var(--paper); }
+#app .stepbar .past { color: #315d23; }
+#app .lesson-cue { padding: clamp(12px,1.55vw,22px); background: #fbe6d0; border-radius: var(--round); }
+#app .lesson-cue .instruction { font-size: 1.14rem; line-height: 1.52; }
+#micStatus { margin-top: 9px; }
+#app #mic.recording { color: white; background: #8c3537; }
+#app .lesson-layout button:not(.subtle,.primary) { border-radius: 9px; background: var(--sheet); }
+#app .lesson-layout .choice { transition: transform var(--press), box-shadow var(--press); }
+#app .lesson-layout .choice:hover { box-shadow: var(--pop); border-color: var(--ink); }
+#app .lesson-layout .choice.miss { background: var(--rose); }
+#app .lesson-layout .choice:active { transform: translateY(2px); box-shadow: none; }
+#app .lesson-layout .lesson-response { padding-left: 0; border-left: none; }
+#app .lesson-layout { gap: var(--gutter); }
+#app .practice summary { font-weight: 650; }
+@media (max-width: 650px) {
+  #app .lesson-cue #hear { font-size: .78rem; padding: 8px 5px; }
+  #app .lesson-cue #hear svg { width: 17px; margin-right: 4px; }
+  .desk-bar #home { padding-inline: 5px; }
+  .desk-bar .person { flex: 1; min-width: 60px; justify-content: center; }
+  .desk-bar .person :is(img,svg) { display: none; }
+}
+@media (max-width: 360px) {
+  #app .lesson-cue { padding: 10px; }
+  #app .lesson-cue .actions button { padding-inline: 8px; }
+}
