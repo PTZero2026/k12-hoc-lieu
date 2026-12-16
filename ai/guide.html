@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="../assets/home/home.css">
   <link rel="stylesheet" href="style.css">
   <script defer src="curriculum.js"></script>
+  <script defer src="workshops.js"></script>
   <script defer src="practice.js"></script>
   <script defer src="guide.js"></script>
 </head>
@@ -19,18 +20,18 @@
   <main class="wrap guide">
     <header><p class="kicker">VNEST K12 · Sổ tay giáo viên và gia đình</p>
       <h1>Sử dụng AI hiệu quả và an toàn</h1>
-      <p>Mẫu giáo đến lớp 12 · 4 bài tình huống và 1 dự án cho mỗi khối.</p>
+      <p>Mỗi khối có 4 bài tình huống và 1 dự án. Phần ngoại khóa có 15 chuyên đề tự chọn.</p>
     </header>
     <div class="tools no-print">
       <label>Chọn nội dung <select id="filter"><option value="all">Toàn bộ giáo trình</option></select></label>
       <button class="ai-button" id="print" type="button">In hoặc lưu PDF</button>
       <a href="../docs/Phieu-hoc-thu.html">Phiếu quan sát học thử ba môn</a>
-      <a href="../docs/Giao-trinh-Su-dung-AI-an-toan-K12.pdf" download>Tải PDF bài chính của 13 khối</a>
+      <a href="../docs/Giao-trinh-Su-dung-AI-an-toan-K12.pdf" download>Tải giáo trình và ngoại khóa (PDF)</a>
       <a href="index.html#ngoai-khoa">Ngoại khóa · Thực hành công cụ AI</a>
     </div>
     <section>
       <h2>Tổ chức một buổi học</h2>
-      <p>Mở tình huống, mời học sinh dự đoán trước khi chọn đáp án. Sau khi đọc lời giải, cho em làm hoạt động “Đến lượt em” trên giấy, bằng lời hoặc cùng bạn. Cuối buổi, yêu cầu em chỉ ra một quyết định mình tự đưa ra và căn cứ cho quyết định đó.</p>
+      <p>Đọc tình huống và chờ học sinh trả lời bằng lời của mình trước khi đưa các lựa chọn. Hỏi “Điều gì khiến con nghĩ vậy?” hoặc “Em dựa vào chi tiết nào?”. Nếu học sinh còn lúng túng, cho xem một gợi ý rồi thử lại.</p>
       <ul>
         <li><strong>Mẫu giáo – lớp 2 · 10–15 phút gợi ý.</strong> Người lớn đọc và đóng vai máy. Dùng tranh, đồ chơi, động tác dừng. Chấp nhận câu trả lời bằng cách chỉ tay hoặc làm mẫu.</li>
         <li><strong>Lớp 3–5 · 20–25 phút.</strong> Làm mẫu một lần. Học sinh tự thử với một ví dụ mới rồi nói điều mình đã sửa.</li>
@@ -40,9 +41,10 @@
       <h3>Thực hành an toàn</h3>
       <p>Các ví dụ trên web là tình huống mô phỏng, dùng được cả khi dạy bằng giấy. Nếu giáo viên minh họa bằng công cụ thật, hãy kiểm tra điều kiện độ tuổi, quyền sử dụng và cài đặt dữ liệu của công cụ. Với trẻ nhỏ, người lớn vận hành và xem trước đầu ra. Dùng nhân vật hư cấu, dữ liệu tổng hợp hoặc tài liệu đã được phép chia sẻ.</p>
       <h3>Đánh giá qua sản phẩm</h3>
-      <p>Dự án của mỗi khối có ba tiêu chí quan sát được. Với từng tiêu chí, ghi “cần làm mẫu”, “làm được khi gợi ý” hoặc “tự làm và giải thích được”, kèm một bằng chứng từ sản phẩm. Cho em thử lại tiêu chí còn khó bằng ví dụ khác. Dấu hoàn thành trên web ghi nhận câu trả lời đúng và phần thực hành do học sinh hoặc người lớn xác nhận.</p>
+      <p>Mời học sinh trình bày sản phẩm rồi hỏi câu ở mục “Thử với ví dụ mới”. Chỉ đọc đề, giữ phần nhận xét để đối chiếu sau. Ghi lại câu trả lời đầu tiên và mức hỗ trợ cần dùng (tự làm, có gợi ý, cần làm mẫu). Nếu chưa nghe hoặc xem được bài làm, ghi “chưa rõ”.</p>
+      <p>Dấu “Đã xong” ghi nhận học sinh đã chọn đúng và tự xác nhận thực hành hoặc đã tự kiểm ba việc của dự án. Khi học lại, hãy thay dữ kiện và mời học sinh giải thích quyết định của mình.</p>
     </section>
-    <section><h2>Lộ trình theo khối</h2><ol id="contents"></ol></section>
+    <section><h2>Chọn bài dạy</h2><ol id="contents"></ol></section>
     <div id="sheets"></div>
   </main>
 </body>

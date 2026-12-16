@@ -36,7 +36,7 @@
 .practice-note { display:grid; gap:.45rem; margin:1rem 0; }
 .practice-note label { display:grid; gap:.35rem; font-weight:650; }
 .practice-note textarea { width:100%; max-width:72ch; resize:vertical; font:inherit; padding:.65rem; border:1px solid var(--dark-line); border-radius:6px; }
-.practice-note .material { white-space:pre-line; padding:.8rem; background:#f2eff9; }
+.in-lesson .unit > .material { white-space:pre-line; margin:.8rem 0; padding:.8rem; background:#f2eff9; }
 .worksheet-status { color:var(--muted); font-size:.9rem; }
 .worksheet-preview { display:grid; gap:.65rem; max-width:72ch; margin-top:1rem; padding:1rem; border:1px solid var(--line); border-radius:10px; background:#f8f6ff; overflow-wrap:anywhere; }
 .worksheet-preview h4 { font-size:1.2rem; margin:0; }
@@ -105,6 +105,10 @@
 .guide ol { padding-left:1.5rem; }
 .guide li { margin:.25rem 0; }
 .guide .sheet { margin-top:1.5rem; }
+.guide .material { white-space:pre-line; }
+.guide .transfer { margin:.75rem 0; padding:.65rem .9rem; border-left:3px solid #9382b6; background:#f4f0fc; }
+.guide .sheet + .sheet { border-top:1px solid var(--line); padding-top:1rem; }
+.guide .sheet ul { padding-left:1.35rem; }
 .guide h4 { margin:.8rem 0 .15rem; }
 .guide p+p { margin-top:.3rem; }
 @media (max-width:600px) {
@@ -119,16 +123,25 @@
   .card-actions { align-items:stretch; }
 }
 @media print {
-  @page { size:A4; margin:15mm 18mm; }
+  @page { size:A4; margin:14mm 17mm 16mm; }
+  @page { @bottom-right { content:"VNEST K12     /     " counter(page); font:9pt sans-serif; color:#655478; } }
   body { color:#171717; background:white; }
-  .guide { width:auto; max-width:none; font:10.5pt/1.34 "Segoe UI",sans-serif; padding:0; }
+  .guide { width:auto; max-width:none; font:10.5pt/1.3 "Segoe UI",sans-serif; padding:0; }
   .guide .no-print,.mast { display:none; }
-  .guide .unit { border:0; padding:0; margin:0; }
+  .guide .unit { border:0; padding:0; margin:0; background:white; }
+  .guide .sheet + .sheet { border:0; padding:0; }
+  .guide .transfer { margin:4pt 0; padding:4pt 7pt; }
+  .guide p,.guide li { max-width:none; }
+  .guide .unit h2 { font-size:17pt; margin:5pt 0; }
+  .guide h4 { margin:5pt 0 1pt; }
+  .guide .sheet ul,.guide .sheet ol { margin:3pt 0; }
+  .guide #contents { columns:2; column-gap:22pt; }
+  .guide #contents li { break-inside:avoid; }
   .guide .sheet { break-before:page; margin:0; }
   .guide .sheet article { break-inside:avoid; }
   .guide h1 { font-size:23pt; }
   .guide h2 { font-size:18pt; }
-  .guide h3 { margin-top:12pt; }
+  .guide h3 { margin:8pt 0 3pt; font-size:12pt; }
   .guide li { margin:.1rem 0; }
   .print-worksheet > :not(main),.print-worksheet main > :not(#workspace),
   .print-worksheet #workspace > :not(article),.print-worksheet article > :not(.worksheet),
