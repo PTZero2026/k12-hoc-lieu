@@ -144,7 +144,7 @@
   .guide h3 { margin:8pt 0 3pt; font-size:12pt; }
   .guide li { margin:.1rem 0; }
   .print-worksheet > :not(main),.print-worksheet main > :not(#workspace),
-  .print-worksheet #workspace > :not(article),.print-worksheet article > :not(.worksheet),
+  .print-worksheet .study-rail,.print-worksheet .study-page > :not(article),.print-worksheet article > :not(.worksheet),
   .print-worksheet .worksheet > :not(.worksheet-preview),.print-worksheet .worksheet-preview small { display:none; }
   .print-worksheet .ai-main,.print-worksheet #workspace,.print-worksheet .unit,.print-worksheet .worksheet,
   .print-worksheet .worksheet-preview { display:block; width:100%; max-width:none; margin:0; padding:0; background:white; border:0; }

@@ -1,0 +1,52 @@
+body { --accent: var(--lime); }
+body .desk-bar nav a { display: inline-flex; align-items: center; }
+body .desk-bar nav a span { font-size: 16px; }
+body .desk-bar .profile { min-width: 0; max-width: min(30vw,240px); }
+#who { text-overflow: ellipsis; overflow: hidden; white-space: nowrap; }
+.titlebar { margin: 24px 0 16px; }
+body .hero { background: #e0ebd2; border-color: var(--ink); box-shadow: var(--pop); }
+.hero .hero-info h2 { font-size: clamp(1.4rem,2.6vw,2.15rem); }
+.hero .kicker { background: var(--sheet); }
+.topics .topic:hover, .lesson-list .lesson-link:hover { border-color: var(--ink); box-shadow: var(--pop); }
+.topic h3 { font-size: 1rem; }
+.study-page .back { margin: 0; min-height: 30px; padding: 4px 0; font: 600 .82rem/1.4 var(--mono); color: var(--muted); }
+.study-page .lesson-heading {
+  display: flex;
+  align-items: center;
+  gap: 6px 12px;
+  flex-wrap: wrap;
+  padding: 8px 0 0;
+}
+.study-page .lesson-heading h1 { flex-basis: 100%; order: 1; font-size: clamp(1.25rem,2vw,1.7rem); margin: 0; }
+.study-page .sub { margin: 0; font-size: .86rem; color: var(--muted); }
+.study-page .lesson-body { gap: var(--gutter); }
+.study-page .panel { padding: clamp(14px,1.65vw,22px); }
+.study-page .panel h2 { font-size: 1.14rem; }
+.study-page .panel h3 { font-size: 1rem; }
+.study-page .lesson-start { border-top: 1px solid var(--line); }
+.study-page .prompt { font-size: 1.12rem; }
+.study-page .early .prompt { font-size: 1.26rem; }
+.study-page .lesson-body aside .panel { background: var(--surface); padding: 14px 16px; }
+.study-page aside .panel:last-child { background: var(--sky); }
+.study-page .panel summary { line-height: 1.45; }
+.study-page .teaching-panel { background: #eaf0df; }
+.study-page .option { border-radius: 8px; box-shadow: 0 1px 0 var(--edge); }
+.study-page .option[aria-pressed=true] { background: var(--lime); border-color: var(--ink); }
+.study-page .stack > section:not([hidden]) { animation: page-in var(--enter); }
+@media (min-width: 1000px) {
+  .study-page .lesson-body { grid-template-columns: minmax(0,1fr) clamp(235px,22vw,325px); }
+}
+@media (max-width: 999px) {
+  .study-page .lesson-body { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 700px) {
+  .desk-bar.top { flex-wrap: wrap; }
+  .desk-bar.top nav { order: 0; width: auto; padding: 0; }
+  .desk-bar.top nav a { justify-content: center; font-size: .74rem; padding: 5px; min-height: 35px; }
+  .desk-bar.top nav a span { display: none; }
+  .desk-bar.top .profile { flex: 1; max-width: 140px; padding: 4px 7px; }
+  .desk-bar .profile .avatar { width: 20px; height: 20px; }
+}
+@media (max-width: 370px) {
+  .desk-bar .profile .avatar, .desk-bar .profile span:last-child { display: none; }
+}
