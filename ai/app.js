@@ -21,7 +21,11 @@
   const canRead = !!(window.speechSynthesis && window.SpeechSynthesisUtterance);
   function readAloud(text) {
     speechSynthesis.cancel();
-    const voice = new SpeechSynthesisUtterance(text);
+    // Read the objects children count, but skip decorative icons next to labels.
+    const spoken = text.replace(/✏️/gu,"bút chì,").replace(/🍎/gu,"quả táo,")
+      .replace(/\d\uFE0F?\u20E3|\p{Extended_Pictographic}\uFE0F?/gu,"")
+      .replace(/,(?=[,.])|(?<=[.?!])\./g,"").replace(/\s+/g," ").trim();
+    const voice = new SpeechSynthesisUtterance(spoken);
     voice.lang = "vi-VN";
     voice.rate = 0.85;
     voice.onerror = event => {
@@ -81,8 +85,15 @@
     const keys = items.map((_, i) => g + "." + (i+1));
     const complete = keys.filter(key => records[key]?.done).length;
     panel.append(node("p", gradeName(g), "kicker"), title, node("p", course.goal));
-    if (g <= 2) panel.append(node("p","Người lớn đọc tình huống và lựa chọn cho bé. Bé có thể chỉ tay, trả lời miệng hoặc đóng vai.","directions"));
+    if (g <= 2) panel.append(node("p","Con có thể nghe người lớn đọc, chỉ vào hình hoặc nói câu trả lời.","directions"));
     panel.append(node("p", complete + "/" + items.length + " bài đã hoàn thành · " + course.lessons.length + " bài tình huống và 1 dự án", "progress"));
+    if (complete) panel.append(node("p", g <= 2 ? "Con đã tự đánh dấu bài làm xong. Con kể lại cho người lớn nghe nhé." :
+      "Dấu “Đã xong” ghi nhận em tự xác nhận phần thực hành. Em có thể mở lại bài để xem và sửa.", "directions"));
+    if (g <= 2 && canRead) {
+      panel.append(button("Nghe tên các bài", () => readAloud(
+        [course.goal, ...items.map((item,i) => (item === course.project ? "Dự án" : "Bài " + (i+1)) + ". " + item.title)].join(". ")
+      )));
+    }
     const plan = node("ol", "", "plan");
     items.forEach((item, i) => {
       const n = i+1, rec = records[g+"."+n], row = node("li"), a = link("",route(g,n));
@@ -265,6 +276,7 @@
 
   function lessonView({key,item,section,backTitle,backHref,nextTitle,nextHref,shift,young,isProject}) {
     const help = aiPractice[key];
+    const learner = young ? "Con" : "Em";
     document.body.classList.add("in-lesson");
     const panel = node("article", "", "unit"), title = node("h2", item.title); title.id = "view-title";
     const info = node("p", "", "feedback"); info.setAttribute("role","status");
@@ -273,6 +285,7 @@
     view.append(link("← " + backTitle,backHref,"back"),panel);
     panel.append(node("p",section,"kicker"), title,
       node("p",isProject ? item.brief : item.idea));
+    if (aiPracticeMaterials[key]) panel.append(node("p",aiPracticeMaterials[key],"material"));
     if (young) {
       panel.classList.add("young");
       panel.append(node("p","Con có thể chỉ tay hoặc nói. Người lớn đọc cùng con.","directions"));
@@ -288,7 +301,7 @@
     const ready = r => isProject ? item.steps.every((_,i) => r.checks & (1 << i)) : r.passed && !retry;
     const remaining = node("p","","remaining");
     remaining.setAttribute("role","status");
-    const finish = button(isProject ? "Hoàn thành dự án" : "Em đã làm phần thực hành", async () => {
+    const finish = button(isProject ? "Hoàn thành dự án" : learner + " đã làm phần thực hành", async () => {
       await update(key, r => ready(r) && !r.done ? {...r,done:Date.now()} : r);
       refresh();
       if (record().done) info.textContent = completion;
@@ -300,11 +313,11 @@
     let note, saving;
     if (!worksheet) {
       const field = node("label",young ? "Con kể hoặc vẽ trên giấy. Người lớn có thể ghi hộ ở đây." : "Bài thực hành · viết tại đây hoặc làm trên giấy");
+      if (help.replyFirst) field.textContent = "Lời nhắn của em · có thể nói hoặc viết trên giấy";
       note = node("textarea"); note.rows = 3; note.maxLength = 4000;
       note.value = record().practiceNote || "";
       const saved = node("small");
       saved.setAttribute("role","status");
-      if (aiPracticeMaterials[key]) practice.append(node("p",aiPracticeMaterials[key],"material"));
       field.append(note); practice.append(field,saved);
       K12PhotoInput.attach(note);
       note.oninput = async () => {
@@ -317,18 +330,28 @@
         saved.textContent = persist ? "Đã lưu trong hồ sơ trên máy này." : "Bản viết đang ở lượt học thử.";
       };
     }
-    const completion = isProject ? "Em đã tự kiểm các tiêu chí và xác nhận đã làm dự án." :
-      "Em đã trả lời đúng câu hỏi và tự xác nhận đã làm phần thực hành.";
+    const completion = isProject ? learner + " đã tự kiểm tra cả ba việc trong dự án." :
+      learner + " đã chọn đúng và tự xác nhận đã làm phần thực hành. " +
+      (young ? "Con thử kể lại cách làm nhé." : "Em hãy dùng câu hỏi tự kiểm để xem lại bài làm.");
+    const extra = extraPractice(help.extra, {listen: young && canRead ? readAloud : null});
+    let reveal, review;
     function refresh() {
       const r = record();
       finish.hidden = !!r.done;
       finish.disabled = !ready(r);
       next.hidden = !r.done;
+      if (reveal) {
+        if (r.passed) reveal.hidden = true;
+        review.hidden = !reveal.hidden;
+        check.hidden = !ready(r);
+        actions.hidden = remaining.hidden = extra.hidden = review.hidden;
+      }
       boxes.forEach((box,i) => { box.checked = !!(r.checks & (1 << i)); box.disabled = !!r.done; });
       remaining.textContent = r.done ? "" : isProject
         ? "Đã tự kiểm " + boxes.filter(box => box.checked).length + "/" + boxes.length + " việc."
-        : ready(r) ? "Làm xong trên giấy, bằng lời hoặc ngay tại đây, em bấm xác nhận bên dưới."
-          : "Chọn đúng câu trả lời ở trên rồi làm phần thực hành để hoàn thành.";
+        : ready(r) ? (help.replyFirst ? "Đọc lại lời nhắn và sửa nếu còn thiếu ý. Sau đó, em tự xác nhận bên dưới." :
+          learner + " làm xong phần thực hành rồi bấm xác nhận bên dưới nhé.")
+          : help.replyFirst ? "Chọn một cách kiểm tra tin của bạn." : learner + " chọn câu trả lời rồi làm phần thực hành nhé.";
       worksheet?.sync();
       if (note && !saving && note.value !== (r.practiceNote || "")) note.value = r.practiceNote || "";
     }
@@ -336,7 +359,7 @@
       panel.append(node("p",help.hint,"directions"));
       if (young && canRead) panel.append(button("Nghe nhiệm vụ", () =>
         readAloud([item.brief,help.hint,...item.steps].join(" "))));
-      const checks = node("fieldset","","checks"); checks.append(node("legend","Tự kiểm sản phẩm · đánh dấu từng việc em đã làm"));
+      const checks = node("fieldset","","checks"); checks.append(node("legend",young ? "Con đánh dấu từng việc đã làm nhé." : "Tự kiểm sản phẩm · đánh dấu từng việc em đã làm"));
       item.steps.forEach((step, i) => {
         const label = node("label"), input = node("input"); input.type = "checkbox"; boxes.push(input);
         input.onchange = async () => {
@@ -362,7 +385,7 @@
             if (!retry) info.textContent = "Đúng rồi. " + item.reason;
           } else {
             misses++;
-            info.textContent = (young ? "Con" : "Em") + " thử lại nhé. " + (misses === 1 ? help.hint : item.reason);
+            info.textContent = learner + " thử lại nhé. " + (misses === 1 ? help.hint : item.reason);
           }
           choices.dataset.result = retry ? "retry" : "right";
           refresh();
@@ -374,17 +397,30 @@
         answer.setAttribute("aria-pressed","false"); choices.append(answer);
       });
       const task = node("div","","task");
-      task.append(node("h3","Đến lượt em"),node("p",item.task), starting);
-      panel.append(question);
-      if (young && canRead) panel.append(button("Nghe câu hỏi và các lựa chọn", () =>
+      task.append(node("h3",young ? "Đến lượt con" : "Đến lượt em"),node("p",item.task), starting);
+      if (help.replyFirst) {
+        review = node("div");
+        question.tabIndex = -1;
+        reveal = button("Em đã trả lời · Xem câu hỏi", () => {
+          reveal.hidden = true;
+          refresh();
+          question.focus();
+        });
+        panel.append(task, practice, reveal, review);
+      }
+      const quiz = review || panel;
+      quiz.append(question);
+      if (young && canRead) quiz.append(button("Nghe câu hỏi và các lựa chọn", () =>
         readAloud([item.idea, item.question, ...Array.from(choices.children, el => el.textContent),info.textContent].join(". "))));
-      panel.append(choices, info, task, worksheet ? worksheet.section : practice, check);
+      quiz.append(choices, info);
+      if (!review) panel.append(task, worksheet ? worksheet.section : practice);
+      panel.append(check);
     }
     if (record().done) info.textContent = completion;
-    else if (record().passed) info.textContent = "Em đã trả lời đúng. Hãy làm tiếp phần thực hành.";
+    else if (record().passed) info.textContent = learner + " đã chọn đúng. " + item.reason;
     refreshOpenLesson = refresh;
     actions.append(finish,next);
-    panel.append(remaining,actions,extraPractice(help.extra, {listen: young && canRead ? readAloud : null}));
+    panel.append(remaining,actions,extra);
     refresh();
     update(key, r => ({...r,opened:Date.now()}));
   }
@@ -404,7 +440,7 @@
     if (extra) {
       const id = extra[1], item = Object.hasOwn(aiWorkshops,id) && aiWorkshops[id];
       byId("grade-track").href = route(defaultGrade);
-      byId("guide-link").href = "guide.html";
+      byId("guide-link").href = "guide.html?lop=ngoai-khoa";
       if (item) lessonView({key:"workshop."+id,item,section:"Ngoại khóa · " + item.tool,
         backTitle:"Tất cả chuyên đề",backHref:workshopRoute,nextTitle:"Chọn chuyên đề khác →",nextHref:workshopRoute,
         shift:(Object.keys(aiWorkshops).indexOf(id)+1)%3});
